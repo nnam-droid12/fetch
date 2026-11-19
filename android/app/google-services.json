@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "854441956422",
+    "project_id": "nixora-project",
+    "storage_bucket": "nixora-project.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:854441956422:android:5e454b766d4405bd2ba647",
+        "android_client_info": {
+          "package_name": "com.fetch.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "854441956422-69m9b8dev0bp67j8v1cdd57t9oto9sjl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFLyfBPFyG93a-yRItm_J99s2xClka70M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "854441956422-69m9b8dev0bp67j8v1cdd57t9oto9sjl.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
