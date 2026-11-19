@@ -1,10 +1,23 @@
+import { useState } from "react";
 import type { Mission } from "../mission/types";
+import { listPacks, removePack } from "../gen/pack";
 import { Portrait } from "./Portrait";
 import { deviceLabel, type DeviceStatus } from "./useDevice";
 
 const PROPS: Record<string, string> = { cup: "a cup", book: "a book", table: "a table", keys: "keys", shoe: "a shoe" };
 
-export function Home({ mission, device, onStart }: { mission: Mission; device: DeviceStatus; onStart: () => void }) {
+export function Home({
+  mission,
+  device,
+  onStart,
+  onCreate,
+}: {
+  mission: Mission;
+  device: DeviceStatus;
+  onStart: (m: Mission) => void;
+  onCreate: () => void;
+}) {
+  const [packs, setPacks] = useState(listPacks);
   const props = [...new Set(mission.steps.flatMap((s) => s.objects))].filter((o) => PROPS[o]).map((o) => PROPS[o]);
   const a = device.availability;
   const canPrepare = a === "downloadable" || a === "downloading";
@@ -42,10 +55,46 @@ export function Home({ mission, device, onStart }: { mission: Mission; device: D
             {props.at(-1)}
           </p>
         </div>
-        <button className="cta" onClick={onStart}>
-          Start mission
+        <button className="cta" onClick={() => onStart(mission)}>
+          Play the demo mission
         </button>
       </section>
+
+      <section className="create-card" aria-label="Create a mission">
+        <div>
+          <p className="eyebrow">Your room, your story</p>
+          <h2>Make a mission from your room</h2>
+          <p className="need">Snap a few photos. Gemini lists your objects, writes a story at your level and voices it. Spanish, French or German.</p>
+        </div>
+        <button className="cta alt" onClick={onCreate}>
+          Create a mission
+        </button>
+      </section>
+
+      {packs.length > 0 && (
+        <section aria-label="Saved missions">
+          <h2 className="section-title">Saved on this device</h2>
+          <ul className="packs">
+            {packs.map((p) => (
+              <li key={p.mission.id}>
+                <button className="pack" onClick={() => onStart(p.mission)}>
+                  <b>{p.mission.title}</b>
+                  <span className="small">
+                    {p.mission.language.toUpperCase()} · {p.mission.level} · {p.mission.steps.length} steps · {p.voiced ? "voiced, plays offline" : "device voice"}
+                  </span>
+                </button>
+                <button
+                  className="icon"
+                  aria-label={`Delete ${p.mission.title}`}
+                  onClick={() => void removePack(p.mission.id).then(() => setPacks(listPacks()))}
+                >
+                  ✕
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className={`device-chip ${a === "available" ? "ok" : canPrepare ? "warn" : "cloud"}`} aria-live="polite">
         <span className="chip-dot" />

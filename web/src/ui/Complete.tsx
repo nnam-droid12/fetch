@@ -3,7 +3,7 @@ import { router, Router, type CallLog } from "../ai/router";
 import type { Mission } from "../mission/types";
 import type { MissionResult } from "./Play";
 
-export function Complete({ mission, result, onAgain }: { mission: Mission; result: MissionResult; onAgain: () => void }) {
+export function Complete({ mission, result, onAgain, onHome }: { mission: Mission; result: MissionResult; onAgain: () => void; onHome: () => void }) {
   const [logs, setLogs] = useState<readonly CallLog[]>([]);
   useEffect(() => router.subscribe(setLogs), []);
   const s = Router.summarize(logs);
@@ -56,9 +56,14 @@ export function Complete({ mission, result, onAgain }: { mission: Mission; resul
         </div>
       </dl>
 
-      <button className="cta" onClick={onAgain}>
-        Play again
-      </button>
+      <div className="row-buttons">
+        <button className="cta" onClick={onAgain}>
+          Play again
+        </button>
+        <button className="ghost" onClick={onHome}>
+          Home
+        </button>
+      </div>
     </main>
   );
 }

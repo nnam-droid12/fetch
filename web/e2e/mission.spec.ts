@@ -27,7 +27,7 @@ test("a player completes the demo mission", async ({ page }) => {
 
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Learn a language by/ })).toBeVisible();
-  await page.getByRole("button", { name: "Start mission" }).click();
+  await page.getByRole("button", { name: "Play the demo mission" }).click();
 
   // Five steps, each needs 2 agreeing checks; cloud cadence is 3 s, voice lines are ~3 s each.
   await expect(page.getByRole("heading", { name: "Misión cumplida." })).toBeVisible({ timeout: 150_000 });

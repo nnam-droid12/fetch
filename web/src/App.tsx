@@ -1,14 +1,19 @@
 import { useEffect, useState } from "react";
 import { ensureSignedIn } from "./firebase";
-import { DEMO_MISSION } from "./mission/types";
+import { DEMO_MISSION, type Mission } from "./mission/types";
 import { unlockAudio } from "./audio/voice";
 import { Home } from "./ui/Home";
 import { Play, type MissionResult } from "./ui/Play";
 import { Complete } from "./ui/Complete";
+import { Create } from "./ui/Create";
 import { Lab } from "./ui/Lab";
 import { useDevice } from "./ui/useDevice";
 
-type Screen = { name: "home" } | { name: "play"; run: number } | { name: "complete"; result: MissionResult };
+type Screen =
+  | { name: "home" }
+  | { name: "create" }
+  | { name: "play"; mission: Mission; run: number }
+  | { name: "complete"; mission: Mission; result: MissionResult };
 
 export function App() {
   const [route, setRoute] = useState(location.hash);
@@ -24,39 +29,38 @@ export function App() {
 
   if (route === "#/lab") return <Lab />;
 
+  const play = (mission: Mission) => {
+    unlockAudio();
+    // Start the on-device model download during the click (Chrome needs user activation).
+    void device.prepare();
+    setScreen({ name: "play", mission, run: Date.now() });
+  };
+
   switch (screen.name) {
     case "home":
       return (
         <Home
           mission={DEMO_MISSION}
           device={device}
-          onStart={() => {
-            unlockAudio();
-            // Start the on-device download during the click (needs user activation); play continues in cloud meanwhile.
+          onStart={play}
+          onCreate={() => {
             void device.prepare();
-            setScreen({ name: "play", run: Date.now() });
+            setScreen({ name: "create" });
           }}
         />
       );
+    case "create":
+      return <Create device={device} onPlay={play} onExit={() => setScreen({ name: "home" })} />;
     case "play":
       return (
         <Play
           key={screen.run}
-          mission={DEMO_MISSION}
+          mission={screen.mission}
           onExit={() => setScreen({ name: "home" })}
-          onDone={(result) => setScreen({ name: "complete", result })}
+          onDone={(result) => setScreen({ name: "complete", mission: screen.mission, result })}
         />
       );
     case "complete":
-      return (
-        <Complete
-          mission={DEMO_MISSION}
-          result={screen.result}
-          onAgain={() => {
-            unlockAudio();
-            setScreen({ name: "play", run: Date.now() });
-          }}
-        />
-      );
+      return <Complete mission={screen.mission} result={screen.result} onAgain={() => play(screen.mission)} onHome={() => setScreen({ name: "home" })} />;
   }
 }
