@@ -57,3 +57,6 @@ web/scripts/.takes/
 # Playwright
 web/test-results/
 web/playwright-report/
+
+# Local-only notes (not published)
+video/STYLE_GUIDE.md
