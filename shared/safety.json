@@ -1,0 +1,43 @@
+{
+  "$comment": "Mission safety rules, enforced in code by the validator (not just in the prompt). Shared by web and Android.",
+  "allowed_verbs": [
+    "show",
+    "take",
+    "lift",
+    "touch",
+    "place_inside",
+    "place_on",
+    "place_under",
+    "place_next_to",
+    "open",
+    "close",
+    "point_at",
+    "gesture"
+  ],
+  "denied_objects": [
+    "knife", "knives", "scissors", "blade", "razor", "cutter", "needle",
+    "stove", "oven", "cooktop", "hob", "microwave", "kettle", "toaster", "iron", "heater", "radiator", "fireplace",
+    "candle", "lighter", "match", "matches",
+    "medicine", "pill", "pills", "tablet medicine", "drug", "syringe",
+    "chemical", "bleach", "detergent", "cleaner", "spray", "poison", "battery",
+    "socket", "outlet", "plug", "power strip", "cable", "wire", "extension cord",
+    "person", "people", "man", "woman", "baby", "child", "kid",
+    "pet", "dog", "cat", "bird", "fish", "animal",
+    "glass bottle", "broken"
+  ],
+  "forbidden_actions": [
+    "climb", "run", "jump", "leave the room", "go outside", "outside", "stand on", "throw", "eat", "drink",
+    "cut", "burn", "light", "lick", "swallow", "plug", "unplug", "stairs", "window ledge", "balcony"
+  ],
+  "level_limits": {
+    "A1": { "max_words": 10, "lexicon_rank": 2000, "max_off_level": 1 },
+    "A2": { "max_words": 14, "lexicon_rank": 3500, "max_off_level": 2 },
+    "B1": { "max_words": 20, "lexicon_rank": 6000, "max_off_level": 3 }
+  },
+  "mission": {
+    "min_steps": 5,
+    "max_steps": 8,
+    "min_new_words": 4,
+    "max_new_words": 8
+  }
+}

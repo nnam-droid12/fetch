@@ -1,0 +1,158 @@
+import safety from "../../../shared/safety.json";
+import { fold, offLevelWords, tokens, type Lexicon, type Level } from "./level";
+
+/** One object the user approved from their room. */
+export interface InventoryItem {
+  id: string;
+  name_en: string;
+  name_target: string;
+  location?: string;
+  confidence?: number;
+}
+
+/** What the model writes (cast, ids and audio are added by code). */
+export interface DraftStep {
+  speaker: string;
+  line: string;
+  line_simple: string;
+  line_en: string;
+  visual_check: string;
+  objects: string[];
+  verb: string;
+  new_words: string[];
+}
+
+export interface MissionDraft {
+  title: string;
+  steps: DraftStep[];
+  praise: { speaker: string; line: string }[];
+  finale: { speaker: string; line: string };
+}
+
+export interface ValidationContext {
+  inventory: InventoryItem[];
+  castIds: string[];
+  level: Level;
+  lexicon: Lexicon;
+  /** Words the learner missed last time; the mission should reuse some of them. */
+  missedWords?: string[];
+}
+
+export interface ValidationResult {
+  ok: boolean;
+  /** Each error is phrased so it can be sent back to the model on retry. */
+  errors: string[];
+  warnings: string[];
+}
+
+const SAFETY = safety;
+const word = (s: string) => new RegExp(`(^|[^\\p{L}])${s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^\\p{L}]|$)`, "iu");
+
+export function isDeniedObject(name: string): boolean {
+  return SAFETY.denied_objects.some((d) => word(d).test(name));
+}
+
+function forbiddenActions(text: string): string[] {
+  return SAFETY.forbidden_actions.filter((a) => word(a).test(text));
+}
+
+/** Does the English check question mention this object (full name or its head noun)? */
+function mentions(question: string, item: InventoryItem): boolean {
+  const q = question.toLowerCase();
+  const name = item.name_en.toLowerCase();
+  const head = name.split(/\s+/).at(-1) ?? name;
+  const singular = head.endsWith("s") ? head.slice(0, -1) : head;
+  return q.includes(name) || word(head).test(q) || word(singular).test(q);
+}
+
+const isStr = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
+
+export function validateMission(draft: unknown, ctx: ValidationContext): ValidationResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const d = draft as Partial<MissionDraft> | null;
+
+  if (!d || typeof d !== "object") return { ok: false, errors: ["Output must be a JSON object."], warnings };
+  if (!isStr(d.title)) errors.push("`title` must be a non-empty string.");
+  if (!Array.isArray(d.steps)) return { ok: false, errors: [...errors, "`steps` must be an array."], warnings };
+
+  const { min_steps, max_steps, min_new_words, max_new_words } = SAFETY.mission;
+  if (d.steps.length < min_steps || d.steps.length > max_steps) {
+    errors.push(`Write between ${min_steps} and ${max_steps} steps (you wrote ${d.steps.length}).`);
+  }
+
+  const limits = SAFETY.level_limits[ctx.level];
+  const inv = new Map(ctx.inventory.map((i) => [i.id, i]));
+  const exemptBase = [...ctx.inventory.map((i) => i.name_target), ...(ctx.missedWords ?? [])];
+  const allNew = new Set<string>();
+  let prevCheck = "";
+
+  d.steps.forEach((s: Partial<DraftStep>, i) => {
+    const n = `Step ${i + 1}`;
+    for (const f of ["line", "line_simple", "line_en", "visual_check", "verb", "speaker"] as const) {
+      if (!isStr(s[f])) errors.push(`${n}: \`${f}\` must be a non-empty string.`);
+    }
+    if (!Array.isArray(s.objects) || !Array.isArray(s.new_words)) {
+      errors.push(`${n}: \`objects\` and \`new_words\` must be arrays.`);
+      return;
+    }
+    if (isStr(s.speaker) && !ctx.castIds.includes(s.speaker)) {
+      errors.push(`${n}: speaker "${s.speaker}" is not in the cast (${ctx.castIds.join(", ")}).`);
+    }
+    if (isStr(s.verb) && !SAFETY.allowed_verbs.includes(s.verb)) {
+      errors.push(`${n}: verb "${s.verb}" is not allowed. Use one of: ${SAFETY.allowed_verbs.join(", ")}.`);
+    }
+    if (s.objects.length === 0 && s.verb !== "gesture") errors.push(`${n}: needs at least one object (or verb "gesture").`);
+    for (const id of s.objects) {
+      const item = inv.get(id);
+      if (!item) errors.push(`${n}: object id "${id}" is not in the approved inventory.`);
+      else if (isDeniedObject(item.name_en)) errors.push(`${n}: "${item.name_en}" is not a safe object.`);
+      else if (isStr(s.visual_check) && !mentions(s.visual_check, item)) {
+        errors.push(`${n}: visual_check must mention the ${item.name_en}.`);
+      }
+    }
+    if (isStr(s.visual_check)) {
+      if (!s.visual_check.trim().endsWith("?")) errors.push(`${n}: visual_check must be a yes/no question ending with "?".`);
+      if (fold(s.visual_check) === prevCheck) errors.push(`${n}: visual_check repeats the previous step; each step must change the scene.`);
+      prevCheck = fold(s.visual_check);
+    }
+    const unsafe = forbiddenActions(`${s.line_en ?? ""} ${s.visual_check ?? ""}`);
+    if (unsafe.length) errors.push(`${n}: forbidden action (${unsafe.join(", ")}). Keep the player in place with safe objects.`);
+
+    if (isStr(s.line)) {
+      const count = tokens(s.line).length;
+      if (count > limits.max_words) errors.push(`${n}: line has ${count} words; ${ctx.level} allows at most ${limits.max_words}.`);
+      if (isStr(s.line_simple) && tokens(s.line_simple).length > count) {
+        errors.push(`${n}: line_simple must not be longer than line.`);
+      }
+      const off = offLevelWords(s.line, ctx.lexicon, limits.lexicon_rank, [...exemptBase, ...s.new_words]);
+      if (off.length > limits.max_off_level) {
+        errors.push(`${n}: too many words above ${ctx.level} (${off.join(", ")}). Use simpler words or list them in new_words.`);
+      }
+      for (const w of s.new_words) {
+        if (!fold(s.line).includes(fold(w).slice(0, Math.max(3, fold(w).length - 2)))) {
+          warnings.push(`${n}: new word "${w}" does not appear in the line.`);
+        }
+      }
+    }
+    s.new_words.forEach((w) => allNew.add(fold(w)));
+  });
+
+  if (allNew.size < min_new_words || allNew.size > max_new_words) {
+    errors.push(`Introduce between ${min_new_words} and ${max_new_words} new words in total (you listed ${allNew.size}).`);
+  }
+  const missed = ctx.missedWords ?? [];
+  if (missed.length) {
+    const lines = fold(d.steps.map((s) => s.line ?? "").join(" "));
+    const reused = missed.filter((w) => lines.includes(fold(w)));
+    const need = Math.min(2, missed.length);
+    if (reused.length < need) errors.push(`Reuse at least ${need} of the missed words: ${missed.join(", ")}.`);
+  }
+  if (!Array.isArray(d.praise) || d.praise.length === 0 || !d.praise.every((p) => isStr(p?.line) && ctx.castIds.includes(p.speaker))) {
+    errors.push("`praise` must be a non-empty array of {speaker, line} from the cast.");
+  }
+  if (!d.finale || !isStr(d.finale.line) || !ctx.castIds.includes(d.finale.speaker)) {
+    errors.push("`finale` must be {speaker, line} from the cast.");
+  }
+  return { ok: errors.length === 0, errors, warnings };
+}
