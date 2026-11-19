@@ -6,7 +6,8 @@ import { CUP_CHECK_JSON_SCHEMA } from "./frameCheck";
 // gemini-3.5-flash-lite is the documented default cloud model for JS SDK v13+.
 export const CLOUD_CHECK_MODEL = "gemini-3.5-flash-lite";
 
-export const ai = getAI(app, { backend: new GoogleAIBackend() });
+// Limited-use App Check tokens: generative models enforce replay protection (403 without them).
+export const ai = getAI(app, { backend: new GoogleAIBackend(), useLimitedUseAppCheckTokens: true });
 
 const cache = new Map<InferenceMode, GenerativeModel>();
 
