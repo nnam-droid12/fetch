@@ -28,6 +28,15 @@ export interface GenerationReport {
   reason?: string;
 }
 
+/** Errors worth one more try after a short wait. */
+export const isTransient = (error = "") => /\[(500|502|503|504)\b|high demand|UNAVAILABLE|overloaded|deadline/i.test(error);
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+let retryDelayMs = 4000;
+/** Tests shorten the wait. */
+export const setRetryDelay = (ms: number) => {
+  retryDelayMs = ms;
+};
+
 export type Progress = { stage: "writing"; attempt: number } | { stage: "checking"; attempt: number; errors: number };
 
 /** Draft (model output) + theme → a playable Mission with ids, cast and clip ids. */
@@ -114,7 +123,13 @@ export async function generateMission(o: {
     if (!result) {
       report.attempts.push({ errors: [`Call failed: ${log.error}`], warnings: [], ms });
       report.reason = log.error;
-      break; // network/quota/App Check problem: retrying immediately won't help
+      // Temporary overload ("high demand", 500/503): wait and try again. Quota (429), App Check (403)
+      // and other failures won't fix themselves in seconds, so fall back straight away.
+      if (isTransient(log.error) && attempt < MAX_ATTEMPTS) {
+        await sleep(retryDelayMs * attempt);
+        continue;
+      }
+      break;
     }
     let check: ValidationResult;
     let draft: MissionDraft | undefined;

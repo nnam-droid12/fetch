@@ -1,0 +1,175 @@
+{
+  "at": "2026-11-19T16:21:04.632Z",
+  "photos": [
+    "room.jpg"
+  ],
+  "settings": {
+    "theme": "market",
+    "lang": "es",
+    "level": "A1"
+  },
+  "seconds": {
+    "inventory": 10.723,
+    "generationAndVoice": 59.785
+  },
+  "inventoryShown": [
+    "armchair / sillón / center, left",
+    "armchair / sillón / center, right",
+    "table / mesa / foreground, left",
+    "small table / mesita / center background",
+    "small table / mesita / foreground, right",
+    "pillow / cojín / on armchair, left",
+    "pillow / cojín / on armchair, right",
+    "rug / alfombra / on the floor",
+    "bowl / bol / on small table, right"
+  ],
+  "attempts": [
+    {
+      "errors": [
+        "Call failed: AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/fetch-hybrid-2026/templates/fetch-mission-v1-1-0:templateGenerateContent: [500 ] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later. (AI/fetch-error)"
+      ],
+      "warnings": [],
+      "ms": 48052
+    }
+  ],
+  "usedFallback": true,
+  "reason": "AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/fetch-hybrid-2026/templates/fetch-mission-v1-1-0:templateGenerateContent: [500 ] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later. (AI/fetch-error)",
+  "voice": {
+    "normal": true,
+    "simple": false,
+    "notes": [
+      "normal/gemini-3.8-flash-tts: AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/fetch-hybrid-2026/models/gemini-3.8-flash-tts:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10, model: gemini-3.8-flash-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 15h39m5.07809765s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.8-flash-tts\",\"location\":\"global\"},\"quotaValue\":\"10\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"56345s\"}] (AI/fetch-error)",
+      "simple/gemini-3.8-flash-tts: AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/fetch-hybrid-2026/models/gemini-3.8-flash-tts:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10, model: gemini-3.8-flash-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 15h38m57.38340772s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.8-flash-tts\",\"location\":\"global\"},\"quotaValue\":\"10\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"56337s\"}] (AI/fetch-error)",
+      "simple/gemini-3.8-flash-lite-tts: AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/fetch-hybrid-2026/models/gemini-3.8-flash-lite-tts:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10, model: gemini-3.8-flash-lite-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 15h38m56.320029818s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.8-flash-lite-tts\",\"location\":\"global\"},\"quotaValue\":\"10\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"56336s\"}] (AI/fetch-error)"
+    ]
+  },
+  "mission": {
+    "id": "gen-mwnrah8w",
+    "version": 1,
+    "title": "Warm-up drill",
+    "theme": "market",
+    "language": "es",
+    "level": "A1",
+    "cast": [
+      {
+        "id": "rosa",
+        "name": "Rosa",
+        "role": "The market vendor",
+        "personality": "Warm, chatty, loves a bargain.",
+        "voice": "Sulafat",
+        "director_notes": "Warm, sing-song market voice.",
+        "tts_tag": "[cheerfully]"
+      },
+      {
+        "id": "tito",
+        "name": "Tito",
+        "role": "Rosa's grandson",
+        "personality": "Curious, cheeky, easily excited.",
+        "voice": "Leda",
+        "director_notes": "Bright, quick, playful.",
+        "tts_tag": "[excited]"
+      }
+    ],
+    "steps": [
+      {
+        "speaker": "rosa",
+        "line": "Saluda con la mano.",
+        "line_simple": "Saluda... con la mano.",
+        "line_en": "Wave your hand.",
+        "visual_check": "Is a person waving a hand at the camera?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "saluda",
+          "mano"
+        ],
+        "id": "s1",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "tito",
+        "line": "Ahora toca tu cabeza.",
+        "line_simple": "Toca... tu cabeza.",
+        "line_en": "Now touch your head.",
+        "visual_check": "Is a person touching the top of their own head?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "toca",
+          "cabeza"
+        ],
+        "id": "s2",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "rosa",
+        "line": "Muestra dos dedos.",
+        "line_simple": "Dos... dedos.",
+        "line_en": "Show two fingers.",
+        "visual_check": "Is a person holding up exactly two fingers?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "dos",
+          "dedos"
+        ],
+        "id": "s3",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "tito",
+        "line": "Cierra los ojos.",
+        "line_simple": "Cierra... los ojos.",
+        "line_en": "Close your eyes.",
+        "visual_check": "Are the person's eyes closed?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "ojos"
+        ],
+        "id": "s4",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "rosa",
+        "line": "Levanta los brazos.",
+        "line_simple": "Levanta... los brazos.",
+        "line_en": "Raise your arms.",
+        "visual_check": "Is a person raising both arms above their head?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "brazos"
+        ],
+        "id": "s5",
+        "cefr": "A1"
+      }
+    ],
+    "praise": [
+      {
+        "id": "p1",
+        "speaker": "rosa",
+        "line": "¡Perfecto!"
+      },
+      {
+        "id": "p2",
+        "speaker": "tito",
+        "line": "¡Muy bien!"
+      },
+      {
+        "id": "p3",
+        "speaker": "rosa",
+        "line": "¡Eso es!"
+      }
+    ],
+    "finale": {
+      "id": "fin",
+      "speaker": "tito",
+      "line": "¡Listo! Buen trabajo."
+    },
+    "audio": {
+      "base": "/packs/gen-mwnrah8w/",
+      "ext": ".wav"
+    }
+  }
+}

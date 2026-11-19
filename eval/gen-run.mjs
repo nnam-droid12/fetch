@@ -27,6 +27,10 @@ const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.t
 const page = ctx.pages()[0] ?? (await ctx.newPage());
 const t = { start: Date.now() };
 
+await page.addInitScript(() => {
+  if (!localStorage.getItem("fetch.progress.v1"))
+    localStorage.setItem("fetch.progress.v1", JSON.stringify({ settings: { onboarded: true, language: "es", level: "A1", voiceRate: 1, proofFrames: true }, vocab: {}, playDays: [], history: [] }));
+});
 await page.goto(URL);
 await page.getByRole("button", { name: "Create a mission" }).click();
 await page.locator('input[type="file"]').setInputFiles(photos);

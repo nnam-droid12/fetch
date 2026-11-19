@@ -14,13 +14,15 @@ vi.mock("firebase/ai", async (orig) => ({
     generateContent: async (req: { templateVariables: Record<string, unknown> }) => {
       sent.push(req.templateVariables);
       const text = replies.shift();
-      if (text === undefined) throw new Error("quota exceeded");
+      if (text === undefined) throw new Error("[429 ] quota exceeded");
+      if (text === "OVERLOADED") throw new Error("[500 ] This model is currently experiencing high demand.");
       return { response: { text: () => text } };
     },
   }),
 }));
 
-const { generateMission, fallbackMission, THEMES } = await import("./mission");
+const { generateMission, fallbackMission, THEMES, isTransient, setRetryDelay } = await import("./mission");
+setRetryDelay(1);
 const { validateMission } = await import("../mission/validate");
 const { lexicon } = await import("../mission/level");
 
@@ -65,7 +67,21 @@ describe("generateMission", () => {
     const { report } = await generateMission({ inventory, theme: heist, language: "es", level: "A1" });
     expect(report.attempts).toHaveLength(1);
     expect(report.usedFallback).toBe(true);
-    expect(report.reason).toBe("quota exceeded");
+    expect(report.reason).toBe("[429 ] quota exceeded");
+  });
+
+  it("retries a temporary overload, then succeeds", async () => {
+    replies.splice(0, replies.length, "OVERLOADED", good);
+    const { report } = await generateMission({ inventory, theme: heist, language: "es", level: "A1" });
+    expect(report.attempts).toHaveLength(2);
+    expect(report.usedFallback).toBe(false);
+  });
+
+  it("classifies transient errors", () => {
+    expect(isTransient("[500 ] This model is currently experiencing high demand.")).toBe(true);
+    expect(isTransient("Deadline expired before operation could complete.")).toBe(true);
+    expect(isTransient("[429 ] You exceeded your current quota")).toBe(false);
+    expect(isTransient("[403 ] App Check token is invalid")).toBe(false);
   });
 });
 
