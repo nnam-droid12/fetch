@@ -50,3 +50,6 @@ Thumbs.db
 
 # Firebase Agent Skills (restore with: npx skills experimental_install)
 .claude/skills/
+
+# TTS raw takes (regenerable, quota-limited)
+web/scripts/.takes/

@@ -1,0 +1,86 @@
+{
+  "mission": "demo-heist-es",
+  "clips": {
+    "s1": {
+      "speaker": "lola",
+      "text": "Hola, agente. Muestra tu mano a la cámara.",
+      "kind": "normal",
+      "voice": "Kore",
+      "model": "gemini-3.8-flash-lite-tts",
+      "verified_score": 1.0,
+      "duration_s": 3.59
+    },
+    "s2": {
+      "speaker": "lola",
+      "text": "Bien. Coge la taza y levántala.",
+      "kind": "normal",
+      "voice": "Kore",
+      "model": "gemini-3.8-flash-lite-tts",
+      "verified_score": 0.83,
+      "duration_s": 3.73
+    },
+    "s3": {
+      "speaker": "bruno",
+      "text": "¡Rápido! Pon el libro encima de la mesa.",
+      "kind": "normal",
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-lite-tts",
+      "verified_score": 0.88,
+      "duration_s": 3.23
+    },
+    "s4": {
+      "speaker": "bruno",
+      "text": "¡Viene alguien! Pon las llaves dentro del zapato.",
+      "kind": "normal",
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-lite-tts",
+      "verified_score": 1.0,
+      "duration_s": 3.9
+    },
+    "s5": {
+      "speaker": "lola",
+      "text": "Perfecto. Ahora enseña el zapato a la cámara.",
+      "kind": "normal",
+      "voice": "Kore",
+      "model": "gemini-3.8-flash-lite-tts",
+      "verified_score": 0.88,
+      "duration_s": 4.01
+    },
+    "p1": {
+      "speaker": "lola",
+      "text": "¡Perfecto!",
+      "kind": "normal",
+      "voice": "Kore",
+      "model": "gemini-3.8-flash-lite-tts",
+      "verified_score": 1.0,
+      "duration_s": 1.84
+    },
+    "p2": {
+      "speaker": "bruno",
+      "text": "¡Muy bien!",
+      "kind": "normal",
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-lite-tts",
+      "verified_score": 1.0,
+      "duration_s": 1.78
+    },
+    "p3": {
+      "speaker": "lola",
+      "text": "¡Eso es!",
+      "kind": "normal",
+      "voice": "Kore",
+      "model": "gemini-3.8-flash-lite-tts",
+      "verified_score": 1.0,
+      "duration_s": 1.85
+    },
+    "fin": {
+      "speaker": "lola",
+      "text": "Misión cumplida, agente. Buen trabajo.",
+      "kind": "normal",
+      "voice": "Kore",
+      "model": "gemini-3.8-flash-lite-tts",
+      "verified_score": 1.0,
+      "duration_s": 3.65
+    }
+  }
+}

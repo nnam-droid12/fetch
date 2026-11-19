@@ -1,0 +1,140 @@
+{
+  "id": "demo-heist-es",
+  "version": 1,
+  "title": "The Breakfast Heist",
+  "theme": "heist",
+  "language": "es",
+  "level": "A1",
+  "cast": [
+    {
+      "id": "lola",
+      "name": "Lola",
+      "role": "Your handler",
+      "personality": "Calm, dry, secretly delighted when you get it right.",
+      "voice": "Kore",
+      "director_notes": "Urgent whisper, as if hiding behind a door. Short pauses. Warm, never harsh.",
+      "tts_tag": "[whispers]"
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno",
+      "role": "The nervous inside man",
+      "personality": "Jumpy, talks fast, always worried someone is coming.",
+      "voice": "Puck",
+      "director_notes": "Fast, breathless, theatrical panic, but friendly and a little comic.",
+      "tts_tag": "[excited]"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "speaker": "lola",
+      "line": "Hola, agente. Muestra tu mano a la cámara.",
+      "line_simple": "Muestra... tu mano.",
+      "line_en": "Hello, agent. Show your hand to the camera.",
+      "visual_check": "Is a person's open hand clearly visible, held up toward the camera?",
+      "objects": [
+        "hand"
+      ],
+      "verb": "show",
+      "new_words": [
+        "mano",
+        "mostrar"
+      ],
+      "cefr": "A1"
+    },
+    {
+      "id": "s2",
+      "speaker": "lola",
+      "line": "Bien. Coge la taza y levántala.",
+      "line_simple": "Levanta... la taza.",
+      "line_en": "Good. Pick up the cup and lift it.",
+      "visual_check": "Is a person holding a cup up in the air?",
+      "objects": [
+        "cup"
+      ],
+      "verb": "lift",
+      "new_words": [
+        "taza",
+        "levantar"
+      ],
+      "cefr": "A1"
+    },
+    {
+      "id": "s3",
+      "speaker": "bruno",
+      "line": "¡Rápido! Pon el libro encima de la mesa.",
+      "line_simple": "El libro... encima de... la mesa.",
+      "line_en": "Quick! Put the book on top of the table.",
+      "visual_check": "Is there a book lying on top of a table?",
+      "objects": [
+        "book",
+        "table"
+      ],
+      "verb": "place_on",
+      "new_words": [
+        "libro",
+        "encima",
+        "mesa"
+      ],
+      "cefr": "A1"
+    },
+    {
+      "id": "s4",
+      "speaker": "bruno",
+      "line": "¡Viene alguien! Pon las llaves dentro del zapato.",
+      "line_simple": "Las llaves... dentro del... zapato.",
+      "line_en": "Someone's coming! Put the keys inside the shoe.",
+      "visual_check": "Are there keys inside a shoe?",
+      "objects": [
+        "keys",
+        "shoe"
+      ],
+      "verb": "place_inside",
+      "new_words": [
+        "llaves",
+        "dentro",
+        "zapato"
+      ],
+      "cefr": "A1"
+    },
+    {
+      "id": "s5",
+      "speaker": "lola",
+      "line": "Perfecto. Ahora enseña el zapato a la cámara.",
+      "line_simple": "Enseña... el zapato.",
+      "line_en": "Perfect. Now show the shoe to the camera.",
+      "visual_check": "Is a person holding a shoe up toward the camera?",
+      "objects": [
+        "shoe"
+      ],
+      "verb": "show",
+      "new_words": [
+        "enseñar"
+      ],
+      "cefr": "A1"
+    }
+  ],
+  "praise": [
+    {
+      "id": "p1",
+      "speaker": "lola",
+      "line": "¡Perfecto!"
+    },
+    {
+      "id": "p2",
+      "speaker": "bruno",
+      "line": "¡Muy bien!"
+    },
+    {
+      "id": "p3",
+      "speaker": "lola",
+      "line": "¡Eso es!"
+    }
+  ],
+  "finale": {
+    "id": "fin",
+    "speaker": "lola",
+    "line": "Misión cumplida, agente. Buen trabajo."
+  }
+}
