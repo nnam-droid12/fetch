@@ -2,19 +2,19 @@ import { initializeApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
 import { getAuth, signInAnonymously, type User } from "firebase/auth";
 
-// Public Firebase web config for the "fetch-web" app in nixora-project.
+// Public Firebase web config for the "fetch-web" app in fetch-hybrid-2026 (Spark plan, no billing).
 // Safe to ship: access is protected by App Check + Auth, not by hiding this.
 export const firebaseConfig = {
-  apiKey: "AIzaSyDpIEt9agjG4I_OQPJVY2tS7FqcaMoXI5k",
-  authDomain: "nixora-project.firebaseapp.com",
-  projectId: "nixora-project",
-  storageBucket: "nixora-project.firebasestorage.app",
-  messagingSenderId: "854441956422",
-  appId: "1:854441956422:web:9a4f4c81eac1924e2ba647",
+  apiKey: "AIzaSyDjeTdoKOVWTT1rvg5C2zGNvjn-vCBR6tg",
+  authDomain: "fetch-hybrid-2026.firebaseapp.com",
+  projectId: "fetch-hybrid-2026",
+  storageBucket: "fetch-hybrid-2026.firebasestorage.app",
+  messagingSenderId: "634868590389",
+  appId: "1:634868590389:web:e7cc56e750439a1aaa4e7c",
 };
 
 // Public reCAPTCHA Enterprise site key (the App Check provider for web).
-const RECAPTCHA_ENTERPRISE_SITE_KEY = "6Ld02ycuAAAAACl8usk8rYNe5Fv3wNtS586hIvjE";
+const RECAPTCHA_ENTERPRISE_SITE_KEY = "6LcdOSguAAAAAPKvrtPhLz2WwwePfx0dZT5zMest";
 
 declare global {
   // Read by the App Check SDK before initialisation.

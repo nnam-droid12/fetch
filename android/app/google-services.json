@@ -1,36 +1,26 @@
 {
   "project_info": {
-    "project_number": "854441956422",
-    "project_id": "nixora-project",
-    "storage_bucket": "nixora-project.firebasestorage.app"
+    "project_number": "634868590389",
+    "project_id": "fetch-hybrid-2026",
+    "storage_bucket": "fetch-hybrid-2026.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:854441956422:android:5e454b766d4405bd2ba647",
+        "mobilesdk_app_id": "1:634868590389:android:5d584106ef6559d5aa4e7c",
         "android_client_info": {
           "package_name": "com.fetch.app"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "854441956422-69m9b8dev0bp67j8v1cdd57t9oto9sjl.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAFLyfBPFyG93a-yRItm_J99s2xClka70M"
+          "current_key": "AIzaSyDnMPb4LGWkrH_FAELE5Pok_6Ys7PZYQsw"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "854441956422-69m9b8dev0bp67j8v1cdd57t9oto9sjl.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }
