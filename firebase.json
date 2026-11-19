@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "fetch-hybrid-2026",
     "public": "web/dist",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "rewrites": [{ "source": "**", "destination": "/index.html" }],
@@ -12,7 +13,8 @@
   "emulators": {
     "auth": { "port": 9099 },
     "firestore": { "port": 8080 },
-    "hosting": { "port": 5000 },
+    "hosting": {
+    "site": "fetch-hybrid-2026", "port": 5000 },
     "ui": { "enabled": true }
   }
 }
