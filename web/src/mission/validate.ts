@@ -30,6 +30,7 @@ export interface MissionDraft {
 }
 
 export interface ValidationContext {
+  language: "es" | "fr" | "de";
   inventory: InventoryItem[];
   castIds: string[];
   level: Level;
@@ -66,6 +67,34 @@ function mentions(question: string, item: InventoryItem): boolean {
 }
 
 const isStr = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
+
+/**
+ * Deterministic fixes for metadata the model often gets slightly wrong. Never changes what is spoken:
+ * trims ids/whitespace, drops new_words that don't appear in the line, then caps the total at the maximum.
+ */
+export function repairDraft(draft: MissionDraft): MissionDraft {
+  const d: MissionDraft = structuredClone(draft);
+  const max = SAFETY.mission.max_new_words;
+  const seen = new Set<string>();
+  for (const s of d.steps ?? []) {
+    if (!Array.isArray(s.objects) || !Array.isArray(s.new_words)) continue;
+    s.objects = s.objects.map((o) => String(o).trim().toLowerCase());
+    s.verb = String(s.verb ?? "").trim().toLowerCase();
+    s.new_words = s.new_words
+      .map((w) => String(w).trim().toLowerCase())
+      .filter((w) => w && fold(s.line ?? "").includes(fold(w).slice(0, Math.max(3, fold(w).length - 2))))
+      .filter((w) => !seen.has(fold(w)) && seen.add(fold(w)));
+  }
+  // Cap at the maximum, taking at most one word per step per round so every step keeps a word.
+  let total = [...seen].length;
+  while (total > max) {
+    const longest = [...(d.steps ?? [])].filter((s) => s.new_words?.length > 1).sort((a, b) => b.new_words.length - a.new_words.length)[0];
+    if (!longest) break;
+    longest.new_words.pop();
+    total--;
+  }
+  return d;
+}
 
 export function validateMission(draft: unknown, ctx: ValidationContext): ValidationResult {
   const errors: string[] = [];
@@ -125,6 +154,9 @@ export function validateMission(draft: unknown, ctx: ValidationContext): Validat
       if (isStr(s.line_simple) && tokens(s.line_simple).length > count) {
         errors.push(`${n}: line_simple must not be longer than line.`);
       }
+      const avoid = (SAFETY.avoid_words[ctx.language] ?? []).map(fold);
+      const regional = tokens(s.line).filter((t) => avoid.includes(fold(t)));
+      if (regional.length) errors.push(`${n}: avoid "${regional.join(", ")}" (vulgar or confusing in some regions); use a neutral word.`);
       const off = offLevelWords(s.line, ctx.lexicon, limits.lexicon_rank, [...exemptBase, ...s.new_words]);
       if (off.length > limits.max_off_level) {
         errors.push(`${n}: too many words above ${ctx.level} (${off.join(", ")}). Use simpler words or list them in new_words.`);

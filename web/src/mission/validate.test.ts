@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import demo from "../../../shared/missions/demo-heist-es.json";
-import { isDeniedObject, validateMission, type InventoryItem, type MissionDraft, type ValidationContext } from "./validate";
+import { isDeniedObject, repairDraft, validateMission, type InventoryItem, type MissionDraft, type ValidationContext } from "./validate";
 import { lexicon, offLevelWords, parseLexicon, tokens } from "./level";
 
 const inventory: InventoryItem[] = [
@@ -11,7 +11,7 @@ const inventory: InventoryItem[] = [
   { id: "shoe", name_en: "shoe", name_target: "zapato" },
   { id: "hand", name_en: "hand", name_target: "mano" },
 ];
-const ctx: ValidationContext = { inventory, castIds: ["lola", "bruno"], level: "A1", lexicon: lexicon("es") };
+const ctx: ValidationContext = { language: "es", inventory, castIds: ["lola", "bruno"], level: "A1", lexicon: lexicon("es") };
 const draft = (): MissionDraft => structuredClone({ title: demo.title, steps: demo.steps, praise: demo.praise, finale: demo.finale });
 
 describe("validateMission", () => {
@@ -88,6 +88,27 @@ describe("validateMission", () => {
     expect(validateMission(d, ctx).errors.join("\n")).toMatch(/between 5 and 8 steps/);
     expect(validateMission("nope", ctx).ok).toBe(false);
     expect(validateMission({ title: "x", steps: "no" }, ctx).errors).toContain("`steps` must be an array.");
+  });
+});
+
+describe("regional words and repair", () => {
+  it("rejects Spanish 'coger' forms, even when listed as new words", () => {
+    const d = draft();
+    d.steps[1]!.line = "Coge la taza.";
+    d.steps[1]!.new_words = ["coge", "taza"];
+    expect(validateMission(d, ctx).errors.join("\n")).toMatch(/Step 2: avoid "coge"/);
+  });
+
+  it("repair trims new words to those in the line and caps the total, without touching speech", () => {
+    const d = draft();
+    d.steps.forEach((s) => (s.new_words = [...s.new_words, "ventana", "mano", "zapato"]));
+    const r = repairDraft(d);
+    expect(r.steps.map((s) => s.line)).toEqual(d.steps.map((s) => s.line));
+    const all = r.steps.flatMap((s) => s.new_words);
+    expect(all).not.toContain("ventana");
+    expect(new Set(all).size).toBe(all.length);
+    expect(all.length).toBeLessThanOrEqual(8);
+    expect(validateMission(r, ctx).ok).toBe(true);
   });
 });
 

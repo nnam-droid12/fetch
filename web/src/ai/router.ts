@@ -3,13 +3,19 @@ import { InferenceSource, type InferenceMode } from "firebase/ai";
 /** Where a call actually ran. "unknown" when the SDK didn't say (e.g. the call failed). */
 export type RanOn = InferenceSource | "unknown";
 
+/** Hybrid modes, plus cloud-only call kinds that have no inference mode (templates, TTS). */
+export type CallMode = InferenceMode | "template" | "tts";
+
 export interface CallLog {
   id: number;
   stage: string;
-  mode: InferenceMode;
+  mode: CallMode;
   ranOn: RanOn;
-  /** How `ranOn` was determined: "sdk" = response.inferenceSource, "none" = no response. */
-  ranOnFrom: "sdk" | "none";
+  /**
+   * How `ranOn` was determined: "sdk" = response.inferenceSource; "derived" = a cloud-only call
+   * (ONLY_IN_CLOUD, template, TTS) that succeeded but the SDK didn't report a source; "none" = failed.
+   */
+  ranOnFrom: "sdk" | "derived" | "none";
   latencyMs: number;
   ok: boolean;
   error?: string;
@@ -34,7 +40,7 @@ export class Router {
 
   async call<T extends ResponseLike>(
     stage: string,
-    mode: InferenceMode,
+    mode: CallMode,
     imageBytes: number,
     fn: () => Promise<T>,
   ): Promise<{ result?: T; log: CallLog }> {
@@ -47,12 +53,14 @@ export class Router {
       error = e instanceof Error ? e.message : String(e);
     }
     const source = result?.response.inferenceSource;
+    const cloudOnly = mode === "template" || mode === "tts" || mode === "only_in_cloud";
+    const derived = !source && error === undefined && cloudOnly;
     const log: CallLog = {
       id: this.nextId++,
       stage,
       mode,
-      ranOn: source ?? "unknown",
-      ranOnFrom: source ? "sdk" : "none",
+      ranOn: source ?? (derived ? InferenceSource.IN_CLOUD : "unknown"),
+      ranOnFrom: source ? "sdk" : derived ? "derived" : "none",
       latencyMs: Math.round(this.clock() - start),
       ok: error === undefined,
       error,
