@@ -110,11 +110,11 @@ export function speakWithDevice(text: string, lang: string, rate = 0.95): Playin
 }
 
 /** Play a voiced clip, or fall back to device speech for the same line. */
-export async function playLine(url: string, text: string, lang: string): Promise<Playing & { device: boolean }> {
+export async function playLine(url: string, text: string, lang: string, rate = 1): Promise<Playing & { device: boolean }> {
   try {
-    return { ...(await playClip(url)), device: false };
+    return { ...(await playClip(url, rate)), device: false };
   } catch {
-    return { ...speakWithDevice(text, lang), device: true };
+    return { ...speakWithDevice(text, lang, 0.95 * rate), device: true };
   }
 }
 

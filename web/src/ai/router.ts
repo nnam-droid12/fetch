@@ -72,6 +72,10 @@ export class Router {
     return { result, log };
   }
 
+  logsSnapshot(): readonly CallLog[] {
+    return this.logs;
+  }
+
   subscribe(listener: Listener): () => void {
     this.listeners.add(listener);
     listener(this.logs);

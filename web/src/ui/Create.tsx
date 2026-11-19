@@ -4,6 +4,9 @@ import { scanRoom, type Photo } from "../gen/inventory";
 import { generateMission, THEMES, type GenerationReport, type Theme } from "../gen/mission";
 import { voiceMission, type VoiceReport } from "../gen/voice";
 import { savePack } from "../gen/pack";
+import { getProgress, rememberInventory } from "../progress/store";
+import { CapReachedError, reserveGeneration } from "../progress/sync";
+import { cfg } from "../config";
 import type { Language, Level } from "../mission/level";
 import type { InventoryItem } from "../mission/validate";
 import type { Mission } from "../mission/types";
@@ -41,15 +44,27 @@ interface GenState {
   voiceReport?: VoiceReport;
 }
 
-export function Create({ device, onPlay, onExit }: { device: DeviceStatus; onPlay: (m: Mission) => void; onExit: () => void }) {
+export function Create({
+  device,
+  practise,
+  onPlay,
+  onExit,
+}: {
+  device: DeviceStatus;
+  practise?: string[];
+  onPlay: (m: Mission) => void;
+  onExit: () => void;
+}) {
+  const settings = getProgress().settings;
+  const lastRoom = getProgress().lastInventory ?? [];
   const videoRef = useRef<HTMLVideoElement>(null);
   const [stage, setStage] = useState<Stage>("photos");
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [camError, setCamError] = useState<string>();
   const [items, setItems] = useState<InventoryItem[]>([]);
   const [chosen, setChosen] = useState<Set<string>>(new Set());
-  const [language, setLanguage] = useState<Language>("es");
-  const [level, setLevel] = useState<Level>("A1");
+  const [language, setLanguage] = useState<Language>(settings.language);
+  const [level, setLevel] = useState<Level>(settings.level);
   const [theme, setTheme] = useState<Theme>(THEMES[0] as Theme);
   const [gen, setGen] = useState<GenState>({ writing: "", voice: "" });
   const [mission, setMission] = useState<Mission>();
@@ -96,14 +111,29 @@ export function Create({ device, onPlay, onExit }: { device: DeviceStatus; onPla
     }
   };
 
+  const useLastRoom = () => {
+    setItems(lastRoom);
+    setChosen(new Set(lastRoom.map((i) => i.id)));
+    setStage("inventory");
+  };
+
   const build = async () => {
     setStage("generating");
     const inventory = items.filter((i) => chosen.has(i.id));
+    rememberInventory(inventory.map(({ id, name_en, name_target, movable }) => ({ id, name_en, name_target, movable })));
+    try {
+      await reserveGeneration(cfg("daily_mission_cap"));
+    } catch (e) {
+      setError(e instanceof CapReachedError ? e.message : String(e));
+      setStage("error");
+      return;
+    }
     const { mission: m, report } = await generateMission({
       inventory,
       theme,
       language,
       level,
+      missedWords: practise,
       onProgress: (p) =>
         setGen((g) => ({
           ...g,
@@ -140,6 +170,12 @@ export function Create({ device, onPlay, onExit }: { device: DeviceStatus; onPla
         <section className="create-body">
           <h1>Show me your room.</h1>
           <p className="lede">Take 1–5 photos of everyday things nearby. They're used once to list objects, then discarded.</p>
+          {practise && practise.length > 0 && <p className="note">This mission will bring back: {practise.join(", ")}.</p>}
+          {lastRoom.length >= 3 && (
+            <button className="ghost" onClick={useLastRoom}>
+              Use my last room ({lastRoom.length} objects)
+            </button>
+          )}
           <div className="snap">
             <video ref={videoRef} playsInline muted />
             {camError && <p className="small">Camera unavailable ({camError}). You can upload photos instead.</p>}

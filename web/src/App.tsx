@@ -7,35 +7,54 @@ import { Play, type MissionResult } from "./ui/Play";
 import { Complete } from "./ui/Complete";
 import { Create } from "./ui/Create";
 import { Lab } from "./ui/Lab";
+import { Onboarding } from "./ui/Onboarding";
+import { ProgressScreen } from "./ui/ProgressScreen";
+import { Settings } from "./ui/Settings";
 import { useDevice } from "./ui/useDevice";
 import { initConfig } from "./config";
+import { recordMission, useProgress } from "./progress/store";
+import { startSync } from "./progress/sync";
+import { router, Router } from "./ai/router";
 
 type Screen =
   | { name: "home" }
-  | { name: "create" }
+  | { name: "create"; practise?: string[] }
   | { name: "play"; mission: Mission; run: number }
-  | { name: "complete"; mission: Mission; result: MissionResult };
+  | { name: "complete"; mission: Mission; result: MissionResult }
+  | { name: "progress" }
+  | { name: "settings" };
 
 export function App() {
   const [route, setRoute] = useState(location.hash);
   const [screen, setScreen] = useState<Screen>({ name: "home" });
   const device = useDevice();
+  const progress = useProgress();
 
   useEffect(() => {
     const onHash = () => setRoute(location.hash);
     window.addEventListener("hashchange", onHash);
     void ensureSignedIn();
     void initConfig();
-    return () => window.removeEventListener("hashchange", onHash);
+    const stopSync = startSync();
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      stopSync();
+    };
   }, []);
 
   if (route === "#/lab") return <Lab />;
+  if (!progress.settings.onboarded) return <Onboarding onDone={() => setScreen({ name: "home" })} />;
 
+  const home = () => setScreen({ name: "home" });
   const play = (mission: Mission) => {
     unlockAudio();
     // Start the on-device model download during the click (Chrome needs user activation).
     void device.prepare();
     setScreen({ name: "play", mission, run: Date.now() });
+  };
+  const create = (practise?: string[]) => {
+    void device.prepare();
+    setScreen({ name: "create", practise });
   };
 
   switch (screen.name) {
@@ -45,24 +64,45 @@ export function App() {
           mission={DEMO_MISSION}
           device={device}
           onStart={play}
-          onCreate={() => {
-            void device.prepare();
-            setScreen({ name: "create" });
-          }}
+          onCreate={() => create()}
+          onProgress={() => setScreen({ name: "progress" })}
+          onSettings={() => setScreen({ name: "settings" })}
         />
       );
     case "create":
-      return <Create device={device} onPlay={play} onExit={() => setScreen({ name: "home" })} />;
+      return <Create device={device} practise={screen.practise} onPlay={play} onExit={home} />;
     case "play":
       return (
         <Play
           key={screen.run}
           mission={screen.mission}
-          onExit={() => setScreen({ name: "home" })}
-          onDone={(result) => setScreen({ name: "complete", mission: screen.mission, result })}
+          onExit={home}
+          onDone={(result) => {
+            const s = Router.summarize(router.logsSnapshot());
+            recordMission(
+              {
+                missionId: screen.mission.id,
+                title: screen.mission.title,
+                language: screen.mission.language,
+                level: screen.mission.level,
+                theme: screen.mission.theme,
+                finishedAt: Date.now(),
+                seconds: result.seconds,
+                onDeviceChecks: s.onDevice,
+                cloudCalls: s.cloud,
+              },
+              result.words,
+              result.points,
+            );
+            setScreen({ name: "complete", mission: screen.mission, result });
+          }}
         />
       );
     case "complete":
-      return <Complete mission={screen.mission} result={screen.result} onAgain={() => play(screen.mission)} onHome={() => setScreen({ name: "home" })} />;
+      return <Complete mission={screen.mission} result={screen.result} onAgain={() => play(screen.mission)} onHome={home} onPractice={(w) => create(w)} />;
+    case "progress":
+      return <ProgressScreen onBack={home} onPractice={(w) => create(w)} />;
+    case "settings":
+      return <Settings onBack={home} />;
   }
 }

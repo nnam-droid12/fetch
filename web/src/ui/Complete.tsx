@@ -2,12 +2,32 @@ import { useEffect, useState } from "react";
 import { router, Router, type CallLog } from "../ai/router";
 import type { Mission } from "../mission/types";
 import type { MissionResult } from "./Play";
+import { useProgress } from "../progress/store";
+import { localDay, streak } from "../progress/srs";
 
-export function Complete({ mission, result, onAgain, onHome }: { mission: Mission; result: MissionResult; onAgain: () => void; onHome: () => void }) {
+export function Complete({
+  mission,
+  result,
+  onAgain,
+  onHome,
+  onPractice,
+}: {
+  mission: Mission;
+  result: MissionResult;
+  onAgain: () => void;
+  onHome: () => void;
+  onPractice: (words: string[]) => void;
+}) {
   const [logs, setLogs] = useState<readonly CallLog[]>([]);
   useEffect(() => router.subscribe(setLogs), []);
+  const progress = useProgress();
   const s = Router.summarize(logs);
   const m = Math.floor(result.seconds / 60);
+  const by = (o: string) => [...new Map(result.words.filter((w) => w.outcome === o).map((w) => [w.lemma, w])).values()];
+  const proven = by("proven");
+  const shaky = by("shaky");
+  const missed = by("missed");
+  const days = streak(progress.playDays, localDay(new Date()));
 
   return (
     <main className="complete">
@@ -17,29 +37,61 @@ export function Complete({ mission, result, onAgain, onHome }: { mission: Missio
       </h1>
       <p className="lede">
         {mission.title} · {m > 0 ? `${m} min ` : ""}
-        {result.seconds % 60} s
+        {result.seconds % 60} s · {result.points}/{result.maxPoints} points · {days}-day streak
       </p>
 
-      <section aria-label="Words proven">
-        <h2>Words you proved by doing</h2>
-        <ul className="words">
-          {result.provenWords.map((w) => (
-            <li key={w}>{w}</li>
-          ))}
-        </ul>
+      <section aria-label="Words" className="word-groups">
+        {proven.length > 0 && (
+          <div>
+            <h2>Proved by doing</h2>
+            <ul className="words">
+              {proven.map((w) => (
+                <li key={w.lemma} title={w.gloss}>
+                  {w.lemma}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {shaky.length > 0 && (
+          <div>
+            <h2>Needed the words</h2>
+            <ul className="words shaky">
+              {shaky.map((w) => (
+                <li key={w.lemma} title={w.gloss}>
+                  {w.lemma}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {missed.length > 0 && (
+          <div>
+            <h2>Missed — coming back next time</h2>
+            <ul className="words missed">
+              {missed.map((w) => (
+                <li key={w.lemma} title={w.gloss}>
+                  {w.lemma}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
-      <section aria-label="Proof frames">
-        <h2>Proof frames</h2>
-        <p className="small">The moment each step was verified. Kept on this device only.</p>
-        <ul className="proof">
-          {result.proofFrames.map((f) => (
-            <li key={f.stepId}>
-              <img src={`data:image/jpeg;base64,${f.jpeg}`} alt={`Proof for step ${f.stepId}`} />
-            </li>
-          ))}
-        </ul>
-      </section>
+      {result.proofFrames.length > 0 && (
+        <section aria-label="Proof frames">
+          <h2>Proof frames</h2>
+          <p className="small">The moment each step was verified. Kept on this device only.</p>
+          <ul className="proof">
+            {result.proofFrames.map((f) => (
+              <li key={f.stepId}>
+                <img src={`data:image/jpeg;base64,${f.jpeg}`} alt={`Proof for step ${f.stepId}`} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <dl className="how-stats">
         <div>
@@ -57,7 +109,12 @@ export function Complete({ mission, result, onAgain, onHome }: { mission: Missio
       </dl>
 
       <div className="row-buttons">
-        <button className="cta" onClick={onAgain}>
+        {missed.length + shaky.length > 0 && (
+          <button className="cta" onClick={() => onPractice([...missed, ...shaky].map((w) => w.lemma))}>
+            Next mission: practise {missed.length + shaky.length} word{missed.length + shaky.length > 1 ? "s" : ""}
+          </button>
+        )}
+        <button className={missed.length + shaky.length > 0 ? "ghost" : "cta"} onClick={onAgain}>
           Play again
         </button>
         <button className="ghost" onClick={onHome}>

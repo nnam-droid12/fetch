@@ -4,18 +4,33 @@ import { castById, clipUrl, type Mission } from "../mission/types";
 import { openCamera } from "../camera";
 import { chime, playLine, preload, type Playing } from "../audio/voice";
 import { useFrameChecker } from "../game/useFrameChecker";
+import { POINTS, rungAt, stepOutcome, type Outcome } from "../game/helpLadder";
 import { Portrait } from "./Portrait";
 import { HowItWorks } from "./HowItWorks";
 import { cfg } from "../config";
+import { getProgress } from "../progress/store";
+
+export interface WordResult {
+  lemma: string;
+  outcome: Outcome;
+  gloss: string;
+}
 
 export interface MissionResult {
   proofFrames: { stepId: string; jpeg: string }[];
-  provenWords: string[];
+  words: WordResult[];
+  points: number;
+  maxPoints: number;
   seconds: number;
 }
 
 type Phase = "camera" | "speaking" | "acting" | "success" | "finale";
-
+interface Help {
+  slowPlayed: boolean;
+  transcript: boolean;
+  translation: boolean;
+}
+const NO_HELP: Help = { slowPlayed: false, transcript: false, translation: false };
 
 export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r: MissionResult) => void; onExit: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -26,13 +41,20 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
   const [level, setLevel] = useState(0);
   const [showHow, setShowHow] = useState(false);
   const [toast, setToast] = useState<string>();
+  const [help, setHelp] = useState<Help>(NO_HELP);
+  const [elapsed, setElapsed] = useState(0);
   const playing = useRef<Playing | null>(null);
   const proof = useRef<MissionResult["proofFrames"]>([]);
+  const words = useRef<WordResult[]>([]);
+  const points = useRef(0);
   const started = useRef(0);
+  const { voiceRate, proofFrames } = getProgress().settings;
 
   const step = mission.steps[stepIndex];
   const speaker = step ? castById(mission, step.speaker) : mission.cast[0];
   const isFinal = stepIndex === mission.steps.length - 1;
+  const ladder = { slowMs: cfg("help_slow_ms"), transcriptMs: cfg("help_transcript_ms"), translationMs: cfg("help_translation_ms") };
+  const rung = phase === "acting" ? rungAt(elapsed, ladder) : 0;
 
   // Camera on mount; release on unmount.
   useEffect(() => {
@@ -53,7 +75,7 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
         if (!cancelled) setCameraError(e instanceof Error ? e.message : String(e));
       });
     void preload([
-      ...mission.steps.map((s) => clipUrl(mission, s.id)),
+      ...mission.steps.flatMap((s) => [clipUrl(mission, s.id), clipUrl(mission, `${s.id}-simple`)]),
       ...mission.praise.map((p) => clipUrl(mission, p.id)),
       clipUrl(mission, mission.finale.id),
     ]);
@@ -63,24 +85,27 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
     };
   }, [mission]);
 
-  const speak = useCallback(async (clipId: string, text: string) => {
-    playing.current?.stop();
-    try {
-      const p = await playLine(clipUrl(mission, clipId), text, mission.language);
-      playing.current = p;
-      let raf = 0;
-      const loop = () => {
-        setLevel(p.level());
-        raf = requestAnimationFrame(loop);
-      };
-      loop();
-      await p.done;
-      cancelAnimationFrame(raf);
-    } catch (e) {
-      setToast(`Couldn't play the voice line (${e instanceof Error ? e.message : e}).`);
-    }
-    setLevel(0);
-  }, [mission]);
+  const speak = useCallback(
+    async (clipId: string, text: string, rate = voiceRate) => {
+      playing.current?.stop();
+      try {
+        const p = await playLine(clipUrl(mission, clipId), text, mission.language, rate);
+        playing.current = p;
+        let raf = 0;
+        const loop = () => {
+          setLevel(p.level());
+          raf = requestAnimationFrame(loop);
+        };
+        loop();
+        await p.done;
+        cancelAnimationFrame(raf);
+      } catch (e) {
+        setToast(`Couldn't play the voice line (${e instanceof Error ? e.message : e}).`);
+      }
+      setLevel(0);
+    },
+    [mission, voiceRate],
+  );
 
   // Each new step: the character speaks, then you act.
   useEffect(() => {
@@ -98,10 +123,31 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
     };
   }, [phase, step, speak]);
 
+  // Help ladder clock: runs only while the player is acting on the current step.
+  useEffect(() => {
+    if (phase !== "acting") return;
+    const t0 = performance.now();
+    const id = window.setInterval(() => setElapsed(performance.now() - t0), 500);
+    return () => window.clearInterval(id);
+  }, [phase, stepIndex]);
+
+  // Rung 1: play the slower, simpler version once.
+  useEffect(() => {
+    if (rung < 1 || help.slowPlayed || !step) return;
+    const t = window.setTimeout(() => {
+      setHelp((h) => ({ ...h, slowPlayed: true }));
+      void speak(`${step.id}-simple`, step.line_simple, Math.min(voiceRate, 0.9));
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, [rung, help.slowPlayed, step, speak, voiceRate]);
+
   const onPass = useCallback(
     (jpeg: string) => {
       if (!step) return;
-      proof.current.push({ stepId: step.id, jpeg });
+      if (proofFrames) proof.current.push({ stepId: step.id, jpeg });
+      const outcome = stepOutcome(help);
+      points.current += POINTS[outcome];
+      words.current.push(...step.new_words.map((lemma) => ({ lemma, outcome, gloss: step.line_en })));
       setPhase("success");
       chime();
       const praise = mission.praise[stepIndex % mission.praise.length];
@@ -113,17 +159,21 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
           await speak(mission.finale.id, mission.finale.line);
           onDone({
             proofFrames: proof.current,
-            provenWords: mission.steps.flatMap((s) => s.new_words),
+            words: words.current,
+            points: points.current,
+            maxPoints: mission.steps.length * POINTS.proven,
             seconds: Math.round((performance.now() - started.current) / 1000),
           });
         } else {
           setStepIndex((i) => i + 1);
           setPlays(1);
+          setHelp(NO_HELP);
+          setElapsed(0);
           setPhase("speaking");
         }
       })();
     },
-    [step, stepIndex, isFinal, mission, speak, onDone],
+    [step, stepIndex, isFinal, mission, speak, onDone, help, proofFrames],
   );
 
   const checker = useFrameChecker({
@@ -153,6 +203,8 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
       : phase === "acting"
         ? "Your move"
         : "";
+  const canShowWords = phase === "acting" && !help.transcript && (plays >= 3 || rung >= 2);
+  const canTranslate = phase === "acting" && !help.translation && rung >= 3;
 
   return (
     <main className={`play phase-${phase}`}>
@@ -204,10 +256,26 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
                 <span key={i} style={{ transform: `scaleY(${0.15 + level * (0.6 + 0.4 * Math.sin(i * 1.7 + level * 9))})` }} />
               ))}
             </div>
-            {plays >= 3 ? (
-              <p className="transcript">“{step.line}”</p>
-            ) : (
-              <p className="hint">Listening game: words appear after 2 replays.</p>
+            {help.transcript && <p className="transcript">“{step.line}”</p>}
+            {help.translation && <p className="translation">{step.line_en}</p>}
+            {!help.transcript && (
+              <p className="hint">
+                {help.slowPlayed ? "That was the slow version. Listen again with ↻." : "Listening game — no subtitles yet."}
+              </p>
+            )}
+            {(canShowWords || canTranslate) && (
+              <div className="help-buttons">
+                {canShowWords && (
+                  <button className="ghost" onClick={() => setHelp((h) => ({ ...h, transcript: true }))}>
+                    Show words <span className="cost">−2 pts</span>
+                  </button>
+                )}
+                {canTranslate && (
+                  <button className="ghost" onClick={() => setHelp((h) => ({ ...h, transcript: true, translation: true }))}>
+                    Show English <span className="cost">word marked missed</span>
+                  </button>
+                )}
+              </div>
             )}
           </div>
           <button className="replay" onClick={() => void replay()} disabled={phase !== "acting"} aria-label="Replay line">

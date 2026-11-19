@@ -1,0 +1,77 @@
+import type { Language, Level } from "../mission/level";
+import { resetProgress, updateSettings, useProgress } from "../progress/store";
+
+export function Settings({ onBack }: { onBack: () => void }) {
+  const { settings } = useProgress();
+  return (
+    <main className="settings">
+      <header className="create-top">
+        <button className="icon" onClick={onBack} aria-label="Back to home">
+          ←
+        </button>
+        <p className="eyebrow">Settings</p>
+      </header>
+
+      <section className="pickers">
+        <label>
+          Language
+          <select value={settings.language} onChange={(e) => updateSettings({ language: e.target.value as Language })}>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+          </select>
+        </label>
+        <label>
+          Level
+          <select value={settings.level} onChange={(e) => updateSettings({ level: e.target.value as Level })}>
+            <option value="A1">A1 · beginner</option>
+            <option value="A2">A2 · elementary</option>
+            <option value="B1">B1 · intermediate</option>
+          </select>
+        </label>
+        <label>
+          Voice speed · {settings.voiceRate.toFixed(2)}×
+          <input
+            type="range"
+            min={0.8}
+            max={1.1}
+            step={0.05}
+            value={settings.voiceRate}
+            onChange={(e) => updateSettings({ voiceRate: Number(e.target.value) })}
+          />
+        </label>
+      </section>
+
+      <section className="setting-row">
+        <label>
+          <input type="checkbox" checked={settings.proofFrames} onChange={(e) => updateSettings({ proofFrames: e.target.checked })} />
+          Keep proof frames on my scorecard (they never leave this device)
+        </label>
+      </section>
+
+      <section>
+        <h2 className="section-title">Why it's private</h2>
+        <p className="lede">
+          Fetch watches the camera to check what you did. Where your device can run Gemini Nano, every check happens on
+          the device and no image leaves it — the “How it works” panel shows “0 KB sent to the cloud”. Where it can't,
+          single still frames go to Gemini in the cloud, the badge says CLOUD, and nothing is stored. Your word progress
+          syncs to your anonymous account so it survives a new phone; images never do.
+        </p>
+      </section>
+
+      <section className="row-buttons">
+        <button
+          className="ghost danger"
+          onClick={() => {
+            if (confirm("Reset all your word progress on this device?")) resetProgress();
+          }}
+        >
+          Reset progress
+        </button>
+        <a className="ghost" href="#/lab">
+          Developer lab
+        </a>
+      </section>
+    </main>
+  );
+}

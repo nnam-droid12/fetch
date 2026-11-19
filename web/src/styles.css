@@ -230,3 +230,54 @@ button:focus-visible, select:focus-visible { outline: 3px solid var(--amber); ou
 .gen-steps li.done { color: var(--paper); }
 .gen-steps li.done::before { background: var(--mint); border-color: var(--mint); }
 .note { background: color-mix(in srgb, var(--amber) 14%, var(--ink-2)); border-left: 4px solid var(--amber); padding: 12px 14px; border-radius: 10px; margin: 0; line-height: 1.45; }
+
+/* ---------- M3: nav, help ladder, scorecard groups ---------- */
+.brand { justify-content: flex-start; }
+.top-nav { margin-left: auto; display: flex; gap: 8px; }
+.top-nav .pill { background: var(--ink-2); font-family: var(--body); font-weight: 500; font-size: 0.85rem; display: inline-flex; gap: 8px; align-items: center; }
+.due { background: var(--amber); color: var(--amber-ink); border-radius: 99px; padding: 1px 8px; font-weight: 700; font-size: 0.75rem; }
+.help-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.help-buttons .ghost { font-size: 0.85rem; }
+.cost { opacity: 0.7; font-size: 0.75rem; margin-left: 4px; }
+.translation { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+.word-groups { display: grid; gap: 14px; }
+.words.shaky li { border-color: var(--amber); color: var(--amber); }
+.words.missed li { border-color: var(--coral); color: var(--coral); }
+.ghost.danger { border-color: var(--coral); color: var(--coral); }
+a.ghost { text-decoration: none; display: inline-flex; align-items: center; }
+
+/* ---------- Onboarding ---------- */
+.onboard { max-width: 640px; margin: 0 auto; padding: 28px 20px 56px; }
+.dots { list-style: none; display: flex; gap: 6px; padding: 0; margin: 0 0 24px; }
+.dots li { width: 28px; height: 6px; border-radius: 99px; background: var(--ink-3); }
+.dots li.on { background: var(--amber); }
+.onboard-page { display: grid; gap: 18px; }
+.onboard-page h1 { font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1.05; }
+.onboard-page h2 { font-size: 1.05rem; color: var(--muted); font-family: var(--body); font-weight: 600; letter-spacing: 0; }
+.onboard-page .cta { justify-self: start; }
+.onboard .cast .portrait + .portrait { margin-left: -14px; }
+.choice-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.choice { padding: 12px 20px; border-radius: 999px; background: var(--ink-2); border: 2px solid transparent; min-height: 48px; font-weight: 600; }
+.choice.on { border-color: var(--amber); background: color-mix(in srgb, var(--amber) 16%, var(--ink-2)); }
+.placement { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.placement label { display: flex; gap: 12px; align-items: center; background: var(--ink-2); padding: 14px; border-radius: 14px; cursor: pointer; font-size: 1.05rem; }
+.placement input { width: 20px; height: 20px; accent-color: var(--amber); flex: none; }
+.privacy-list { display: grid; gap: 12px; padding-left: 20px; margin: 0; color: var(--muted); line-height: 1.5; }
+.privacy-list b { color: var(--paper); }
+.badge.inline { display: inline-block; margin: 0 4px; font-size: 0.7rem; padding: 2px 8px; }
+
+/* ---------- Progress + Settings ---------- */
+.progress-screen, .settings { max-width: 760px; margin: 0 auto; padding: 18px 20px 56px; display: grid; gap: 18px; }
+.how-stats.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 560px) { .how-stats.four { grid-template-columns: repeat(2, 1fr); } }
+.empty-state { text-align: center; padding: 32px 12px; background: var(--ink-2); border-radius: var(--radius); }
+.vocab { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.vocab th, .vocab td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--ink-3); }
+.vocab th { color: var(--muted); font-weight: 500; }
+.status { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+.status.proven { background: color-mix(in srgb, var(--mint) 22%, transparent); color: var(--mint); }
+.status.shaky { background: color-mix(in srgb, var(--amber) 22%, transparent); color: var(--amber); }
+.status.missed { background: color-mix(in srgb, var(--coral) 22%, transparent); color: var(--coral); }
+.setting-row label { display: flex; gap: 10px; align-items: center; background: var(--ink-2); padding: 14px; border-radius: 14px; }
+.setting-row input { width: 20px; height: 20px; accent-color: var(--amber); }
+.pickers input[type="range"] { accent-color: var(--amber); min-width: 180px; }

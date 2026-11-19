@@ -25,7 +25,14 @@ test("a player completes the demo mission", async ({ page }) => {
     return fakeModel(r);
   });
 
+  await page.route("https://identitytoolkit.googleapis.com/**", (r) => r.abort());
   await page.goto("/");
+  // First run: onboarding (what Fetch is → language + placement → privacy).
+  await page.getByRole("button", { name: "Let's set you up" }).click();
+  await page.getByRole("radio", { name: "Spanish" }).click();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByRole("heading", { name: "Your camera stays yours." })).toBeVisible();
+  await page.getByRole("button", { name: /let's play/ }).click();
   await expect(page.getByRole("heading", { name: /Learn a language by/ })).toBeVisible();
   await page.getByRole("button", { name: "Play the demo mission" }).click();
 
@@ -34,4 +41,9 @@ test("a player completes the demo mission", async ({ page }) => {
   await expect(page.locator(".proof img")).toHaveCount(mission.steps.length);
   await expect(page.locator(".words li")).toHaveCount(new Set(mission.steps.flatMap((s) => s.new_words)).size);
   expect(modelCalls).toBeGreaterThanOrEqual(10);
+
+  // Progress: every taught word was recorded with a review schedule.
+  await page.getByRole("button", { name: "Home" }).click();
+  await page.getByRole("button", { name: /day streak/ }).click();
+  await expect(page.locator(".vocab tbody tr")).toHaveCount(new Set(mission.steps.flatMap((s) => s.new_words)).size);
 });

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { Mission } from "../mission/types";
 import { listPacks, removePack } from "../gen/pack";
+import { useProgress } from "../progress/store";
+import { dueWords, localDay, streak } from "../progress/srs";
 import { Portrait } from "./Portrait";
 import { deviceLabel, type DeviceStatus } from "./useDevice";
 
@@ -11,12 +13,20 @@ export function Home({
   device,
   onStart,
   onCreate,
+  onProgress,
+  onSettings,
 }: {
   mission: Mission;
   device: DeviceStatus;
   onStart: (m: Mission) => void;
   onCreate: () => void;
+  onProgress: () => void;
+  onSettings: () => void;
 }) {
+  const progress = useProgress();
+  const days = streak(progress.playDays, localDay(new Date()));
+  const [now] = useState(() => Date.now());
+  const due = dueWords(Object.values(progress.vocab), now, progress.settings.language).length;
   const [packs, setPacks] = useState(listPacks);
   const props = [...new Set(mission.steps.flatMap((s) => s.objects))].filter((o) => PROPS[o]).map((o) => PROPS[o]);
   const a = device.availability;
@@ -29,6 +39,15 @@ export function Home({
           F
         </span>
         Fetch
+        <nav className="top-nav">
+          <button className="pill" onClick={onProgress}>
+            {days > 0 ? `${days}-day streak` : "Progress"}
+            {due > 0 && <span className="due">{due} due</span>}
+          </button>
+          <button className="pill" onClick={onSettings} aria-label="Settings">
+            Settings
+          </button>
+        </nav>
       </header>
 
       <section className="hero">
