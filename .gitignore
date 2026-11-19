@@ -60,3 +60,6 @@ web/playwright-report/
 
 # Local-only notes (not published)
 video/STYLE_GUIDE.md
+
+# Agent brief and working log (local-only, not published)
+CLAUDE.md
