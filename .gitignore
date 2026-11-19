@@ -1,0 +1,49 @@
+# deps / builds
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# secrets & env (never commit)
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+keystore.properties
+service-account*.json
+*-debug-token*
+appcheck-debug*
+
+# Firebase
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+*.log
+
+# eval raw recordings (personal video)
+eval/data/raw/
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/captures/
+android/.kotlin/
+*.apk
+*.aab
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code local settings
+.claude/settings.local.json

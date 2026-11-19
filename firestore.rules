@@ -1,0 +1,12 @@
+rules_version = '2';
+// M0: deny-by-default. Per-user and room rules arrive in M3/M5 with emulator tests.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

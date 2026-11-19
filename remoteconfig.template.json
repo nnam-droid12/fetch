@@ -1,0 +1,7 @@
+{
+  "parameters": {
+    "model_cloud_check": { "defaultValue": { "value": "gemini-3.5-flash-lite" }, "description": "Cloud model for frame checks / fallback", "valueType": "STRING" },
+    "check_confidence_threshold": { "defaultValue": { "value": "0.6" }, "description": "Min confidence for a 'done' vote", "valueType": "NUMBER" },
+    "cloud_generation_enabled": { "defaultValue": { "value": "true" }, "description": "Kill switch for cloud generation", "valueType": "BOOLEAN" }
+  }
+}

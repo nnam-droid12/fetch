@@ -1,0 +1,15 @@
+{
+  "name": "fetch-monorepo",
+  "private": true,
+  "description": "Fetch: learn a language by doing what the voices tell you.",
+  "license": "Apache-2.0",
+  "workspaces": ["web"],
+  "scripts": {
+    "dev": "npm run dev -w web",
+    "build": "npm run build -w web",
+    "lint": "npm run lint -w web",
+    "typecheck": "npm run typecheck -w web",
+    "test": "npm run test -w web"
+  },
+  "engines": { "node": ">=20" }
+}
