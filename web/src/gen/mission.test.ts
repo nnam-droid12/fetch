@@ -4,6 +4,10 @@ import demo from "../../../shared/missions/demo-heist-es.json";
 const replies: string[] = [];
 const sent: Record<string, unknown>[] = [];
 vi.mock("../ai/models", () => ({ ai: {} }));
+vi.mock("../config", async () => {
+  const { DEFAULTS } = await import("../configDefaults");
+  return { cfg: (k: keyof typeof DEFAULTS) => DEFAULTS[k] };
+});
 vi.mock("firebase/ai", async (orig) => ({
   ...(await orig<typeof import("firebase/ai")>()),
   getTemplateGenerativeModel: () => ({

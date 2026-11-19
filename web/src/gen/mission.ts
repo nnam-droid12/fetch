@@ -7,9 +7,8 @@ import themes from "../../../shared/themes.json";
 import { lexicon, type Language, type Level } from "../mission/level";
 import { repairDraft, validateMission, type InventoryItem, type MissionDraft, type ValidationResult } from "../mission/validate";
 import type { CastMember, Mission } from "../mission/types";
+import { cfg } from "../config";
 
-/** Server prompt template mirrored from prompts/fetch-mission-v1-0-0.prompt. Remote Config in M3. */
-export const MISSION_TEMPLATE_ID = "fetch-mission-v1-1-0";
 export const MAX_ATTEMPTS = 3; // first try + 2 retries with the validator's errors
 
 export interface Theme {
@@ -95,13 +94,19 @@ export async function generateMission(o: {
     ...(o.missedWords?.length ? { missed_words: o.missedWords } : {}),
   };
   let feedback: string[] = [];
+  if (!cfg("cloud_generation_enabled")) {
+    report.usedFallback = true;
+    report.reason = "Mission writing is paused right now (kill switch).";
+    return { mission: fallbackMission(o.theme, o.language, o.level, id), report };
+  }
+  const templateId = cfg("mission_template_id");
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     o.onProgress?.({ stage: "writing", attempt });
     const t0 = performance.now();
     const { result, log } = await router.call("mission_write", "template", 0, () =>
       model.generateContent({
-        templateId: MISSION_TEMPLATE_ID,
+        templateId,
         templateVariables: feedback.length ? { ...vars, feedback } : vars,
       }),
     );

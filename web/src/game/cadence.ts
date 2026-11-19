@@ -31,8 +31,8 @@ export interface CadenceConfig {
 }
 
 export const DEFAULT_CADENCE: CadenceConfig = {
-  onDeviceIntervalMs: 1500,
-  cloudIntervalMs: 3000,
+  onDeviceIntervalMs: 1500, // Remote Config check_interval_ms_device
+  cloudIntervalMs: 3000, // Remote Config check_interval_ms_cloud
   stillThreshold: 4,
   maxIdleMs: 6000,
 };

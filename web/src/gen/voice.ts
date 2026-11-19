@@ -3,9 +3,10 @@ import { ai } from "../ai/models";
 import { router } from "../ai/router";
 import { encodeWav, fromL16, parseWav, splitOnSilence, type Pcm } from "../audio/split";
 import { castById, type Mission } from "../mission/types";
+import { cfg } from "../config";
 
-/** Tried in order; each has its own free daily quota (~10 requests/day). Remote Config in M3. */
-export const TTS_MODELS = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"];
+/** Tried in order; each has its own free daily quota (~10 requests/day). Remote Config `tts_models`. */
+export const ttsModels = () => cfg("tts_models").split(",").map((s) => s.trim()).filter(Boolean);
 export const PACK_CACHE = "fetch-packs-v1";
 export const packBase = (missionId: string) => `/packs/${missionId}/`;
 
@@ -60,7 +61,7 @@ export async function voiceMission(m: Mission, onTake?: (kind: string) => void):
 
   for (const take of takesFor(m)) {
     onTake?.(take.kind);
-    for (const modelName of TTS_MODELS) {
+    for (const modelName of ttsModels()) {
       const model = getGenerativeModel(ai, {
         model: modelName,
         generationConfig: { responseModalities: [ResponseModality.AUDIO], speechConfig: { multiSpeakerVoiceConfig: { speakerVoiceConfigs } } },

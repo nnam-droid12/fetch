@@ -4,11 +4,10 @@ import { router } from "../ai/router";
 import { isDeniedObject, type InventoryItem } from "../mission/validate";
 import type { Language } from "../mission/level";
 import inventoryPrompt from "../../../prompts/inventory-v1.md?raw";
+import { cfg } from "../config";
 
 const LANGUAGE_NAME: Record<Language, string> = { es: "Spanish", fr: "French", de: "German" };
 
-// Constant until Remote Config (M3): `model_inventory`.
-export const INVENTORY_MODEL = "gemini-3.5-flash-lite";
 
 const SCHEMA = {
   type: "object",
@@ -36,13 +35,14 @@ const SCHEMA = {
  * Room inventory: needs multi-image understanding and runs once, so ONLY_IN_CLOUD (hybrid SDK).
  * Code then filters what the model proposed: unsafe objects, low confidence and duplicates are dropped.
  */
-const model = getGenerativeModel(ai, {
-  mode: InferenceMode.ONLY_IN_CLOUD,
-  inCloudParams: {
-    model: INVENTORY_MODEL,
-    generationConfig: { responseMimeType: "application/json", responseJsonSchema: SCHEMA, temperature: 0.2 },
-  },
-});
+const inventoryModel = () =>
+  getGenerativeModel(ai, {
+    mode: InferenceMode.ONLY_IN_CLOUD,
+    inCloudParams: {
+      model: cfg("model_inventory"),
+      generationConfig: { responseMimeType: "application/json", responseJsonSchema: SCHEMA, temperature: 0.2 },
+    },
+  });
 
 export interface Photo {
   base64: string;
@@ -70,6 +70,7 @@ export function cleanInventory(raw: unknown, max = 20): InventoryItem[] {
 export async function scanRoom(photos: Photo[], language: Language): Promise<InventoryItem[]> {
   const prompt = inventoryPrompt.replaceAll("{{LANGUAGE}}", LANGUAGE_NAME[language]);
   const bytes = photos.reduce((s, p) => s + p.bytes, 0);
+  const model = inventoryModel();
   const { result, log } = await router.call("room_inventory", InferenceMode.ONLY_IN_CLOUD, bytes, () =>
     model.generateContent([
       prompt,

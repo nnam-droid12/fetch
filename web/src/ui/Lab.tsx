@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { InferenceSource } from "firebase/ai";
 import { ensureSignedIn } from "../firebase";
-import { InferenceMode, CLOUD_CHECK_MODEL } from "../ai/models";
+import { InferenceMode, cloudCheckModel } from "../ai/models";
 import { checkFrame } from "../ai/checkFrame";
 import type { ParseResult } from "../ai/frameCheck";
 import { router, Router, type CallLog } from "../ai/router";
@@ -80,7 +80,7 @@ export function Lab() {
         </div>
         <div>
           <span className="k">Cloud model</span>
-          <span>{CLOUD_CHECK_MODEL}</span>
+          <span>{cloudCheckModel()}</span>
         </div>
       </section>
       <section className="stage">

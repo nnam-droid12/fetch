@@ -8,6 +8,7 @@ import { Complete } from "./ui/Complete";
 import { Create } from "./ui/Create";
 import { Lab } from "./ui/Lab";
 import { useDevice } from "./ui/useDevice";
+import { initConfig } from "./config";
 
 type Screen =
   | { name: "home" }
@@ -24,6 +25,7 @@ export function App() {
     const onHash = () => setRoute(location.hash);
     window.addEventListener("hashchange", onHash);
     void ensureSignedIn();
+    void initConfig();
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 

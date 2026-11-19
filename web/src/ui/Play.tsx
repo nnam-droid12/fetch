@@ -6,6 +6,7 @@ import { chime, playLine, preload, type Playing } from "../audio/voice";
 import { useFrameChecker } from "../game/useFrameChecker";
 import { Portrait } from "./Portrait";
 import { HowItWorks } from "./HowItWorks";
+import { cfg } from "../config";
 
 export interface MissionResult {
   proofFrames: { stepId: string; jpeg: string }[];
@@ -15,7 +16,6 @@ export interface MissionResult {
 
 type Phase = "camera" | "speaking" | "acting" | "success" | "finale";
 
-const CONFIDENCE_THRESHOLD = 0.6; // Remote Config in M3
 
 export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r: MissionResult) => void; onExit: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -132,7 +132,7 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
     stepKey: step?.id ?? "",
     active: phase === "acting",
     isFinalStep: isFinal,
-    threshold: CONFIDENCE_THRESHOLD,
+    threshold: cfg("check_confidence_threshold"),
     onPass,
   });
 

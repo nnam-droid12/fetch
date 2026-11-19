@@ -1,7 +1,95 @@
 {
   "parameters": {
-    "model_cloud_check": { "defaultValue": { "value": "gemini-3.5-flash-lite" }, "description": "Cloud model for frame checks / fallback", "valueType": "STRING" },
-    "check_confidence_threshold": { "defaultValue": { "value": "0.6" }, "description": "Min confidence for a 'done' vote", "valueType": "NUMBER" },
-    "cloud_generation_enabled": { "defaultValue": { "value": "true" }, "description": "Kill switch for cloud generation", "valueType": "BOOLEAN" }
+    "model_cloud_check": {
+      "defaultValue": {
+        "value": "gemini-3.5-flash-lite"
+      },
+      "description": "Cloud model for frame checks (fallback + tie-break)",
+      "valueType": "STRING"
+    },
+    "model_inventory": {
+      "defaultValue": {
+        "value": "gemini-3.5-flash-lite"
+      },
+      "description": "Cloud model for room inventory",
+      "valueType": "STRING"
+    },
+    "mission_template_id": {
+      "defaultValue": {
+        "value": "fetch-mission-v1-1-0"
+      },
+      "description": "Server prompt template that writes missions",
+      "valueType": "STRING"
+    },
+    "tts_models": {
+      "defaultValue": {
+        "value": "gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts"
+      },
+      "description": "TTS models tried in order (each has its own free daily quota)",
+      "valueType": "STRING"
+    },
+    "check_confidence_threshold": {
+      "defaultValue": {
+        "value": "0.6"
+      },
+      "description": "Minimum confidence for a 'done' vote",
+      "valueType": "NUMBER"
+    },
+    "check_interval_ms_device": {
+      "defaultValue": {
+        "value": "1500"
+      },
+      "description": "Target time between on-device checks",
+      "valueType": "NUMBER"
+    },
+    "check_interval_ms_cloud": {
+      "defaultValue": {
+        "value": "3000"
+      },
+      "description": "Minimum time between cloud checks",
+      "valueType": "NUMBER"
+    },
+    "help_slow_ms": {
+      "defaultValue": {
+        "value": "12000"
+      },
+      "description": "Help ladder: play the slow line after this long",
+      "valueType": "NUMBER"
+    },
+    "help_transcript_ms": {
+      "defaultValue": {
+        "value": "25000"
+      },
+      "description": "Help ladder: offer the transcript after this long",
+      "valueType": "NUMBER"
+    },
+    "help_translation_ms": {
+      "defaultValue": {
+        "value": "40000"
+      },
+      "description": "Help ladder: offer the translation after this long (word marked missed)",
+      "valueType": "NUMBER"
+    },
+    "cloud_tiebreak_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Send one frame to the cloud to confirm the final step",
+      "valueType": "BOOLEAN"
+    },
+    "cloud_generation_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Kill switch: false disables new mission generation",
+      "valueType": "BOOLEAN"
+    },
+    "daily_mission_cap": {
+      "defaultValue": {
+        "value": "5"
+      },
+      "description": "Max generated missions per user per day",
+      "valueType": "NUMBER"
+    }
   }
 }

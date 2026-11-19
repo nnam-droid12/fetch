@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("../ai/models", () => ({ ai: {} }));
+vi.mock("../config", async () => {
+  const { DEFAULTS } = await import("../configDefaults");
+  return { cfg: (k: keyof typeof DEFAULTS) => DEFAULTS[k] };
+});
 vi.mock("firebase/ai", async (orig) => ({ ...(await orig<typeof import("firebase/ai")>()), getGenerativeModel: () => ({}) }));
 
 const { cleanInventory } = await import("./inventory");

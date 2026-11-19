@@ -5,6 +5,7 @@ import type { CallLog } from "../ai/router";
 import type { StepCheck } from "../ai/frameCheck";
 import { captureJpeg, grayThumb } from "../camera";
 import { DEFAULT_CADENCE, frameDiff, shouldCheck } from "./cadence";
+import { cfg } from "../config";
 import { StepVote, type VoteState } from "./vote";
 
 export interface CheckerState {
@@ -70,7 +71,11 @@ export function useFrameChecker(o: Options): CheckerState {
       if (done || !video || !video.videoWidth) return;
       const thumb = grayThumb(video);
       lastDiff = Math.max(lastDiff, frameDiff(thumb, lastThumb));
-      const decision = shouldCheck(performance.now(), { inFlight, lastStart, lastDiff, cloud }, DEFAULT_CADENCE);
+      const decision = shouldCheck(performance.now(), { inFlight, lastStart, lastDiff, cloud }, {
+        ...DEFAULT_CADENCE,
+        onDeviceIntervalMs: cfg("check_interval_ms_device"),
+        cloudIntervalMs: cfg("check_interval_ms_cloud"),
+      });
       if (!decision.run) return;
 
       inFlight = true;
@@ -96,7 +101,7 @@ export function useFrameChecker(o: Options): CheckerState {
 
       if (v.passed) {
         // Tie-break: final step or flip-flopping on-device votes get one cloud confirmation.
-        if (vote.needsTieBreak(opts.current.isFinalStep) && !cloud) {
+        if (cfg("cloud_tiebreak_enabled") && vote.needsTieBreak(opts.current.isFinalStep) && !cloud) {
           setState((s) => ({ ...s, confirming: true }));
           const tb = await checkFrame("tie_break", InferenceMode.ONLY_IN_CLOUD, opts.current.question, frame);
           if (done) return;
