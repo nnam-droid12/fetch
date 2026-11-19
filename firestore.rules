@@ -1,10 +1,72 @@
 rules_version = '2';
-// M0: deny-by-default. Per-user and room rules arrive in M3/M5 with emulator tests.
+
+// Fetch security rules. Every document belongs to one signed-in user (anonymous sign-in counts).
+// Co-op rooms (rooms/{code}) arrive in M5 with their own tests.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /users/{uid}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function onlyKeys(keys) { return request.resource.data.keys().hasOnly(keys); }
+    function str(v, max) { return v is string && v.size() <= max; }
+
+    // users/{uid}: profile + the daily mission-generation counter.
+    // The counter is enforced here, not just in the app: within a 24 h window it can only go up by one
+    // per write and never past 10; a new window can only start once the old one is 24 h old.
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && validProfile() && validNewWindow();
+      allow update: if isOwner(uid) && validProfile() && (unchangedCounter() || nextInWindow() || validNewWindow());
+      allow delete: if isOwner(uid);
+
+      function validProfile() {
+        let d = request.resource.data;
+        return onlyKeys(['language', 'level', 'playDays', 'genWindowStart', 'genCount', 'updatedAt'])
+          && (!('language' in d) || d.language in ['es', 'fr', 'de'])
+          && (!('level' in d) || d.level in ['A1', 'A2', 'B1'])
+          && (!('playDays' in d) || (d.playDays is list && d.playDays.size() <= 60))
+          && d.genWindowStart is timestamp && d.genCount is int && d.genCount >= 0 && d.genCount <= 10;
+      }
+      function unchangedCounter() {
+        return request.resource.data.genWindowStart == resource.data.genWindowStart
+          && request.resource.data.genCount == resource.data.genCount;
+      }
+      function nextInWindow() {
+        return request.resource.data.genWindowStart == resource.data.genWindowStart
+          && request.resource.data.genCount == resource.data.genCount + 1;
+      }
+      function validNewWindow() {
+        return request.resource.data.genWindowStart == request.time
+          && request.resource.data.genCount <= 1
+          && (resource == null || resource.data.genWindowStart + duration.value(24, 'h') <= request.time);
+      }
+
+      // users/{uid}/vocab/{wordId}: Leitner state per word.
+      match /vocab/{wordId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && onlyKeys(['lemma', 'language', 'box', 'status', 'seen', 'lastSeen', 'due', 'gloss'])
+          && str(request.resource.data.lemma, 64)
+          && request.resource.data.language in ['es', 'fr', 'de']
+          && request.resource.data.box is int && request.resource.data.box >= 1 && request.resource.data.box <= 5
+          && request.resource.data.status in ['proven', 'shaky', 'missed']
+          && request.resource.data.seen is int && request.resource.data.lastSeen is int && request.resource.data.due is int
+          && (!('gloss' in request.resource.data) || str(request.resource.data.gloss, 200));
+      }
+
+      // users/{uid}/missions/{missionId}: finished-mission results (no images: proof frames stay on the device).
+      match /missions/{missionId} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid)
+          && onlyKeys(['title', 'language', 'level', 'theme', 'finishedAt', 'seconds', 'proven', 'shaky', 'missed', 'onDeviceChecks', 'cloudCalls'])
+          && str(request.resource.data.title, 120)
+          && request.resource.data.finishedAt is timestamp
+          && request.resource.data.proven is list && request.resource.data.proven.size() <= 20
+          && request.resource.data.missed is list && request.resource.data.missed.size() <= 20;
+      }
     }
+
+    // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;
     }
