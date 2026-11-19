@@ -17,7 +17,7 @@ if (!imagePath) {
 }
 const RUNS = Number(runsArg);
 const MODES = modesArg.split(",");
-const URL = process.env.FETCH_URL ?? "http://localhost:5173";
+const URL = process.env.FETCH_URL ?? "http://localhost:5173/#/lab";
 const image = fs.readFileSync(imagePath);
 
 const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), "fetch-eval-")), {

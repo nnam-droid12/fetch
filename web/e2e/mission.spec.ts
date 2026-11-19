@@ -1,0 +1,37 @@
+import { expect, test, type Route } from "@playwright/test";
+import mission from "../../shared/missions/demo-heist-es.json" with { type: "json" };
+
+/**
+ * Full mission flow with the model's answers stubbed at the network layer (no quota, runs in CI):
+ * camera (Chrome fake device) → character speaks → frame checks → 2-of-3 vote → success → … → complete.
+ * The real Firebase AI Logic SDK still builds and sends every request; only the HTTP replies are fake.
+ */
+const DONE = JSON.stringify({ done: true, confidence: 0.95, seen: "test frame", problem: "" });
+
+async function fakeModel(route: Route) {
+  await route.fulfill({
+    contentType: "application/json",
+    body: JSON.stringify({ candidates: [{ content: { role: "model", parts: [{ text: DONE }] }, finishReason: "STOP" }] }),
+  });
+}
+
+test("a player completes the demo mission", async ({ page }) => {
+  let modelCalls = 0;
+  await page.route("https://firebaseappcheck.googleapis.com/**", (r) =>
+    r.fulfill({ contentType: "application/json", body: JSON.stringify({ token: "e2e", ttl: "3600s" }) }),
+  );
+  await page.route("https://firebasevertexai.googleapis.com/**", (r) => {
+    modelCalls++;
+    return fakeModel(r);
+  });
+
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: /Learn a language by/ })).toBeVisible();
+  await page.getByRole("button", { name: "Start mission" }).click();
+
+  // Five steps, each needs 2 agreeing checks; cloud cadence is 3 s, voice lines are ~3 s each.
+  await expect(page.getByRole("heading", { name: "Misión cumplida." })).toBeVisible({ timeout: 150_000 });
+  await expect(page.locator(".proof img")).toHaveCount(mission.steps.length);
+  await expect(page.locator(".words li")).toHaveCount(new Set(mission.steps.flatMap((s) => s.new_words)).size);
+  expect(modelCalls).toBeGreaterThanOrEqual(10);
+});

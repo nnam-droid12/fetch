@@ -27,6 +27,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: End-to-end mission (model replies stubbed)
+        run: npx playwright install --with-deps chromium && npm run e2e -w web
 
   android:
     name: Android — unit tests, assemble
