@@ -1,9 +1,9 @@
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, type GenerativeModel } from "firebase/ai";
 import { app } from "../firebase";
-import { CUP_CHECK_JSON_SCHEMA } from "./frameCheck";
+import { STEP_CHECK_JSON_SCHEMA } from "./frameCheck";
 
-// M0: a constant. Moves to Remote Config (`model_cloud_check`) in M3.
-// gemini-3.5-flash-lite is the documented default cloud model for JS SDK v13+.
+// Constant until Remote Config lands (M3: `model_cloud_check`).
+// gemini-3.5-flash-lite: stable, image input, documented default cloud model for JS SDK v13+.
 export const CLOUD_CHECK_MODEL = "gemini-3.5-flash-lite";
 
 // Limited-use App Check tokens: generative models enforce replay protection (403 without them).
@@ -22,13 +22,13 @@ export function frameCheckModel(mode: InferenceMode): GenerativeModel {
         expectedInputs: [{ type: "text", languages: ["en"] }, { type: "image" }],
         expectedOutputs: [{ type: "text", languages: ["en"] }],
       },
-      promptOptions: { responseConstraint: CUP_CHECK_JSON_SCHEMA },
+      promptOptions: { responseConstraint: STEP_CHECK_JSON_SCHEMA },
     },
     inCloudParams: {
       model: CLOUD_CHECK_MODEL,
       generationConfig: {
         responseMimeType: "application/json",
-        responseJsonSchema: CUP_CHECK_JSON_SCHEMA,
+        responseJsonSchema: STEP_CHECK_JSON_SCHEMA,
       },
     },
   });

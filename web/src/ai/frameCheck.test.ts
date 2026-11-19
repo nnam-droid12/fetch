@@ -1,30 +1,37 @@
 import { describe, expect, it } from "vitest";
-import { parseCupCheck } from "./frameCheck";
+import { checkPrompt, parseStepCheck } from "./frameCheck";
 
-describe("parseCupCheck", () => {
+describe("parseStepCheck", () => {
   it("accepts valid JSON", () => {
-    expect(parseCupCheck('{"cup":true,"confidence":0.9,"seen":"a mug"}')).toEqual({
+    expect(parseStepCheck('{"done":true,"confidence":0.9,"seen":"keys in a shoe","problem":""}')).toEqual({
       ok: true,
-      value: { cup: true, confidence: 0.9, seen: "a mug" },
+      value: { done: true, confidence: 0.9, seen: "keys in a shoe", problem: "" },
     });
   });
 
   it("strips markdown code fences", () => {
-    const r = parseCupCheck('```json\n{"cup":false,"confidence":0.2,"seen":"desk"}\n```');
-    expect(r.ok && r.value.cup).toBe(false);
+    const r = parseStepCheck('```json\n{"done":false,"confidence":0.2,"seen":"a sock","problem":"sock, not a shoe"}\n```');
+    expect(r.ok && r.value.problem).toBe("sock, not a shoe");
   });
 
-  it("clamps confidence into 0..1", () => {
-    const r = parseCupCheck('{"cup":true,"confidence":7,"seen":""}');
-    expect(r.ok && r.value.confidence).toBe(1);
+  it("clamps confidence and tolerates a missing problem", () => {
+    const r = parseStepCheck('{"done":true,"confidence":7,"seen":""}');
+    expect(r.ok && r.value).toEqual({ done: true, confidence: 1, seen: "", problem: "" });
   });
 
   it.each([
-    ["not json", "Yes there is a cup"],
+    ["not json", "Yes, the keys are in the shoe"],
     ["array", "[true]"],
-    ["string cup", '{"cup":"yes","confidence":0.9,"seen":""}'],
-    ["missing confidence", '{"cup":true,"seen":""}'],
+    ["string done", '{"done":"yes","confidence":0.9}'],
+    ["missing confidence", '{"done":true,"seen":""}'],
+    ["NaN-like confidence", '{"done":true,"confidence":"high"}'],
   ])("rejects %s", (_name, text) => {
-    expect(parseCupCheck(text).ok).toBe(false);
+    expect(parseStepCheck(text).ok).toBe(false);
+  });
+});
+
+describe("checkPrompt", () => {
+  it("embeds the step's visual question", () => {
+    expect(checkPrompt("Are there keys inside a shoe?")).toContain("Question: Are there keys inside a shoe?");
   });
 });
