@@ -40,11 +40,14 @@ export interface Mission {
   steps: Step[];
   praise: Line[];
   finale: Line;
+  /** Where this mission's voice clips live. Built-in missions: /missions/<id>/; generated: an offline pack. */
+  audio?: { base: string; ext: string };
 }
 
 export const DEMO_MISSION: Mission = demoHeistEs;
 
-export const clipUrl = (missionId: string, clipId: string) => `/missions/${missionId}/${clipId}.mp3`;
+export const clipUrl = (m: Pick<Mission, "id" | "audio">, clipId: string) =>
+  `${m.audio?.base ?? `/missions/${m.id}/`}${clipId}${m.audio?.ext ?? ".mp3"}`;
 
 export const castById = (m: Mission, id: string): CastMember => {
   const c = m.cast.find((x) => x.id === id);

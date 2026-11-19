@@ -1,6 +1,6 @@
 {
   "id": "demo-heist-es",
-  "version": 1,
+  "version": 2,
   "title": "The Breakfast Heist",
   "theme": "heist",
   "language": "es",
@@ -38,17 +38,16 @@
       ],
       "verb": "show",
       "new_words": [
-        "mano",
-        "mostrar"
+        "mano"
       ],
       "cefr": "A1"
     },
     {
       "id": "s2",
       "speaker": "lola",
-      "line": "Bien. Coge la taza y levántala.",
+      "line": "Bien. Levanta la taza.",
       "line_simple": "Levanta... la taza.",
-      "line_en": "Good. Pick up the cup and lift it.",
+      "line_en": "Good. Lift the cup.",
       "visual_check": "Is a person holding a cup up in the air?",
       "objects": [
         "cup"
@@ -74,7 +73,6 @@
       "verb": "place_on",
       "new_words": [
         "libro",
-        "encima",
         "mesa"
       ],
       "cefr": "A1"
@@ -93,7 +91,6 @@
       "verb": "place_inside",
       "new_words": [
         "llaves",
-        "dentro",
         "zapato"
       ],
       "cefr": "A1"

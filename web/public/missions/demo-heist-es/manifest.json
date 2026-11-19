@@ -10,15 +10,6 @@
       "verified_score": 1.0,
       "duration_s": 3.59
     },
-    "s2": {
-      "speaker": "lola",
-      "text": "Bien. Coge la taza y levántala.",
-      "kind": "normal",
-      "voice": "Kore",
-      "model": "gemini-3.8-flash-lite-tts",
-      "verified_score": 0.83,
-      "duration_s": 3.73
-    },
     "s3": {
       "speaker": "bruno",
       "text": "¡Rápido! Pon el libro encima de la mesa.",

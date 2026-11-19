@@ -13,10 +13,16 @@ export function unlockAudio(): void {
   audio();
 }
 
+/** Offline mission packs live in Cache Storage under their own URLs; built-in clips come from the network. */
+async function fromPackOrNetwork(url: string): Promise<Response> {
+  const cached = typeof caches !== "undefined" ? await caches.match(url) : undefined;
+  return cached ?? fetch(url);
+}
+
 function load(url: string): Promise<AudioBuffer> {
   let p = buffers.get(url);
   if (!p) {
-    p = fetch(url)
+    p = fromPackOrNetwork(url)
       .then((r) => {
         if (!r.ok) throw new Error(`Audio ${url}: HTTP ${r.status}`);
         return r.arrayBuffer();
@@ -69,6 +75,47 @@ export async function playClip(url: string, rate = 1): Promise<Playing> {
       return Math.min(1, peak / 64);
     },
   };
+}
+
+const BCP47: Record<string, string> = { es: "es-ES", fr: "fr-FR", de: "de-DE", en: "en-US" };
+
+/**
+ * Fallback when a voiced clip is missing (e.g. the free daily TTS quota ran out): the device's own
+ * speech synthesis. Lower quality, but the mission still plays.
+ */
+export function speakWithDevice(text: string, lang: string, rate = 0.95): Playing {
+  const synth = globalThis.speechSynthesis;
+  if (!synth) return { done: Promise.resolve(), stop: () => {}, level: () => 0 };
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = BCP47[lang] ?? lang;
+  u.rate = rate;
+  const voice = synth.getVoices().find((v) => v.lang.startsWith(lang));
+  if (voice) u.voice = voice;
+  let speaking = true;
+  const done = new Promise<void>((resolve) => {
+    u.onend = u.onerror = () => {
+      speaking = false;
+      resolve();
+    };
+  });
+  synth.cancel();
+  synth.speak(u);
+  const t0 = performance.now();
+  return {
+    done,
+    stop: () => synth.cancel(),
+    // No audio graph access for speech synthesis: animate a plausible level while speaking.
+    level: () => (speaking ? 0.35 + 0.3 * Math.abs(Math.sin((performance.now() - t0) / 90)) : 0),
+  };
+}
+
+/** Play a voiced clip, or fall back to device speech for the same line. */
+export async function playLine(url: string, text: string, lang: string): Promise<Playing & { device: boolean }> {
+  try {
+    return { ...(await playClip(url)), device: false };
+  } catch {
+    return { ...speakWithDevice(text, lang), device: true };
+  }
 }
 
 /** A short rising chime for a verified step (synthesized: no asset, works offline). */

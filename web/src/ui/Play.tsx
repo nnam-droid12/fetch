@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { InferenceSource } from "firebase/ai";
 import { castById, clipUrl, type Mission } from "../mission/types";
 import { openCamera } from "../camera";
-import { chime, playClip, preload, type Playing } from "../audio/voice";
+import { chime, playLine, preload, type Playing } from "../audio/voice";
 import { useFrameChecker } from "../game/useFrameChecker";
 import { Portrait } from "./Portrait";
 import { HowItWorks } from "./HowItWorks";
@@ -53,9 +53,9 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
         if (!cancelled) setCameraError(e instanceof Error ? e.message : String(e));
       });
     void preload([
-      ...mission.steps.map((s) => clipUrl(mission.id, s.id)),
-      ...mission.praise.map((p) => clipUrl(mission.id, p.id)),
-      clipUrl(mission.id, mission.finale.id),
+      ...mission.steps.map((s) => clipUrl(mission, s.id)),
+      ...mission.praise.map((p) => clipUrl(mission, p.id)),
+      clipUrl(mission, mission.finale.id),
     ]);
     return () => {
       cancelled = true;
@@ -63,10 +63,10 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
     };
   }, [mission]);
 
-  const speak = useCallback(async (clipId: string) => {
+  const speak = useCallback(async (clipId: string, text: string) => {
     playing.current?.stop();
     try {
-      const p = await playClip(clipUrl(mission.id, clipId));
+      const p = await playLine(clipUrl(mission, clipId), text, mission.language);
       playing.current = p;
       let raf = 0;
       const loop = () => {
@@ -80,7 +80,7 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
       setToast(`Couldn't play the voice line (${e instanceof Error ? e.message : e}).`);
     }
     setLevel(0);
-  }, [mission.id]);
+  }, [mission]);
 
   // Each new step: the character speaks, then you act.
   useEffect(() => {
@@ -88,7 +88,7 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
     let cancelled = false;
     // A short beat before the character speaks (also keeps state updates out of the effect body).
     const t = window.setTimeout(() => {
-      void speak(step.id).then(() => {
+      void speak(step.id, step.line).then(() => {
         if (!cancelled) setPhase("acting");
       });
     }, 350);
@@ -106,11 +106,11 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
       chime();
       const praise = mission.praise[stepIndex % mission.praise.length];
       void (async () => {
-        if (praise) await speak(praise.id);
+        if (praise) await speak(praise.id, praise.line);
         await new Promise((r) => setTimeout(r, 500));
         if (isFinal) {
           setPhase("finale");
-          await speak(mission.finale.id);
+          await speak(mission.finale.id, mission.finale.line);
           onDone({
             proofFrames: proof.current,
             provenWords: mission.steps.flatMap((s) => s.new_words),
@@ -139,7 +139,7 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
   const replay = async () => {
     if (!step || phase !== "acting") return;
     setPlays((n) => n + 1);
-    await speak(step.id);
+    await speak(step.id, step.line);
   };
 
   const ranOn = checker.lastLog?.ranOn;
