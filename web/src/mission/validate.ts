@@ -8,7 +8,14 @@ export interface InventoryItem {
   name_target: string;
   location?: string;
   confidence?: number;
+  /** false = furniture or fixed things: only a place (on/in/under/next to), never moved or lifted. */
+  movable?: boolean;
 }
+
+/** Verbs that move or hold every object they name. */
+const MOVES_ALL = new Set(["take", "lift", "show"]);
+/** Verbs that move their first object to/relative to the others. */
+const MOVES_FIRST = new Set(["place_inside", "place_on", "place_under", "place_next_to"]);
 
 /** What the model writes (cast, ids and audio are added by code). */
 export interface DraftStep {
@@ -140,7 +147,17 @@ export function validateMission(draft: unknown, ctx: ValidationContext): Validat
         errors.push(`${n}: visual_check must mention the ${item.name_en}.`);
       }
     }
+    // Safety: never ask the player to move or lift furniture / fixed objects.
+    const moved = MOVES_ALL.has(s.verb ?? "") ? s.objects : MOVES_FIRST.has(s.verb ?? "") ? s.objects.slice(0, 1) : [];
+    for (const id of moved) {
+      const item = inv.get(id);
+      if (item && item.movable === false) {
+        errors.push(`${n}: the ${item.name_en} is furniture; it can only be a place (on, under, inside, next to), never moved or held.`);
+      }
+    }
     if (isStr(s.visual_check)) {
+      const ids = s.objects.filter((id) => id.includes("-") && s.visual_check?.toLowerCase().includes(id));
+      if (ids.length) errors.push(`${n}: visual_check uses ids (${ids.join(", ")}); describe objects in plain English instead.`);
       if (!s.visual_check.trim().endsWith("?")) errors.push(`${n}: visual_check must be a yes/no question ending with "?".`);
       if (fold(s.visual_check) === prevCheck) errors.push(`${n}: visual_check repeats the previous step; each step must change the scene.`);
       prevCheck = fold(s.visual_check);

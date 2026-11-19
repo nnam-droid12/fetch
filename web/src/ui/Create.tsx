@@ -118,6 +118,8 @@ export function Create({ device, onPlay, onExit }: { device: DeviceStatus; onPla
       /* falls back to device speech */
     }
     const saved = savePack(m, { voiced: voiceReport.normal, usedFallback: report.usedFallback });
+    // Read by eval/gen-run.mjs (real-cloud generation runs); harmless for players.
+    (globalThis as { __fetchLastGeneration?: unknown }).__fetchLastGeneration = { inventory, report, voiceReport, mission: saved };
     setGen((g) => ({ ...g, voiceReport, voice: voiceReport.normal ? "Voices recorded and saved for offline play" : "Using your device's voice (cloud voices unavailable right now)" }));
     setMission(saved);
     setStage("ready");

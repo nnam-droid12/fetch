@@ -1,0 +1,200 @@
+{
+  "at": "2026-11-19T15:47:11.538Z",
+  "photos": [
+    "room.jpg"
+  ],
+  "settings": {
+    "theme": "heist",
+    "lang": "es",
+    "level": "A1"
+  },
+  "seconds": {
+    "inventory": 19.51,
+    "generationAndVoice": 75.292
+  },
+  "inventoryShown": [
+    "armchair / sillón / center, left",
+    "armchair / sillón / center, right",
+    "table / mesa / left foreground",
+    "table / mesa / right foreground",
+    "table / mesa / center background",
+    "rug / alfombra / center floor",
+    "pillow / cojín / on left armchair",
+    "pillow / cojín / on right armchair",
+    "bowl / bol / on right side table"
+  ],
+  "attempts": [
+    {
+      "errors": [],
+      "warnings": [],
+      "ms": 58152
+    }
+  ],
+  "usedFallback": false,
+  "reason": null,
+  "voice": {
+    "normal": true,
+    "simple": false,
+    "notes": [
+      "simple/gemini-3.8-flash-tts: AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/fetch-hybrid-2026/models/gemini-3.8-flash-tts:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10, model: gemini-3.8-flash-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 16h12m55.200524065s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.8-flash-tts\",\"location\":\"global\"},\"quotaValue\":\"10\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"58375s\"}] (AI/fetch-error)",
+      "simple/gemini-3.8-flash-lite-tts: clip 1 length doesn't match its text (×0.22)"
+    ]
+  },
+  "mission": {
+    "id": "gen-mwnq2jsz",
+    "version": 1,
+    "title": "The Secret Agent",
+    "theme": "heist",
+    "language": "es",
+    "level": "A1",
+    "cast": [
+      {
+        "id": "lola",
+        "name": "Lola",
+        "role": "Your handler",
+        "personality": "Calm, dry, secretly delighted when you get it right.",
+        "voice": "Kore",
+        "director_notes": "Urgent whisper, as if hiding behind a door.",
+        "tts_tag": "[whispers]"
+      },
+      {
+        "id": "bruno",
+        "name": "Bruno",
+        "role": "The nervous inside man",
+        "personality": "Jumpy, talks fast, always worried someone is coming.",
+        "voice": "Puck",
+        "director_notes": "Fast, breathless, comic panic.",
+        "tts_tag": "[excited]"
+      }
+    ],
+    "steps": [
+      {
+        "speaker": "lola",
+        "line": "Toma el cojín rápido.",
+        "line_simple": "Toma... el cojín.",
+        "line_en": "Take the pillow fast.",
+        "visual_check": "Is the player holding the pillow?",
+        "objects": [
+          "pillow-left"
+        ],
+        "verb": "take",
+        "new_words": [
+          "toma"
+        ],
+        "id": "s1",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "bruno",
+        "line": "Pon el cojín debajo del sillón.",
+        "line_simple": "Pon... el cojín... debajo.",
+        "line_en": "Put the pillow under the armchair.",
+        "visual_check": "Is the pillow under the armchair?",
+        "objects": [
+          "pillow-left",
+          "armchair-left"
+        ],
+        "verb": "place_under",
+        "new_words": [
+          "pon"
+        ],
+        "id": "s2",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "lola",
+        "line": "Toma el bol.",
+        "line_simple": "Toma... el bol.",
+        "line_en": "Take the bowl.",
+        "visual_check": "Is the player holding the bowl?",
+        "objects": [
+          "bowl-snacks"
+        ],
+        "verb": "take",
+        "new_words": [
+          "bol"
+        ],
+        "id": "s3",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "bruno",
+        "line": "Pon el bol encima de la mesa.",
+        "line_simple": "Pon... el bol... encima.",
+        "line_en": "Put the bowl on the table.",
+        "visual_check": "Is the bowl on the table?",
+        "objects": [
+          "bowl-snacks",
+          "console-table"
+        ],
+        "verb": "place_on",
+        "new_words": [
+          "encima",
+          "mesa"
+        ],
+        "id": "s4",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "lola",
+        "line": "Toma el otro cojín.",
+        "line_simple": "Toma... el otro cojín.",
+        "line_en": "Take the other pillow.",
+        "visual_check": "Is the player holding the other pillow?",
+        "objects": [
+          "pillow-right"
+        ],
+        "verb": "take",
+        "new_words": [
+          "otro"
+        ],
+        "id": "s5",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "bruno",
+        "line": "Pon el cojín al lado de la alfombra.",
+        "line_simple": "Pon... el cojín... al lado.",
+        "line_en": "Put the pillow next to the rug.",
+        "visual_check": "Is the pillow next to the rug?",
+        "objects": [
+          "pillow-right",
+          "rug"
+        ],
+        "verb": "place_next_to",
+        "new_words": [
+          "lado",
+          "alfombra"
+        ],
+        "id": "s6",
+        "cefr": "A1"
+      }
+    ],
+    "praise": [
+      {
+        "id": "p1",
+        "speaker": "lola",
+        "line": "Muy bien, agente."
+      },
+      {
+        "id": "p2",
+        "speaker": "bruno",
+        "line": "¡Perfecto!"
+      },
+      {
+        "id": "p3",
+        "speaker": "lola",
+        "line": "Excelente trabajo."
+      }
+    ],
+    "finale": {
+      "id": "fin",
+      "speaker": "bruno",
+      "line": "¡Misión cumplida!"
+    },
+    "audio": {
+      "base": "/packs/gen-mwnq2jsz/",
+      "ext": ".wav"
+    }
+  }
+}

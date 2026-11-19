@@ -91,6 +91,24 @@ describe("validateMission", () => {
   });
 });
 
+describe("furniture and ids", () => {
+  const withFurniture = { ...ctx, inventory: [...inventory, { id: "small-table", name_en: "small table", name_target: "mesita", movable: false }] };
+
+  it("rejects moving or lifting furniture, but allows it as a place", () => {
+    const d = draft();
+    d.steps[1] = { ...d.steps[1]!, objects: ["small-table"], verb: "lift", visual_check: "Is the small table lifted off the floor?" };
+    expect(validateMission(d, withFurniture).errors.join(" | ")).toMatch(/Step 2: the small table is furniture/);
+    d.steps[1] = { ...d.steps[1]!, objects: ["cup", "small-table"], verb: "place_on", visual_check: "Is the cup on the small table?" };
+    expect(validateMission(d, withFurniture).errors.join(" | ")).not.toMatch(/furniture/);
+  });
+
+  it("rejects inventory ids inside the camera question", () => {
+    const d = draft();
+    d.steps[1] = { ...d.steps[1]!, objects: ["cup", "small-table"], verb: "place_on", visual_check: "Is the cup on the small-table?" };
+    expect(validateMission(d, withFurniture).errors.join(" | ")).toMatch(/visual_check uses ids \(small-table\)/);
+  });
+});
+
 describe("regional words and repair", () => {
   it("rejects Spanish 'coger' forms, even when listed as new words", () => {
     const d = draft();

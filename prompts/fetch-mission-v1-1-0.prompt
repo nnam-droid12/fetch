@@ -34,6 +34,7 @@ input:
             id: { type: string }
             name_en: { type: string }
             name_target: { type: string }
+            kind: { type: string, description: "movable, or furniture (only a place)" }
       allowed_verbs: { type: array, items: { type: string } }
       missed_words: { type: array, items: { type: string } }
       feedback: { type: array, items: { type: string } }
@@ -82,11 +83,12 @@ a camera model checks the result with your visual_check question.
 
 Hard rules (code rejects any mission that breaks them):
 - Use ONLY objects from the inventory, referenced by their id. Never mention other objects.
+- Furniture is only a place: the player may put things on, in, under or next to it, but never take, lift, show or move it.
 - verb must be one of the allowed verbs. Use "gesture" (with no objects) only for body gestures like waving.
 - Never ask the player to climb, run, jump, throw, eat, drink, leave the room, go outside, or touch anything hot, sharp, electrical, a person or an animal.
 - Each line has at most {{max_words}} words and uses everyday {{level}} vocabulary.
 - Each step must change the scene, so its visual_check is false before the step and true after it.
-- visual_check is in English, ends with "?", and names every object in the step.
+- visual_check is in English, ends with "?", and names every object in plain words (e.g. "the blue cup"), never by id.
 - Introduce 4 to 8 new words in total across the mission.
 - Keep it light, warm and adult-friendly. No violence, no death.
 
@@ -101,7 +103,7 @@ Cast:
 
 Inventory (id: English / {{language_name}}):
 {{#each inventory}}
-- {{id}}: {{name_en}} / {{name_target}}
+- {{id}}: {{name_en}} / {{name_target}} ({{kind}})
 {{/each}}
 
 Allowed verbs: {{#each allowed_verbs}}{{this}} {{/each}}

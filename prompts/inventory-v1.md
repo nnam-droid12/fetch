@@ -13,5 +13,7 @@ Rules:
 - name_en: short English name. name_target: the everyday {{LANGUAGE}} noun, without an article.
 - location: a few English words saying where it is (e.g. "on the desk, left").
 - confidence: 0 to 1, how sure you are it is really there.
+- movable: true if one adult can safely pick it up with one hand (cup, book, pillow, shoe);
+  false for furniture or fixed things (table, chair, armchair, bed, shelf, rug, door, TV).
 
-Reply only with JSON: {"objects": [{"id", "name_en", "name_target", "location", "confidence"}]}.
+Reply only with JSON: {"objects": [{"id", "name_en", "name_target", "location", "confidence", "movable"}]}.

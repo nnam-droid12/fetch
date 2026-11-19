@@ -23,8 +23,9 @@ const SCHEMA = {
           name_target: { type: "string" },
           location: { type: "string" },
           confidence: { type: "number" },
+          movable: { type: "boolean" },
         },
-        required: ["id", "name_en", "name_target", "confidence"],
+        required: ["id", "name_en", "name_target", "confidence", "movable"],
       },
     },
   },
@@ -58,7 +59,9 @@ export function cleanInventory(raw: unknown, max = 20): InventoryItem[] {
     const id = (o.id || o.name_en).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     if (!id || seen.has(id) || isDeniedObject(o.name_en) || (o.confidence ?? 1) < 0.4) continue;
     seen.add(id);
-    out.push({ id, name_en: o.name_en.trim(), name_target: o.name_target.trim(), location: o.location, confidence: o.confidence });
+    // Unknown mobility is treated as furniture: code never asks the player to move it.
+    const movable = o.movable === true;
+    out.push({ id, name_en: o.name_en.trim(), name_target: o.name_target.trim(), location: o.location, confidence: o.confidence, movable });
     if (out.length >= max) break;
   }
   return out;

@@ -18,6 +18,7 @@ describe("cleanInventory", () => {
       ],
     });
     expect(items.map((i) => i.id)).toEqual(["blue-cup", "shoe"]);
+    expect(items.every((i) => i.movable === false)).toBe(true); // mobility not stated → treated as furniture
   });
 
   it("caps the list and rejects a malformed reply", () => {

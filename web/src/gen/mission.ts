@@ -9,7 +9,7 @@ import { repairDraft, validateMission, type InventoryItem, type MissionDraft, ty
 import type { CastMember, Mission } from "../mission/types";
 
 /** Server prompt template mirrored from prompts/fetch-mission-v1-0-0.prompt. Remote Config in M3. */
-export const MISSION_TEMPLATE_ID = "fetch-mission-v1-0-0";
+export const MISSION_TEMPLATE_ID = "fetch-mission-v1-1-0";
 export const MAX_ATTEMPTS = 3; // first try + 2 retries with the validator's errors
 
 export interface Theme {
@@ -85,7 +85,12 @@ export async function generateMission(o: {
     theme_title: o.theme.title,
     theme_scene: o.theme.scene,
     cast: o.theme.cast.map(({ id: cid, name, role, personality }) => ({ id: cid, name, role, personality })),
-    inventory: o.inventory.map(({ id: iid, name_en, name_target }) => ({ id: iid, name_en, name_target })),
+    inventory: o.inventory.map(({ id: iid, name_en, name_target, movable }) => ({
+      id: iid,
+      name_en,
+      name_target,
+      kind: movable === false ? "furniture: only a place, never move it" : "movable",
+    })),
     allowed_verbs: safety.allowed_verbs,
     ...(o.missedWords?.length ? { missed_words: o.missedWords } : {}),
   };

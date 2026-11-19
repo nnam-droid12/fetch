@@ -58,7 +58,7 @@ test("a player creates a mission from their room and completes it", async ({ pag
       calls.push("inventory");
       const objects = ["cup:taza", "book:libro", "table:mesa", "keys:llaves", "shoe:zapato", "hand:mano", "kettle:hervidor"].map((s) => {
         const [en, es] = s.split(":");
-        return { id: en, name_en: en === "kettle" ? "electric kettle" : en, name_target: es, location: "on the desk", confidence: 0.9 };
+        return { id: en, name_en: en === "kettle" ? "electric kettle" : en, name_target: es, location: "on the desk", confidence: 0.9, movable: en !== "table" };
       });
       return reply(route, text(JSON.stringify({ objects })));
     }
@@ -79,6 +79,7 @@ test("a player creates a mission from their room and completes it", async ({ pag
   await page.getByRole("button", { name: "Create my mission" }).click();
 
   await expect(page.getByText("Voices recorded and saved for offline play")).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText("Mission written and checked")).toBeVisible();
   await page.getByRole("button", { name: "Start mission" }).click();
   await expect(page.getByRole("heading", { name: "Misión cumplida." })).toBeVisible({ timeout: 150_000 });
 
