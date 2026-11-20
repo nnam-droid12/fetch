@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -152,8 +153,8 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
         CameraPreview(onReady = { previewView = it; if (phase == Phase.CAMERA) phase = Phase.SPEAKING })
         if (cs.inFlight) Box(Modifier.fillMaxSize().border(4.dp, Palette.Amber.copy(alpha = 0.7f)))
 
-        // Top bar: back, step progress, where the last check ran.
-        Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Top bar: back, step progress.
+        Row(Modifier.fillMaxWidth().safeDrawingPadding().padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = onExit) { Text("←", color = Palette.Paper) }
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 mission.steps.forEachIndexed { i, _ ->
@@ -177,7 +178,7 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
         }
 
         // Character card + status at the bottom.
-        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().safeDrawingPadding().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (step != null) {
                 val sp = mission.speaker(step.speaker)
                 Row(

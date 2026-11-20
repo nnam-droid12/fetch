@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -36,6 +37,8 @@ private val router = Router()
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Draw edge to edge on every Android version; screens pad themselves for the system bars.
+        enableEdgeToEdge()
         Config.init()
         setContent {
             MaterialTheme(colorScheme = darkColorScheme(primary = Palette.Amber, background = Palette.Ink)) { FetchRoot() }

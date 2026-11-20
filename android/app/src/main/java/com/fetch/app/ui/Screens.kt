@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -50,7 +51,7 @@ fun Cta(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enable
 @Composable
 fun HomeScreen(missions: List<Mission>, deviceText: String, onPlay: (Mission) -> Unit, hasCamera: Boolean, onAskCamera: () -> Unit) {
     Column(
-        Modifier.fillMaxSize().background(Palette.Ink).verticalScroll(rememberScrollState()).padding(20.dp),
+        Modifier.fillMaxSize().background(Palette.Ink).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text("Fetch", color = Palette.Paper, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
@@ -109,7 +110,7 @@ fun langName(code: String) = when (code) {
 @Composable
 fun CompleteScreen(mission: Mission, result: MissionResult, stats: Summary, onAgain: () -> Unit, onHome: () -> Unit) {
     Column(
-        Modifier.fillMaxSize().background(Palette.Ink).verticalScroll(rememberScrollState()).padding(20.dp),
+        Modifier.fillMaxSize().background(Palette.Ink).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Text("MISSION COMPLETE", color = Palette.Amber, fontSize = 12.sp, fontWeight = FontWeight.Bold)
