@@ -1,0 +1,208 @@
+{
+  "at": "2026-11-20T15:56:47.599Z",
+  "summary": {
+    "template": "fetch-mission-v1-1-0",
+    "runs": 9,
+    "interruptedByCallFailure": 0,
+    "firstTryPass": 56,
+    "firstTryN": 9,
+    "within3N": 9,
+    "passWithin3": 100,
+    "fallback": 0,
+    "medianCallMs": 13375,
+    "byLanguage": {
+      "es": {
+        "firstTry": 0,
+        "within3": 100
+      },
+      "fr": {
+        "firstTry": 67,
+        "within3": 100
+      },
+      "de": {
+        "firstTry": 100,
+        "within3": 100
+      }
+    },
+    "topRejections": [
+      [
+        "visual_check must mention the _.",
+        3
+      ],
+      [
+        "the _ is furniture; it can only be a place _, never moved or held.",
+        3
+      ],
+      [
+        "avoid _ _; use a neutral word.",
+        2
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "room": "living",
+      "theme": "heist",
+      "language": "es",
+      "level": "A1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 34984,
+          "errors": [
+            "Step 5: visual_check must mention the remote control.",
+            "Step 6: visual_check must mention the remote control."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 16305,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "heist",
+      "language": "fr",
+      "level": "A2",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 21101,
+          "errors": [
+            "Step 1: the table is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 9004,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "heist",
+      "language": "de",
+      "level": "B1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 12354,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "kitchen",
+      "language": "es",
+      "level": "A2",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 12176,
+          "errors": [
+            "Step 3: avoid \"coge\" (vulgar or confusing in some regions); use a neutral word.",
+            "Step 7: the table is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 12253,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "kitchen",
+      "language": "fr",
+      "level": "B1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 13375,
+          "errors": [],
+          "transientRetries": 1
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "kitchen",
+      "language": "de",
+      "level": "A1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 12755,
+          "errors": [],
+          "transientRetries": 1
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "market",
+      "language": "es",
+      "level": "B1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 22024,
+          "errors": [
+            "Step 4: visual_check must mention the remote control.",
+            "Step 5: the rug is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 11607,
+          "errors": [
+            "Step 2: avoid \"coge\" (vulgar or confusing in some regions); use a neutral word."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 11997,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "market",
+      "language": "fr",
+      "level": "A1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 21436,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "market",
+      "language": "de",
+      "level": "A2",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 31560,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    }
+  ]
+}

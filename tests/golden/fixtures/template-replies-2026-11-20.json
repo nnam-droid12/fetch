@@ -1,0 +1,873 @@
+{
+  "capturedAt": "2026-11-20T15:56:47.610Z",
+  "template": "fetch-mission-v1-1-0",
+  "source": "eval/validator-stats.eval.ts (real calls)",
+  "replies": [
+    {
+      "room": "living",
+      "theme": "heist",
+      "language": "es",
+      "level": "A1",
+      "attempt": 1,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "cojín",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "libro",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "taza",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "mando",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "cuenco",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "mesa",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "sillón",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "alfombra",
+          "movable": false
+        }
+      ],
+      "feedback": [],
+      "raw": "{\n  \"title\": \"The Secret Spy\",\n  \"steps\": [\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Toma el libro.\",\n      \"line_simple\": \"Toma... el libro.\",\n      \"line_en\": \"Take the book.\",\n      \"visual_check\": \"Is the book in the player's hand?\",\n      \"objects\": [\n        \"book\"\n      ],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"toma\",\n        \"el\",\n        \"libro\"\n      ]\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Pon el libro sobre la mesa.\",\n      \"line_simple\": \"Pon... el libro... sobre la mesa.\",\n      \"line_en\": \"Put the book on the table.\",\n      \"visual_check\": \"Is the book on the table?\",\n      \"objects\": [\n        \"book\",\n        \"table\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"pon\",\n        \"sobre\",\n        \"mesa\"\n      ]\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Toma la taza.\",\n      \"line_simple\": \"Toma... la taza.\",\n      \"line_en\": \"Take the cup.\",\n      \"visual_check\": \"Is the cup in the player's hand?\",\n      \"objects\": [\n        \"cup\"\n      ],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"la\",\n        \"taza\"\n      ]\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Pon la taza bajo el cojín.\",\n      \"line_simple\": \"Pon... la taza... bajo el cojín.\",\n      \"line_en\": \"Put the cup under the pillow.\",\n      \"visual_check\": \"Is the cup under the pillow?\",\n      \"objects\": [\n        \"cup\",\n        \"pillow\"\n      ],\n      \"verb\": \"place_under\",\n      \"new_words\": [\n        \"bajo\",\n        \"cojín\"\n      ]\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Toma el mando.\",\n      \"line_simple\": \"Toma... el mando.\",\n      \"line_en\": \"Take the remote.\",\n      \"visual_check\": \"Is the remote in the player's hand?\",\n      \"objects\": [\n        \"remote\"\n      ],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"mando\"\n      ]\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Pon el mando dentro del cuenco.\",\n      \"line_simple\": \"Pon... el mando... dentro del cuenco.\",\n      \"line_en\": \"Put the remote inside the bowl.\",\n      \"visual_check\": \"Is the remote inside the bowl?\",\n      \"objects\": [\n        \"remote\",\n        \"bowl\"\n      ],\n      \"verb\": \"place_inside\",\n      \"new_words\": [\n        \"dentro\",\n        \"cuenco\"\n      ]\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Muy bien.\"\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Perfecto.\"\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Excelente.\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"bruno\",\n    \"line\": \"Misión cumplida, agente.\"\n  }\n}",
+      "errors": [
+        "Step 5: visual_check must mention the remote control.",
+        "Step 6: visual_check must mention the remote control."
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "heist",
+      "language": "es",
+      "level": "A1",
+      "attempt": 2,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "cojín",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "libro",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "taza",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "mando",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "cuenco",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "mesa",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "sillón",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "alfombra",
+          "movable": false
+        }
+      ],
+      "feedback": [
+        "Step 5: visual_check must mention the remote control.",
+        "Step 6: visual_check must mention the remote control."
+      ],
+      "raw": "{\n  \"title\": \"Secret Agent Mission\",\n  \"steps\": [\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Toma el libro rápido.\",\n      \"line_simple\": \"Toma ... el ... libro.\",\n      \"line_en\": \"Take the book fast.\",\n      \"visual_check\": \"Is the book in the player hand?\",\n      \"objects\": [\"book\"],\n      \"verb\": \"take\",\n      \"new_words\": [\"toma\", \"libro\"]\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Pon el libro en la mesa.\",\n      \"line_simple\": \"Pon ... el ... libro ... en ... la ... mesa.\",\n      \"line_en\": \"Put the book on the table.\",\n      \"visual_check\": \"Is the book on the table?\",\n      \"objects\": [\"book\", \"table\"],\n      \"verb\": \"place_on\",\n      \"new_words\": [\"pon\", \"mesa\"]\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Toma la taza ahora.\",\n      \"line_simple\": \"Toma ... la ... taza.\",\n      \"line_en\": \"Take the cup now.\",\n      \"visual_check\": \"Is the cup in the player hand?\",\n      \"objects\": [\"cup\"],\n      \"verb\": \"take\",\n      \"new_words\": [\"taza\"]\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Pon la taza bajo el cojín.\",\n      \"line_simple\": \"Pon ... la ... taza ... bajo ... el ... cojín.\",\n      \"line_en\": \"Put the cup under the pillow.\",\n      \"visual_check\": \"Is the cup under the pillow?\",\n      \"objects\": [\"cup\", \"pillow\"],\n      \"verb\": \"place_under\",\n      \"new_words\": [\"bajo\", \"cojín\"]\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Toma el mando.\",\n      \"line_simple\": \"Toma ... el ... mando.\",\n      \"line_en\": \"Take the remote control.\",\n      \"visual_check\": \"Is the remote control in the player hand?\",\n      \"objects\": [\"remote\"],\n      \"verb\": \"take\",\n      \"new_words\": [\"mando\"]\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Pon el mando dentro del cuenco.\",\n      \"line_simple\": \"Pon ... el ... mando ... dentro ... del ... cuenco.\",\n      \"line_en\": \"Put the remote control inside the bowl.\",\n      \"visual_check\": \"Is the remote control inside the bowl?\",\n      \"objects\": [\"remote\", \"bowl\"],\n      \"verb\": \"place_inside\",\n      \"new_words\": [\"dentro\", \"cuenco\"]\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Muy bien, agente.\"\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"¡Perfecto!\"\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Buen trabajo.\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"bruno\",\n    \"line\": \"Nadie va a ver nada.\"\n  }\n}",
+      "errors": []
+    },
+    {
+      "room": "living",
+      "theme": "heist",
+      "language": "fr",
+      "level": "A2",
+      "attempt": 1,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "coussin",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "livre",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "tasse",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "télécommande",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "bol",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "table",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "fauteuil",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "tapis",
+          "movable": false
+        }
+      ],
+      "feedback": [],
+      "raw": "{\n  \"title\": \"The Secret Heist\",\n  \"steps\": [\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Agent, prenez le livre sur la table.\",\n      \"line_simple\": \"Agent... prenez... le livre... sur la table.\",\n      \"line_en\": \"Agent, take the book on the table.\",\n      \"visual_check\": \"Is the book off the table?\",\n      \"objects\": [\"book\", \"table\"],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"agent\",\n        \"prenez\"\n      ]\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Cachez le livre sous le coussin, vite !\",\n      \"line_simple\": \"Cachez... le livre... sous le coussin... vite !\",\n      \"line_en\": \"Hide the book under the pillow, quickly!\",\n      \"visual_check\": \"Is the book under the pillow on the armchair?\",\n      \"objects\": [\"book\", \"pillow\", \"armchair\"],\n      \"verb\": \"place_under\",\n      \"new_words\": [\n        \"cachez\",\n        \"sous\"\n      ]\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Bien. Maintenant, prenez la tasse.\",\n      \"line_simple\": \"Bien... maintenant... prenez... la tasse.\",\n      \"line_en\": \"Good. Now, take the cup.\",\n      \"visual_check\": \"Is the cup lifted or held by the player?\",\n      \"objects\": [\"cup\"],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"maintenant\",\n        \"tasse\"\n      ]\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Posez la tasse sur la table.\",\n      \"line_simple\": \"Posez... la tasse... sur la table.\",\n      \"line_en\": \"Place the cup on the table.\",\n      \"visual_check\": \"Is the cup on the table?\",\n      \"objects\": [\"cup\", \"table\"],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"posez\"\n      ]\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Prenez la télécommande.\",\n      \"line_simple\": \"Prenez... la télécommande.\",\n      \"line_en\": \"Take the remote control.\",\n      \"visual_check\": \"Is the remote control off its original spot?\",\n      \"objects\": [\"remote\"],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"télécommande\"\n      ]\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Mettez la télécommande dans le bol.\",\n      \"line_simple\": \"Mettez... la télécommande... dans... le bol.\",\n      \"line_en\": \"Put the remote control in the bowl.\",\n      \"visual_check\": \"Is the remote control inside the bowl?\",\n      \"objects\": [\"remote\", \"bowl\"],\n      \"verb\": \"place_inside\",\n      \"new_words\": [\n        \"bol\",\n        \"dans\"\n      ]\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Parfait.\"\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Incroyable !\"\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Très bien.\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"bruno\",\n    \"line\": \"La mission est un succès total !\"\n  }\n}",
+      "errors": [
+        "Step 1: the table is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "heist",
+      "language": "fr",
+      "level": "A2",
+      "attempt": 2,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "coussin",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "livre",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "tasse",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "télécommande",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "bol",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "table",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "fauteuil",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "tapis",
+          "movable": false
+        }
+      ],
+      "feedback": [
+        "Step 1: the table is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+      ],
+      "raw": "{\n  \"title\": \"The Secret Mission\",\n  \"steps\": [\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Agent, cachez le livre rouge sous la table.\",\n      \"line_simple\": \"Agent... cachez le livre... sous la table.\",\n      \"line_en\": \"Agent, hide the red book under the table.\",\n      \"visual_check\": \"Is the red book under the table?\",\n      \"objects\": [\n        \"book\",\n        \"table\"\n      ],\n      \"verb\": \"place_under\",\n      \"new_words\": [\n        \"agent\",\n        \"cachez\",\n        \"sous\"\n      ]\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Vite, prenez la tasse et mettez-la sur la table.\",\n      \"line_simple\": \"Vite... prenez la tasse... sur la table.\",\n      \"line_en\": \"Quick, take the cup and put it on the table.\",\n      \"visual_check\": \"Is the cup on the table?\",\n      \"objects\": [\n        \"cup\",\n        \"table\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"vite\",\n        \"prenez\",\n        \"tasse\"\n      ]\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Maintenant, mettez le bol dans le fauteuil.\",\n      \"line_simple\": \"Maintenant... mettez le bol... dans le fauteuil.\",\n      \"line_en\": \"Now, put the bowl in the armchair.\",\n      \"visual_check\": \"Is the bowl in the armchair?\",\n      \"objects\": [\n        \"bowl\",\n        \"armchair\"\n      ],\n      \"verb\": \"place_inside\",\n      \"new_words\": [\n        \"maintenant\",\n        \"bol\",\n        \"dans\"\n      ]\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Cachez la télécommande sous le coussin.\",\n      \"line_simple\": \"Cachez la télécommande... sous le coussin.\",\n      \"line_en\": \"Hide the remote control under the pillow.\",\n      \"visual_check\": \"Is the remote control under the pillow?\",\n      \"objects\": [\n        \"remote\",\n        \"pillow\"\n      ],\n      \"verb\": \"place_under\",\n      \"new_words\": [\n        \"télécommande\",\n        \"coussin\"\n      ]\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Posez le oreiller sur le tapis.\",\n      \"line_simple\": \"Posez le oreiller... sur le tapis.\",\n      \"line_en\": \"Place the pillow on the rug.\",\n      \"visual_check\": \"Is the pillow on the rug?\",\n      \"objects\": [\n        \"pillow\",\n        \"rug\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"posez\",\n        \"tapis\"\n      ]\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Bravo agent, montrez vos mains.\",\n      \"line_simple\": \"Bravo agent... montrez vos mains.\",\n      \"line_en\": \"Well done agent, show your hands.\",\n      \"visual_check\": \"Are your hands shown?\",\n      \"objects\": [],\n      \"verb\": \"gesture\",\n      \"new_words\": [\n        \"mains\"\n      ]\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Parfait travail !\"\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Personne ne sait rien !\"\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Excellent agent !\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"lola\",\n    \"line\": \"Mission accomplie. Reposez-vous.\"\n  }\n}",
+      "errors": []
+    },
+    {
+      "room": "living",
+      "theme": "heist",
+      "language": "de",
+      "level": "B1",
+      "attempt": 1,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "Kissen",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "Buch",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "Tasse",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "Fernbedienung",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "Schüssel",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "Tisch",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "Sessel",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "Teppich",
+          "movable": false
+        }
+      ],
+      "feedback": [],
+      "raw": "{\n  \"title\": \"Operation Living Room\",\n  \"steps\": [\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Agent, das Spiel beginnt. Verstecke das Buch unter dem Kissen.\",\n      \"line_simple\": \"Agent... verstecke das Buch... unter dem Kissen.\",\n      \"line_en\": \"Agent, the game begins. Hide the book under the pillow.\",\n      \"visual_check\": \"Is the book under the pillow?\",\n      \"objects\": [\n        \"book\",\n        \"pillow\"\n      ],\n      \"verb\": \"place_under\",\n      \"new_words\": [\n        \"verstecke\",\n        \"Buch\",\n        \"Kissen\"\n      ]\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Sie kommen! Schnell, lege die Tasse auf den Tisch.\",\n      \"line_simple\": \"Sie kommen! Schnell... lege die Tasse... auf den Tisch.\",\n      \"line_en\": \"They are coming! Quick, put the cup on the table.\",\n      \"visual_check\": \"Is the cup on the table?\",\n      \"objects\": [\n        \"cup\",\n        \"table\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"schnell\",\n        \"Tasse\",\n        \"Tisch\"\n      ]\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Gute Arbeit. Platziere nun die Schüssel neben das Buch auf dem Tisch.\",\n      \"line_simple\": \"Gute Arbeit... platziere die Schüssel... neben das Buch.\",\n      \"line_en\": \"Good work. Now place the bowl next to the book on the table.\",\n      \"visual_check\": \"Is the bowl next to the book on the table?\",\n      \"objects\": [\n        \"bowl\",\n        \"book\",\n        \"table\"\n      ],\n      \"verb\": \"place_next_to\",\n      \"new_words\": [\n        \"Schüssel\",\n        \"neben\"\n      ]\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Ich höre Schritte! Nimm die Fernbedienung.\",\n      \"line_simple\": \"Ich höre Schritte! Nimm... die Fernbedienung.\",\n      \"line_en\": \"I hear footsteps! Take the remote control.\",\n      \"visual_check\": \"Is the remote control being held?\",\n      \"objects\": [\n        \"remote\"\n      ],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"Schritte\",\n        \"Fernbedienung\"\n      ]\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Verstecke die Fernbedienung unter dem Sessel.\",\n      \"line_simple\": \"Verstecke die Fernbedienung... unter dem Sessel.\",\n      \"line_en\": \"Hide the remote control under the armchair.\",\n      \"visual_check\": \"Is the remote control under the armchair?\",\n      \"objects\": [\n        \"remote\",\n        \"armchair\"\n      ],\n      \"verb\": \"place_under\",\n      \"new_words\": [\n        \"Sessel\"\n      ]\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Perfekt. Zeige mir jetzt deine leeren Hände.\",\n      \"line_simple\": \"Perfekt... zeige mir... deine leeren Hände.\",\n      \"line_en\": \"Perfect. Now show me your empty hands.\",\n      \"visual_check\": \"Are the hands empty and shown to the camera?\",\n      \"objects\": [],\n      \"verb\": \"gesture\",\n      \"new_words\": [\n        \"Hände\"\n      ]\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Ausgezeichnet gemacht, Agent.\"\n    },\n    {\n      \"speaker\": \"bruno\",\n      \"line\": \"Niemand hat uns gesehen!\"\n    },\n    {\n      \"speaker\": \"lola\",\n      \"line\": \"Du bist ein echter Profi.\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"lola\",\n    \"line\": \"Die Mission war ein voller Erfolg. Gute Arbeit.\"\n  }\n}",
+      "errors": []
+    },
+    {
+      "room": "living",
+      "theme": "kitchen",
+      "language": "es",
+      "level": "A2",
+      "attempt": 1,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "cojín",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "libro",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "taza",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "mando",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "cuenco",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "mesa",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "sillón",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "alfombra",
+          "movable": false
+        }
+      ],
+      "feedback": [],
+      "raw": "{\n  \"title\": \"Kitchen Rush\",\n  \"steps\": [\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"¡Hola! Toma el libro para la receta.\",\n      \"line_simple\": \"Toma ... el ... libro.\",\n      \"line_en\": \"Hello! Take the book for the recipe.\",\n      \"visual_check\": \"Is the player holding the book?\",\n      \"objects\": [\n        \"book\"\n      ],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"receta\",\n        \"libro\"\n      ]\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Pon el libro sobre la mesa.\",\n      \"line_simple\": \"Pon ... el ... libro ... sobre ... la ... mesa.\",\n      \"line_en\": \"Put the book on the table.\",\n      \"visual_check\": \"Is the book on the table?\",\n      \"objects\": [\n        \"book\",\n        \"table\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"mesa\"\n      ]\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"Bien. Ahora coge la taza.\",\n      \"line_simple\": \"Coge ... la ... taza.\",\n      \"line_en\": \"Good. Now take the cup.\",\n      \"visual_check\": \"Is the player holding the cup?\",\n      \"objects\": [\n        \"cup\"\n      ],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"taza\"\n      ]\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Coloca la taza junto al libro.\",\n      \"line_simple\": \"Coloca ... la ... taza ... junto ... al ... libro.\",\n      \"line_en\": \"Place the cup next to the book.\",\n      \"visual_check\": \"Is the cup next to the book on the table?\",\n      \"objects\": [\n        \"cup\",\n        \"book\",\n        \"table\"\n      ],\n      \"verb\": \"place_next_to\",\n      \"new_words\": [\n        \"junto\"\n      ]\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"¡Rápido! Toma el cuenco.\",\n      \"line_simple\": \"Toma ... el ... cuenco.\",\n      \"line_en\": \"Quick! Take the bowl.\",\n      \"visual_check\": \"Is the player holding the bowl?\",\n      \"objects\": [\n        \"bowl\"\n      ],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"cuenco\"\n      ]\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Pon el cuenco sobre la mesa.\",\n      \"line_simple\": \"Pon ... el ... cuenco ... sobre ... la ... mesa.\",\n      \"line_en\": \"Put the bowl on the table.\",\n      \"visual_check\": \"Is the bowl on the table?\",\n      \"objects\": [\n        \"bowl\",\n        \"table\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"sobre\"\n      ]\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"¡Perfecto! Todo listo para cenar.\",\n      \"line_simple\": \"Todo ... listo.\",\n      \"line_en\": \"Perfect! Everything ready for dinner.\",\n      \"visual_check\": \"Are the book, cup, and bowl on the table?\",\n      \"objects\": [\n        \"book\",\n        \"cup\",\n        \"bowl\",\n        \"table\"\n      ],\n      \"verb\": \"show\",\n      \"new_words\": [\n        \"cenar\",\n        \"listo\"\n      ]\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"¡Excelente trabajo!\"\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"¡Muy bien hecho!\"\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"¡Fantástico!\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"ana\",\n    \"line\": \"Los invitados ya pueden venir a comer.\"\n  }\n}",
+      "errors": [
+        "Step 3: avoid \"coge\" (vulgar or confusing in some regions); use a neutral word.",
+        "Step 7: the table is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "kitchen",
+      "language": "es",
+      "level": "A2",
+      "attempt": 2,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "cojín",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "libro",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "taza",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "mando",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "cuenco",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "mesa",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "sillón",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "alfombra",
+          "movable": false
+        }
+      ],
+      "feedback": [
+        "Step 3: avoid \"coge\" (vulgar or confusing in some regions); use a neutral word.",
+        "Step 7: the table is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+      ],
+      "raw": "{\n  \"title\": \"Kitchen Rush\",\n  \"steps\": [\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"¡Bienvenido! Pon la taza encima de la mesa.\",\n      \"line_simple\": \"Pon ... la taza ... encima de la mesa.\",\n      \"line_en\": \"Welcome! Put the cup on top of the table.\",\n      \"visual_check\": \"Is the cup on the table?\",\n      \"objects\": [\"cup\", \"table\"],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"taza\",\n        \"mesa\"\n      ]\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Muy bien. Ahora toma el cuenco y ponlo al lado de la taza.\",\n      \"line_simple\": \"Toma ... el cuenco ... y ponlo ... al lado de la taza.\",\n      \"line_en\": \"Very good. Now take the bowl and put it next to the cup.\",\n      \"visual_check\": \"Is the bowl next to the cup on the table?\",\n      \"objects\": [\"bowl\", \"cup\", \"table\"],\n      \"verb\": \"place_next_to\",\n      \"new_words\": [\n        \"cuenco\",\n        \"lado\"\n      ]\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"¡Rápido! Toma el libro y ponlo debajo de la mesa.\",\n      \"line_simple\": \"Toma ... el libro ... y ponlo ... debajo de la mesa.\",\n      \"line_en\": \"Quick! Take the book and put it under the table.\",\n      \"visual_check\": \"Is the book under the table?\",\n      \"objects\": [\"book\", \"table\"],\n      \"verb\": \"place_under\",\n      \"new_words\": [\n        \"libro\",\n        \"debajo\"\n      ]\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Tranquilo. Toma el cojín y ponlo encima del sillón.\",\n      \"line_simple\": \"Toma ... el cojín ... y ponlo ... encima del sillón.\",\n      \"line_en\": \"Calm down. Take the pillow and put it on the armchair.\",\n      \"visual_check\": \"Is the pillow on the armchair?\",\n      \"objects\": [\"pillow\", \"armchair\"],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"cojín\",\n        \"sillón\"\n      ]\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"¡Los invitados llegan! Toma el mando y muéstralo.\",\n      \"line_simple\": \"Toma ... el mando ... y muéstralo.\",\n      \"line_en\": \"The guests are arriving! Take the remote control and show it.\",\n      \"visual_check\": \"Is the remote control being held up and shown?\",\n      \"objects\": [\"remote\"],\n      \"verb\": \"show\",\n      \"new_words\": [\n        \"mando\"\n      ]\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Buen trabajo. Pon el mando encima de la alfombra.\",\n      \"line_simple\": \"Pon ... el mando ... encima de la alfombra.\",\n      \"line_en\": \"Good job. Put the remote control on the rug.\",\n      \"visual_check\": \"Is the remote control on the rug?\",\n      \"objects\": [\"remote\", \"rug\"],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"alfombra\"\n      ]\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"¡Perfecto! Ahora haz un gesto de victoria.\",\n      \"line_simple\": \"Haz ... un gesto ... de victoria.\",\n      \"line_en\": \"Perfect! Now make a gesture of victory.\",\n      \"visual_check\": \"Is the player making a victory gesture?\",\n      \"objects\": [],\n      \"verb\": \"gesture\",\n      \"new_words\": [\n        \"gesto\"\n      ]\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"¡Excelente!\"\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"¡Muy bien!\"\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"¡Fantástico!\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"marco\",\n    \"line\": \"¡La cocina está lista! ¡Buen trabajo!\"\n  }\n}",
+      "errors": []
+    },
+    {
+      "room": "living",
+      "theme": "kitchen",
+      "language": "fr",
+      "level": "B1",
+      "attempt": 1,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "coussin",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "livre",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "tasse",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "télécommande",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "bol",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "table",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "fauteuil",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "tapis",
+          "movable": false
+        }
+      ],
+      "feedback": [],
+      "raw": "{\n  \"title\": \"Kitchen Rush\",\n  \"steps\": [\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"Prends la tasse s'il te plaît !\",\n      \"line_simple\": \"Prends ... la tasse ... s'il te plaît !\",\n      \"line_en\": \"Take the cup please!\",\n      \"visual_check\": \"Is the player holding the cup?\",\n      \"objects\": [\n        \"cup\"\n      ],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"Prends\",\n        \"tasse\"\n      ]\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Maintenant, pose la tasse sur la table.\",\n      \"line_simple\": \"Maintenant ... pose ... la tasse ... sur la table.\",\n      \"line_en\": \"Now, place the cup on the table.\",\n      \"visual_check\": \"Is the cup placed on the table?\",\n      \"objects\": [\n        \"cup\",\n        \"table\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"Maintenant\",\n        \"pose\",\n        \"table\"\n      ]\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"Où est le bol ? Prends le bol !\",\n      \"line_simple\": \"Où est ... le bol ? Prends ... le bol !\",\n      \"line_en\": \"Where is the bowl? Take the bowl!\",\n      \"visual_check\": \"Is the player holding the bowl?\",\n      \"objects\": [\n        \"bowl\"\n      ],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"Où\",\n        \"bol\"\n      ]\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Mets le bol à côté de la tasse.\",\n      \"line_simple\": \"Mets ... le bol ... à côté de ... la tasse.\",\n      \"line_en\": \"Put the bowl next to the cup.\",\n      \"visual_check\": \"Is the bowl placed next to the cup on the table?\",\n      \"objects\": [\n        \"bowl\",\n        \"cup\"\n      ],\n      \"verb\": \"place_next_to\",\n      \"new_words\": [\n        \"Mets\",\n        \"à côté de\"\n      ]\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"Le livre devient le menu ! Montre le livre.\",\n      \"line_simple\": \"Le livre ... devient ... le menu ! Montre ... le livre.\",\n      \"line_en\": \"The book becomes the menu! Show the book.\",\n      \"visual_check\": \"Is the player showing the book to the camera?\",\n      \"objects\": [\n        \"book\"\n      ],\n      \"verb\": \"show\",\n      \"new_words\": [\n        \"livre\",\n        \"Montre\"\n      ]\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Pose le livre sur la table.\",\n      \"line_simple\": \"Pose ... le livre ... sur ... la table.\",\n      \"line_en\": \"Place the book on the table.\",\n      \"visual_check\": \"Is the book placed on the table?\",\n      \"objects\": [\n        \"book\",\n        \"table\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": []\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"Parfait ! Tout est prêt pour nos invités.\",\n      \"line_simple\": \"Parfait ! Tout est prêt ... pour nos invités.\",\n      \"line_en\": \"Perfect! Everything is ready for our guests.\",\n      \"visual_check\": \"Are the cup, bowl, and book all placed on the table?\",\n      \"objects\": [\n        \"cup\",\n        \"bowl\",\n        \"book\",\n        \"table\"\n      ],\n      \"verb\": \"gesture\",\n      \"new_words\": [\n        \"Parfait\"\n      ]\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Bravo, c'est très bien !\"\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"Incroyable, continue comme ça !\"\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Excellent travail !\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"marco\",\n    \"line\": \"Le restaurant est ouvert, au travail !\"\n  }\n}",
+      "errors": []
+    },
+    {
+      "room": "living",
+      "theme": "kitchen",
+      "language": "de",
+      "level": "A1",
+      "attempt": 1,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "Kissen",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "Buch",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "Tasse",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "Fernbedienung",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "Schüssel",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "Tisch",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "Sessel",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "Teppich",
+          "movable": false
+        }
+      ],
+      "feedback": [],
+      "raw": "{\n  \"title\": \"Kitchen Rush\",\n  \"steps\": [\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"Guten Tag! Nimm die Tasse!\",\n      \"line_simple\": \"Guten Tag! ... Nimm ... die Tasse!\",\n      \"line_en\": \"Good day! Take the cup!\",\n      \"visual_check\": \"Is the player holding the cup?\",\n      \"objects\": [\n        \"cup\"\n      ],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"Guten Tag\",\n        \"Tasse\"\n      ]\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Stell die Tasse auf den Tisch, bitte.\",\n      \"line_simple\": \"Stell ... die Tasse ... auf den Tisch, ... bitte.\",\n      \"line_en\": \"Put the cup on the table, please.\",\n      \"visual_check\": \"Is the cup on the table?\",\n      \"objects\": [\n        \"cup\",\n        \"table\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"Tisch\",\n        \"bitte\"\n      ]\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"Schnell! Nimm die Schüssel!\",\n      \"line_simple\": \"Schnell! ... Nimm ... die Schüssel!\",\n      \"line_en\": \"Fast! Take the bowl!\",\n      \"visual_check\": \"Is the player holding the bowl?\",\n      \"objects\": [\n        \"bowl\"\n      ],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"Schnell\",\n        \"Schüssel\"\n      ]\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Stell die Schüssel auf den Tisch.\",\n      \"line_simple\": \"Stell ... die Schüssel ... auf den Tisch.\",\n      \"line_en\": \"Put the bowl on the table.\",\n      \"visual_check\": \"Is the bowl on the table next to the cup?\",\n      \"objects\": [\n        \"bowl\",\n        \"table\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": []\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"Wo ist das Buch? Nimm das Buch!\",\n      \"line_simple\": \"Wo ... ist das Buch? ... Nimm ... das Buch!\",\n      \"line_en\": \"Where is the book? Take the book!\",\n      \"visual_check\": \"Is the player holding the book?\",\n      \"objects\": [\n        \"book\"\n      ],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"Buch\"\n      ]\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Lege das Buch auf den Tisch.\",\n      \"line_simple\": \"Lege ... das Buch ... auf den Tisch.\",\n      \"line_en\": \"Place the book on the table.\",\n      \"visual_check\": \"Is the book on the table now?\",\n      \"objects\": [\n        \"book\",\n        \"table\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": []\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"Perfekt! Mach eine Pause und winke!\",\n      \"line_simple\": \"Perfekt! ... Mach ... eine Pause ... und winke!\",\n      \"line_en\": \"Perfect! Take a break and wave!\",\n      \"visual_check\": \"Is the player waving hello?\",\n      \"objects\": [],\n      \"verb\": \"gesture\",\n      \"new_words\": [\n        \"Perfekt\",\n        \"Pause\"\n      ]\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Sehr gut gemacht!\"\n    },\n    {\n      \"speaker\": \"marco\",\n      \"line\": \"Wunderbar!\"\n    },\n    {\n      \"speaker\": \"ana\",\n      \"line\": \"Du bist bereit!\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"marco\",\n    \"line\": \"Die Gäste kommen! Das Abendessen kann beginnen!\"\n  }\n}",
+      "errors": []
+    },
+    {
+      "room": "living",
+      "theme": "market",
+      "language": "es",
+      "level": "B1",
+      "attempt": 1,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "cojín",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "libro",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "taza",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "mando",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "cuenco",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "mesa",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "sillón",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "alfombra",
+          "movable": false
+        }
+      ],
+      "feedback": [],
+      "raw": "{\n  \"title\": \"Market Day Stall\",\n  \"steps\": [\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Pon el libro rojo sobre la mesa del mercado, por favor.\",\n      \"line_simple\": \"Pon ... el libro ... sobre la mesa.\",\n      \"line_en\": \"Put the red book on the market table, please.\",\n      \"visual_check\": \"Is the book on the table?\",\n      \"objects\": [\n        \"book\",\n        \"table\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"libro\",\n        \"mesa\"\n      ]\n    },\n    {\n      \"speaker\": \"tito\",\n      \"line\": \"¡Ahora coloca el cuenco al lado de la taza en la mesa!\",\n      \"line_simple\": \"Coloca ... el cuenco ... al lado.\",\n      \"line_en\": \"Now place the bowl next to the cup on the table!\",\n      \"visual_check\": \"Is the bowl next to the cup on the table?\",\n      \"objects\": [\n        \"bowl\",\n        \"cup\",\n        \"table\"\n      ],\n      \"verb\": \"place_next_to\",\n      \"new_words\": [\n        \"cuenco\",\n        \"taza\"\n      ]\n    },\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Toma el cojín suave y ponlo sobre el sillón grande.\",\n      \"line_simple\": \"Toma ... el cojín ... y ponlo.\",\n      \"line_en\": \"Take the soft pillow and put it on the large armchair.\",\n      \"visual_check\": \"Is the pillow on the armchair?\",\n      \"objects\": [\n        \"pillow\",\n        \"armchair\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"cojín\",\n        \"sillón\"\n      ]\n    },\n    {\n      \"speaker\": \"tito\",\n      \"line\": \"Guarda el mando dentro del cuenco para que nadie lo vea.\",\n      \"line_simple\": \"Guarda ... el mando ... dentro.\",\n      \"line_en\": \"Put the remote control inside the bowl so nobody sees it.\",\n      \"visual_check\": \"Is the remote inside the bowl?\",\n      \"objects\": [\n        \"remote\",\n        \"bowl\"\n      ],\n      \"verb\": \"place_inside\",\n      \"new_words\": [\n        \"mando\"\n      ]\n    },\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Muestra la alfombra bonita a todos los clientes que pasan.\",\n      \"line_simple\": \"Muestra ... la alfombra ... a todos.\",\n      \"line_en\": \"Show the pretty rug to all the passing customers.\",\n      \"visual_check\": \"Is the user showing the rug?\",\n      \"objects\": [\n        \"rug\"\n      ],\n      \"verb\": \"show\",\n      \"new_words\": [\n        \"alfombra\"\n      ]\n    },\n    {\n      \"speaker\": \"tito\",\n      \"line\": \"¡Saluda con la mano porque el mercado ya va a empezar!\",\n      \"line_simple\": \"¡Saluda ... con la mano!\",\n      \"line_en\": \"Wave your hand because the market is about to start!\",\n      \"visual_check\": \"Is the user gesturing with their hand?\",\n      \"objects\": [],\n      \"verb\": \"gesture\",\n      \"new_words\": []\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"¡Qué puesto tan bonito tenemos!\"\n    },\n    {\n      \"speaker\": \"tito\",\n      \"line\": \"¡Eres el mejor ayudante!\"\n    },\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"¡Vamos a vender mucho hoy!\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"rosa\",\n    \"line\": \"¡El mercado está abierto y listo para los clientes!\"\n  }\n}",
+      "errors": [
+        "Step 4: visual_check must mention the remote control.",
+        "Step 5: the rug is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "market",
+      "language": "es",
+      "level": "B1",
+      "attempt": 2,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "cojín",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "libro",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "taza",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "mando",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "cuenco",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "mesa",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "sillón",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "alfombra",
+          "movable": false
+        }
+      ],
+      "feedback": [
+        "Step 4: visual_check must mention the remote control.",
+        "Step 5: the rug is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+      ],
+      "raw": "{\"title\": \"Market Day Setup\", \"steps\": [{\"speaker\": \"rosa\", \"line\": \"Hola amigo, pon la taza encima de la mesa por favor.\", \"line_simple\": \"Hola amigo... pon la taza... encima de la mesa.\", \"line_en\": \"Hello friend, put the cup on the table please.\", \"visual_check\": \"Is the white cup placed on the table?\", \"objects\": [\"cup\", \"table\"], \"verb\": \"place_on\", \"new_words\": [\"taza\", \"mesa\"]}, {\"speaker\": \"tito\", \"line\": \"Abuela, \\u0021coge el libro y l\\u00E9elo!\", \"line_simple\": \"Abuela... coge el libro.\", \"line_en\": \"Grandma, take the book and read it!\", \"visual_check\": \"Is the red book being held?\", \"objects\": [\"book\"], \"verb\": \"take\", \"new_words\": [\"libro\", \"coge\"]}, {\"speaker\": \"rosa\", \"line\": \"Pon el coj\\u00EDn debajo del sill\\u00F3n, Tito.\", \"line_simple\": \"Pon el coj\\u00EDn... debajo del sill\\u00F3n.\", \"line_en\": \"Put the pillow under the armchair, Tito.\", \"visual_check\": \"Is the pillow placed under the armchair?\", \"objects\": [\"pillow\", \"armchair\"], \"verb\": \"place_under\", \"new_words\": [\"coj\\u00EDn\", \"sill\\u00F3n\"]}, {\"speaker\": \"tito\", \"line\": \"Muestra el mando al cliente.\", \"line_simple\": \"Muestra... el mando.\", \"line_en\": \"Show the remote control to the customer.\", \"visual_check\": \"Is the remote control being shown?\", \"objects\": [\"remote\"], \"verb\": \"show\", \"new_words\": [\"mando\", \"muestra\"]}, {\"speaker\": \"rosa\", \"line\": \"Coloca el cuenco al lado de la alfombra.\", \"line_simple\": \"Coloca el cuenco... al lado de la alfombra.\", \"line_en\": \"Place the bowl next to the rug.\", \"visual_check\": \"Is the bowl placed next to the rug?\", \"objects\": [\"bowl\", \"rug\"], \"verb\": \"place_next_to\", \"new_words\": [\"cuenco\", \"alfombra\"]}, {\"speaker\": \"tito\", \"line\": \"Toca la taza con cuidado.\", \"line_simple\": \"Toca... la taza.\", \"line_en\": \"Touch the cup carefully.\", \"visual_check\": \"Is someone touching the cup?\", \"objects\": [\"cup\"], \"verb\": \"touch\", \"new_words\": [\"toca\"]}], \"praise\": [{\"speaker\": \"rosa\", \"line\": \"\\u0021Muy bien hecho!\"}, {\"speaker\": \"tito\", \"line\": \"\\u0021Eres genial!\"}, {\"speaker\": \"rosa\", \"line\": \"\\u0021Perfecto para el mercado!\"}], \"finale\": {\"speaker\": \"rosa\", \"line\": \"\\u0021El mercado est\\u00E1 listo y abierto!\"}}",
+      "errors": [
+        "Step 2: avoid \"coge\" (vulgar or confusing in some regions); use a neutral word."
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "market",
+      "language": "es",
+      "level": "B1",
+      "attempt": 3,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "cojín",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "libro",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "taza",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "mando",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "cuenco",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "mesa",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "sillón",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "alfombra",
+          "movable": false
+        }
+      ],
+      "feedback": [
+        "Step 2: avoid \"coge\" (vulgar or confusing in some regions); use a neutral word."
+      ],
+      "raw": "{\n  \"title\": \"Market Day Stall\",\n  \"steps\": [\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Hola, por favor pon el libro sobre la mesa.\",\n      \"line_simple\": \"Hola... pon el libro... sobre la mesa.\",\n      \"line_en\": \"Hello, please put the book on the table.\",\n      \"visual_check\": \"Is the book on the table?\",\n      \"objects\": [\n        \"book\",\n        \"table\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"libro\",\n        \"mesa\"\n      ]\n    },\n    {\n      \"speaker\": \"tito\",\n      \"line\": \"Ahora toma la taza y colócala junto al libro.\",\n      \"line_simple\": \"Ahora... toma la taza... junto al libro.\",\n      \"line_en\": \"Now take the cup and place it next to the book.\",\n      \"visual_check\": \"Is the cup next to the book on the table?\",\n      \"objects\": [\n        \"cup\",\n        \"book\",\n        \"table\"\n      ],\n      \"verb\": \"place_next_to\",\n      \"new_words\": [\n        \"taza\"\n      ]\n    },\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Muy bien, pon el cojín debajo del sillón.\",\n      \"line_simple\": \"Muy bien... pon el cojín... debajo del sillón.\",\n      \"line_en\": \"Very good, put the pillow under the armchair.\",\n      \"visual_check\": \"Is the pillow under the armchair?\",\n      \"objects\": [\n        \"pillow\",\n        \"armchair\"\n      ],\n      \"verb\": \"place_under\",\n      \"new_words\": [\n        \"cojín\",\n        \"sillón\"\n      ]\n    },\n    {\n      \"speaker\": \"tito\",\n      \"line\": \"Y ahora pon el cuenco dentro de la alfombra.\",\n      \"line_simple\": \"Y ahora... pon el cuenco... en la alfombra.\",\n      \"line_en\": \"And now put the bowl on the rug.\",\n      \"visual_check\": \"Is the bowl on the rug?\",\n      \"objects\": [\n        \"bowl\",\n        \"rug\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"cuenco\",\n        \"alfombra\"\n      ]\n    },\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Por último, muestra el mando a los clientes.\",\n      \"line_simple\": \"Por último... muestra el mando.\",\n      \"line_en\": \"Lastly, show the remote control to the customers.\",\n      \"visual_check\": \"Is the remote control visible in the room?\",\n      \"objects\": [\n        \"remote\"\n      ],\n      \"verb\": \"show\",\n      \"new_words\": [\n        \"mando\"\n      ]\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"¡Qué puesto tan bonito!\"\n    },\n    {\n      \"speaker\": \"tito\",\n      \"line\": \"¡Eres el mejor vendedor!\"\n    },\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"¡Perfecto amigo mío!\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"tito\",\n    \"line\": \"¡Ya podemos abrir el mercado hoy!\"\n  }\n}",
+      "errors": []
+    },
+    {
+      "room": "living",
+      "theme": "market",
+      "language": "fr",
+      "level": "A1",
+      "attempt": 1,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "coussin",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "livre",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "tasse",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "télécommande",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "bol",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "table",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "fauteuil",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "tapis",
+          "movable": false
+        }
+      ],
+      "feedback": [],
+      "raw": "{\n  \"title\": \"Market Day Stall\",\n  \"steps\": [\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Bonjour! Prenez le livre sur la table.\",\n      \"line_simple\": \"Bonjour! ... Prenez ... le livre ... sur la table.\",\n      \"line_en\": \"Hello! Take the book on the table.\",\n      \"visual_check\": \"Is the book in the player's hand?\",\n      \"objects\": [\n        \"book\"\n      ],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"bonjour\",\n        \"livre\"\n      ]\n    },\n    {\n      \"speaker\": \"tito\",\n      \"line\": \"Mets le livre sur le fauteuil, s'il te plaît.\",\n      \"line_simple\": \"Mets ... le livre ... sur ... le fauteuil.\",\n      \"line_en\": \"Put the book on the armchair, please.\",\n      \"visual_check\": \"Is the book on the armchair?\",\n      \"objects\": [\n        \"book\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"mets\",\n        \"fauteuil\"\n      ]\n    },\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Très bien! Prenez la tasse.\",\n      \"line_simple\": \"Très bien! ... Prenez ... la tasse.\",\n      \"line_en\": \"Very good! Take the cup.\",\n      \"visual_check\": \"Is the cup in the player's hand?\",\n      \"objects\": [\n        \"cup\"\n      ],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"tasse\"\n      ]\n    },\n    {\n      \"speaker\": \"tito\",\n      \"line\": \"Place la tasse sur la table.\",\n      \"line_simple\": \"Place ... la tasse ... sur ... la table.\",\n      \"line_en\": \"Place the cup on the table.\",\n      \"visual_check\": \"Is the cup on the table?\",\n      \"objects\": [\n        \"cup\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"table\"\n      ]\n    },\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Maintenant, prenez le bol.\",\n      \"line_simple\": \"Maintenant, ... prenez ... le bol.\",\n      \"line_en\": \"Now, take the bowl.\",\n      \"visual_check\": \"Is the bowl in the player's hand?\",\n      \"objects\": [\n        \"bowl\"\n      ],\n      \"verb\": \"take\",\n      \"new_words\": [\n        \"bol\"\n      ]\n    },\n    {\n      \"speaker\": \"tito\",\n      \"line\": \"Mets le bol sous la table.\",\n      \"line_simple\": \"Mets ... le bol ... sous ... la table.\",\n      \"line_en\": \"Put the bowl under the table.\",\n      \"visual_check\": \"Is the bowl under the table?\",\n      \"objects\": [\n        \"bowl\"\n      ],\n      \"verb\": \"place_under\",\n      \"new_words\": [\n        \"sous\"\n      ]\n    },\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Et enfin, montre le coussin.\",\n      \"line_simple\": \"Et enfin, ... montre ... le coussin.\",\n      \"line_en\": \"And finally, show the pillow.\",\n      \"visual_check\": \"Is the pillow shown to the camera?\",\n      \"objects\": [\n        \"pillow\"\n      ],\n      \"verb\": \"show\",\n      \"new_words\": [\n        \"coussin\",\n        \"montre\"\n      ]\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Magnifique!\"\n    },\n    {\n      \"speaker\": \"tito\",\n      \"line\": \"Super!\"\n    },\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Parfait!\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"tito\",\n    \"line\": \"Le marché est prêt!\"\n  }\n}",
+      "errors": []
+    },
+    {
+      "room": "living",
+      "theme": "market",
+      "language": "de",
+      "level": "A2",
+      "attempt": 1,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "Kissen",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "Buch",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "Tasse",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "Fernbedienung",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "Schüssel",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "Tisch",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "Sessel",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "Teppich",
+          "movable": false
+        }
+      ],
+      "feedback": [],
+      "raw": "{\n  \"title\": \"Market Morning\",\n  \"steps\": [\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Guten Morgen! Bitte nimm die rote Tasse und lege sie auf den Tisch.\",\n      \"line_simple\": \"Guten Morgen! ... Bitte nimm die Tasse ... und lege sie auf den Tisch.\",\n      \"line_en\": \"Good morning! Please take the cup and place it on the table.\",\n      \"visual_check\": \"Is the cup on the table?\",\n      \"objects\": [\n        \"cup\",\n        \"table\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"Morgen\",\n        \"Tasse\",\n        \"Tisch\"\n      ]\n    },\n    {\n      \"speaker\": \"tito\",\n      \"line\": \"Oma, super! Jetzt nimm das Buch und lege es neben die Tasse.\",\n      \"line_simple\": \"Oma, super! ... Jetzt nimm das Buch ... und lege es neben die Tasse.\",\n      \"line_en\": \"Grandma, great! Now take the book and place it next to the cup.\",\n      \"visual_check\": \"Is the book next to the cup on the table?\",\n      \"objects\": [\n        \"book\",\n        \"cup\",\n        \"table\"\n      ],\n      \"verb\": \"place_next_to\",\n      \"new_words\": [\n        \"Buch\",\n        \"neben\"\n      ]\n    },\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Danke, Tito! Bitte nimm die Schüssel und stelle sie auf den Sessel.\",\n      \"line_simple\": \"Danke, Tito! ... Bitte nimm die Schüssel ... und stelle sie auf den Sessel.\",\n      \"line_en\": \"Thanks, Tito! Please take the bowl and place it on the armchair.\",\n      \"visual_check\": \"Is the bowl on the armchair?\",\n      \"objects\": [\n        \"bowl\",\n        \"armchair\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"Schüssel\",\n        \"Sessel\"\n      ]\n    },\n    {\n      \"speaker\": \"tito\",\n      \"line\": \"Und jetzt nimm das Kissen und lege es unter den Sessel!\",\n      \"line_simple\": \"Und jetzt nimm das Kissen ... und lege es unter den Sessel!\",\n      \"line_en\": \"And now take the pillow and place it under the armchair!\",\n      \"visual_check\": \"Is the pillow under the armchair?\",\n      \"objects\": [\n        \"pillow\",\n        \"armchair\"\n      ],\n      \"verb\": \"place_under\",\n      \"new_words\": [\n        \"Kissen\",\n        \"unter\"\n      ]\n    },\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Sehr gut! Bitte nimm die Fernbedienung und lege sie in die Schüssel.\",\n      \"line_simple\": \"Sehr gut! ... Bitte nimm die Fernbedienung ... und lege sie in die Schüssel.\",\n      \"line_en\": \"Very good! Please take the remote control and place it in the bowl.\",\n      \"visual_check\": \"Is the remote control in the bowl on the armchair?\",\n      \"objects\": [\n        \"remote\",\n        \"bowl\",\n        \"armchair\"\n      ],\n      \"verb\": \"place_inside\",\n      \"new_words\": [\n        \"Fernbedienung\"\n      ]\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Wunderbar gemacht!\"\n    },\n    {\n      \"speaker\": \"tito\",\n      \"line\": \"Du bist ein Profi!\"\n    },\n    {\n      \"speaker\": \"rosa\",\n      \"line\": \"Der Markt kann öffnen!\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"tito\",\n    \"line\": \"Der Stand ist fertig für alle Gäste!\"\n  }\n}",
+      "errors": []
+    }
+  ]
+}

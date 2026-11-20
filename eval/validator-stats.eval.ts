@@ -6,6 +6,8 @@
  *
  * Run (repo root): npm run eval:validator     (uses web/.env.local's App Check debug token)
  * Output: eval/results/validator-stats-<timestamp>.json and a summary on stdout.
+ * With EVAL_GOLDEN=1, every raw model reply is also saved with its exact inputs to
+ * tests/golden/fixtures/ — real model output that the golden tests replay through the validator offline.
  */
 import fs from "node:fs";
 import { test } from "vitest";
@@ -101,6 +103,7 @@ test("mission validator stats", async () => {
   );
   const limit = Number(process.env.EVAL_N ?? configs.length);
   const runs: unknown[] = [];
+  const golden: unknown[] = [];
   const partial = `../eval/results/validator-stats-partial.json`;
 
   for (const c of configs.slice(0, limit)) {
@@ -116,12 +119,15 @@ test("mission validator stats", async () => {
         break;
       }
       let errors: string[];
+      const keep = (verdict: string[]) =>
+        golden.push({ room: c.room, theme: c.theme.id, language: c.language, level: c.level, attempt: a, inventory, feedback, raw: res.text, errors: verdict });
       try {
         const draft = repairDraft(JSON.parse(res.text) as MissionDraft);
         errors = validateMission(draft, { language: c.language, inventory, castIds: c.theme.cast.map((x) => x.id), level: c.level, lexicon: lexicon(c.language) }).errors;
       } catch (e) {
         errors = [`invalid JSON (${String(e).slice(0, 60)})`];
       }
+      keep(errors);
       attempts.push({ ms: res.ms, errors, transientRetries: res.transientRetries });
       passed = errors.length === 0;
       feedback = errors.slice(0, 12);
@@ -160,5 +166,11 @@ test("mission validator stats", async () => {
   const out = `../eval/results/validator-stats-${new Date().toISOString().replace(/[:.]/g, "-")}.json`;
   fs.writeFileSync(out, JSON.stringify({ at: new Date().toISOString(), summary, runs }, null, 2));
   fs.rmSync(partial, { force: true });
+  if (process.env.EVAL_GOLDEN) {
+    const g = `../tests/golden/fixtures/template-replies-${new Date().toISOString().slice(0, 10)}.json`;
+    fs.mkdirSync("../tests/golden/fixtures", { recursive: true });
+    fs.writeFileSync(g, JSON.stringify({ capturedAt: new Date().toISOString(), template: TEMPLATE, source: "eval/validator-stats.eval.ts (real calls)", replies: golden }, null, 2));
+    console.log("golden fixtures ->", g);
+  }
   console.log(JSON.stringify(summary, null, 2), "\n->", out);
 }, 3_600_000);
