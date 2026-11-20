@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { afterAll, beforeAll, beforeEach, describe, it } from "vitest";
 import { assertFails, assertSucceeds, initializeTestEnvironment, type RulesTestEnvironment } from "@firebase/rules-unit-testing";
-import { doc, getDoc, serverTimestamp, setDoc, Timestamp, updateDoc } from "firebase/firestore";
+import { deleteDoc, doc, getDoc, serverTimestamp, setDoc, Timestamp, updateDoc } from "firebase/firestore";
 
 let env: RulesTestEnvironment;
 const HOUR = 3_600_000;
@@ -107,8 +107,63 @@ describe("vocab and missions", () => {
     await assertFails(getDoc(doc(bob(), "users/alice/missions/m1")));
   });
 
-  it("everything outside users/ is closed", async () => {
-    await assertFails(setDoc(doc(alice(), "rooms/ABCD"), { host: "alice" }));
+  it("everything outside users/ and rooms/ is closed", async () => {
     await assertFails(getDoc(doc(alice(), "anything/else")));
+  });
+});
+
+describe("rooms/{code} (co-op)", () => {
+  const carol = () => env.authenticatedContext("carol").firestore();
+  const room = (extra: Record<string, unknown> = {}) => ({
+    host: "alice",
+    guest: null,
+    status: "lobby",
+    language: "es",
+    missionId: "fallback-gestures-es",
+    step: 0,
+    phase: "brief",
+    devices: { alice: { platform: "web", onDevice: false } },
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+    ...extra,
+  });
+  const seed = async (extra: Record<string, unknown> = {}) =>
+    env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), "rooms/AB12C"), { ...room(), createdAt: Timestamp.now(), updatedAt: Timestamp.now(), ...extra });
+    });
+
+  it("the host creates a well-formed room; bad codes and fake hosts are rejected", async () => {
+    await assertSucceeds(setDoc(doc(alice(), "rooms/AB12C"), room()));
+    await assertFails(setDoc(doc(alice(), "rooms/ab"), room()));
+    await assertFails(setDoc(doc(bob(), "rooms/ZZ99Z"), room()));
+    await assertFails(setDoc(doc(alice(), "rooms/QQ11Q"), room({ step: 3 })));
+  });
+
+  it("one guest can claim the empty seat; a third person can't get in", async () => {
+    await seed();
+    await assertSucceeds(getDoc(doc(bob(), "rooms/AB12C")));
+    await assertSucceeds(updateDoc(doc(bob(), "rooms/AB12C"), { guest: "bob", "devices.bob": { platform: "android", onDevice: true } }));
+    await assertFails(getDoc(doc(carol(), "rooms/AB12C")));
+    await assertFails(updateDoc(doc(carol(), "rooms/AB12C"), { guest: "carol" }));
+  });
+
+  it("a joining guest can't change the game", async () => {
+    await seed();
+    await assertFails(updateDoc(doc(bob(), "rooms/AB12C"), { guest: "bob", status: "done" }));
+  });
+
+  it("members play: the step moves forward by one at most; outsiders can't touch it", async () => {
+    await seed({ guest: "bob", status: "playing" });
+    await assertSucceeds(updateDoc(doc(bob(), "rooms/AB12C"), { phase: "said", heard: "saluda con la mano" }));
+    await assertSucceeds(updateDoc(doc(alice(), "rooms/AB12C"), { step: 1, phase: "brief" }));
+    await assertFails(updateDoc(doc(alice(), "rooms/AB12C"), { step: 5 }));
+    await assertFails(updateDoc(doc(alice(), "rooms/AB12C"), { host: "bob" }));
+    await assertFails(updateDoc(doc(carol(), "rooms/AB12C"), { phase: "said" }));
+  });
+
+  it("only the host deletes the room", async () => {
+    await seed({ guest: "bob" });
+    await assertFails(deleteDoc(doc(bob(), "rooms/AB12C")));
+    await assertSucceeds(deleteDoc(doc(alice(), "rooms/AB12C")));
   });
 });
