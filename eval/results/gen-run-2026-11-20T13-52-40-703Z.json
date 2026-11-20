@@ -1,0 +1,200 @@
+{
+  "at": "2026-11-20T13:52:40.703Z",
+  "photos": [
+    "room.jpg"
+  ],
+  "settings": {
+    "theme": "kitchen",
+    "lang": "de",
+    "level": "A1"
+  },
+  "seconds": {
+    "inventory": 9.752,
+    "generationAndVoice": 41.34
+  },
+  "inventoryShown": [
+    "armchair / Sessel / center room, left",
+    "armchair / Sessel / center room, right",
+    "table / Tisch / left foreground",
+    "table / Tisch / center background",
+    "table / Tisch / right foreground",
+    "rug / Teppich / floor center"
+  ],
+  "attempts": [
+    {
+      "errors": [
+        "Step 1: the rug is furniture; it can only be a place (on, under, inside, next to), never moved or held.",
+        "Step 2: the rug is furniture; it can only be a place (on, under, inside, next to), never moved or held.",
+        "Step 4: the armchair is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+      ],
+      "warnings": [],
+      "ms": 3162
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "ms": 3159
+    }
+  ],
+  "usedFallback": false,
+  "reason": null,
+  "voice": {
+    "normal": false,
+    "simple": false,
+    "notes": [
+      "normal/gemini-3.8-flash-tts: clip 2 length doesn't match its text (×0.12)",
+      "normal/gemini-3.8-flash-lite-tts: clip 9 length doesn't match its text (×3.69)",
+      "simple/gemini-3.8-flash-tts: AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/fetch-hybrid-2026/models/gemini-3.8-flash-tts:generateContent: [429 ] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10, model: gemini-3.8-flash-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 18h7m27.737729958s. [{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Learn more about Gemini API quotas\",\"url\":\"https://aistudio.google.com/docs/rate-limits\"}]},{\"@type\":\"type.googleapis.com/google.rpc.QuotaFailure\",\"violations\":[{\"description\":\"Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\",\"quotaMetric\":\"generativelanguage.googleapis.com/generate_content_free_tier_requests\",\"quotaId\":\"GenerateRequestsPerDayPerProjectPerModel-FreeTier\",\"quotaDimensions\":{\"model\":\"gemini-3.8-flash-tts\",\"location\":\"global\"},\"quotaValue\":\"10\"}]},{\"@type\":\"type.googleapis.com/google.rpc.RetryInfo\",\"retryDelay\":\"65247s\"}] (AI/fetch-error)",
+      "simple/gemini-3.8-flash-lite-tts: clip 2 length doesn't match its text (×0.29)"
+    ]
+  },
+  "mission": {
+    "id": "gen-mwp1fwww",
+    "version": 1,
+    "title": "Kitchen Rush",
+    "theme": "kitchen",
+    "language": "de",
+    "level": "A1",
+    "cast": [
+      {
+        "id": "marco",
+        "name": "Chef Marco",
+        "role": "The impatient chef",
+        "personality": "Theatrical, impatient, secretly kind.",
+        "voice": "Fenrir",
+        "director_notes": "Fast, loud, theatrical.",
+        "tts_tag": "[excited]"
+      },
+      {
+        "id": "ana",
+        "name": "Ana",
+        "role": "The calm sous-chef",
+        "personality": "Warm, patient, quietly funny.",
+        "voice": "Aoede",
+        "director_notes": "Warm and reassuring, a little amused.",
+        "tts_tag": "[warmly]"
+      }
+    ],
+    "steps": [
+      {
+        "speaker": "marco",
+        "line": "Guten Tag! Bitte zeige mir den Tisch.",
+        "line_simple": "Guten Tag! ... Bitte ... zeige ... den Tisch.",
+        "line_en": "Good day! Please show me the table.",
+        "visual_check": "Is the player pointing at the round table?",
+        "objects": [
+          "round-table"
+        ],
+        "verb": "point_at",
+        "new_words": [
+          "tag",
+          "tisch"
+        ],
+        "id": "s1",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "ana",
+        "line": "Sehr gut. Berühre nun den Sessel.",
+        "line_simple": "Sehr gut. ... Berühre ... den Sessel.",
+        "line_en": "Very good. Now touch the armchair.",
+        "visual_check": "Is the player touching the armchair left?",
+        "objects": [
+          "armchair-left"
+        ],
+        "verb": "touch",
+        "new_words": [
+          "sessel"
+        ],
+        "id": "s2",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "marco",
+        "line": "Schnell! Zeige mir den kleinen Tisch.",
+        "line_simple": "Schnell! ... Zeige ... den kleinen Tisch.",
+        "line_en": "Quickly! Show me the small table.",
+        "visual_check": "Is the player pointing at the small side table?",
+        "objects": [
+          "small-side-table"
+        ],
+        "verb": "point_at",
+        "new_words": [
+          "kleinen"
+        ],
+        "id": "s3",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "ana",
+        "line": "Mach das super. Jetzt berühre den Teppich.",
+        "line_simple": "Mach das super. ... Jetzt ... berühre ... den Teppich.",
+        "line_en": "Do that super. Now touch the rug.",
+        "visual_check": "Is the player touching the rug?",
+        "objects": [
+          "rug"
+        ],
+        "verb": "touch",
+        "new_words": [
+          "teppich"
+        ],
+        "id": "s4",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "marco",
+        "line": "Hervorragend! Zeige den anderen Sessel.",
+        "line_simple": "Hervorragend! ... Zeige ... den anderen Sessel.",
+        "line_en": "Outstanding! Show the other armchair.",
+        "visual_check": "Is the player pointing at the armchair right?",
+        "objects": [
+          "armchair-right"
+        ],
+        "verb": "point_at",
+        "new_words": [
+          "anderen"
+        ],
+        "id": "s5",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "ana",
+        "line": "Gute Arbeit! Zeige den großen Tisch.",
+        "line_simple": "Gute Arbeit! ... Zeige ... den großen Tisch.",
+        "line_en": "Good work! Show the large table.",
+        "visual_check": "Is the player pointing at the console table?",
+        "objects": [
+          "table-console"
+        ],
+        "verb": "point_at",
+        "new_words": [
+          "großen"
+        ],
+        "id": "s6",
+        "cefr": "A1"
+      }
+    ],
+    "praise": [
+      {
+        "id": "p1",
+        "speaker": "marco",
+        "line": "Fantastisch!"
+      },
+      {
+        "id": "p2",
+        "speaker": "ana",
+        "line": "Sehr schön!"
+      },
+      {
+        "id": "p3",
+        "speaker": "marco",
+        "line": "Perfekt!"
+      }
+    ],
+    "finale": {
+      "id": "fin",
+      "speaker": "marco",
+      "line": "Die Gäste kommen. Willkommen im Team!"
+    }
+  }
+}

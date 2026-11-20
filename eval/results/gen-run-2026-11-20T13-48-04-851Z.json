@@ -1,0 +1,193 @@
+{
+  "at": "2026-11-20T13:48:04.851Z",
+  "photos": [
+    "room.jpg"
+  ],
+  "settings": {
+    "theme": "kitchen",
+    "lang": "de",
+    "level": "A1"
+  },
+  "seconds": {
+    "inventory": 2.949,
+    "generationAndVoice": 37.888
+  },
+  "inventoryShown": [
+    "armchair / sillón / center, left",
+    "armchair / sillón / center, right",
+    "table / mesa / left foreground",
+    "side table / mesita / right foreground",
+    "rug / alfombra / center floor",
+    "pillow / cojín / on left armchair",
+    "remote control / mando / on the table, left"
+  ],
+  "attempts": [
+    {
+      "errors": [
+        "Step 5: visual_check must mention the table.",
+        "Step 5: the table is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+      ],
+      "warnings": [],
+      "ms": 3173
+    },
+    {
+      "errors": [
+        "Step 2: visual_check uses ids (armchair-left); describe objects in plain English instead.",
+        "Step 2: too many words above A1 (kissen, sessel). Use simpler words or list them in new_words.",
+        "Step 4: too many words above A1 (lege, fernbedienung). Use simpler words or list them in new_words.",
+        "Step 5: the table is furniture; it can only be a place (on, under, inside, next to), never moved or held.",
+        "Step 6: too many words above A1 (lege, kissen). Use simpler words or list them in new_words."
+      ],
+      "warnings": [],
+      "ms": 3316
+    },
+    {
+      "errors": [
+        "Step 2: too many words above A1 (lege, kissen). Use simpler words or list them in new_words.",
+        "Step 4: too many words above A1 (lege, fernbedienung). Use simpler words or list them in new_words.",
+        "Step 6: too many words above A1 (lege, kissen). Use simpler words or list them in new_words."
+      ],
+      "warnings": [],
+      "ms": 2850
+    }
+  ],
+  "usedFallback": true,
+  "reason": "The written mission didn't pass the safety and level checks.",
+  "voice": {
+    "normal": true,
+    "simple": false,
+    "notes": [
+      "simple/gemini-3.8-flash-tts: clip 5 length doesn't match its text (×0.16)",
+      "simple/gemini-3.8-flash-lite-tts: clip 2 length doesn't match its text (×0.09)"
+    ]
+  },
+  "mission": {
+    "id": "gen-mwp1a2y9",
+    "version": 1,
+    "title": "Warm-up drill",
+    "theme": "kitchen",
+    "language": "de",
+    "level": "A1",
+    "cast": [
+      {
+        "id": "marco",
+        "name": "Chef Marco",
+        "role": "The impatient chef",
+        "personality": "Theatrical, impatient, secretly kind.",
+        "voice": "Fenrir",
+        "director_notes": "Fast, loud, theatrical.",
+        "tts_tag": "[excited]"
+      },
+      {
+        "id": "ana",
+        "name": "Ana",
+        "role": "The calm sous-chef",
+        "personality": "Warm, patient, quietly funny.",
+        "voice": "Aoede",
+        "director_notes": "Warm and reassuring, a little amused.",
+        "tts_tag": "[warmly]"
+      }
+    ],
+    "steps": [
+      {
+        "speaker": "marco",
+        "line": "Wink mit der Hand.",
+        "line_simple": "Wink... mit der Hand.",
+        "line_en": "Wave your hand.",
+        "visual_check": "Is a person waving a hand at the camera?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "wink",
+          "hand"
+        ],
+        "id": "s1",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "ana",
+        "line": "Jetzt berühr deinen Kopf.",
+        "line_simple": "Berühr... deinen Kopf.",
+        "line_en": "Now touch your head.",
+        "visual_check": "Is a person touching the top of their own head?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "berühr",
+          "kopf"
+        ],
+        "id": "s2",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "marco",
+        "line": "Zeig zwei Finger.",
+        "line_simple": "Zwei... Finger.",
+        "line_en": "Show two fingers.",
+        "visual_check": "Is a person holding up exactly two fingers?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "zwei",
+          "finger"
+        ],
+        "id": "s3",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "ana",
+        "line": "Mach die Augen zu.",
+        "line_simple": "Augen... zu.",
+        "line_en": "Close your eyes.",
+        "visual_check": "Are the person's eyes closed?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "augen"
+        ],
+        "id": "s4",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "marco",
+        "line": "Heb die Arme hoch.",
+        "line_simple": "Arme... hoch.",
+        "line_en": "Raise your arms.",
+        "visual_check": "Is a person raising both arms above their head?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "arme"
+        ],
+        "id": "s5",
+        "cefr": "A1"
+      }
+    ],
+    "praise": [
+      {
+        "id": "p1",
+        "speaker": "marco",
+        "line": "Perfekt!"
+      },
+      {
+        "id": "p2",
+        "speaker": "ana",
+        "line": "Sehr gut!"
+      },
+      {
+        "id": "p3",
+        "speaker": "marco",
+        "line": "Genau!"
+      }
+    ],
+    "finale": {
+      "id": "fin",
+      "speaker": "ana",
+      "line": "Fertig! Gute Arbeit."
+    },
+    "audio": {
+      "base": "/packs/gen-mwp1a2y9/",
+      "ext": ".wav"
+    }
+  }
+}

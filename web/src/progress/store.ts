@@ -42,6 +42,8 @@ export interface Progress {
   history: MissionSummary[];
   /** Last approved room inventory, so a follow-up mission can skip the photos. */
   lastInventory?: { id: string; name_en: string; name_target: string; movable?: boolean }[];
+  /** Language the saved room's object names are in. */
+  lastInventoryLanguage?: string;
 }
 
 const KEY = "fetch.progress.v1";
@@ -92,8 +94,8 @@ export function updateSettings(patch: Partial<Settings>) {
   commit({ ...state, settings: { ...state.settings, ...patch } });
 }
 
-export function rememberInventory(items: Progress["lastInventory"]) {
-  commit({ ...state, lastInventory: items });
+export function rememberInventory(items: Progress["lastInventory"], language: string) {
+  commit({ ...state, lastInventory: items, lastInventoryLanguage: language });
 }
 
 /** Record a finished mission: Leitner review per word, play day, history. */

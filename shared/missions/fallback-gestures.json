@@ -3,37 +3,259 @@
   "es": {
     "title": "Warm-up drill",
     "steps": [
-      { "speaker": "a", "line": "Saluda con la mano.", "line_simple": "Saluda... con la mano.", "line_en": "Wave your hand.", "visual_check": "Is a person waving a hand at the camera?", "objects": [], "verb": "gesture", "new_words": ["saluda", "mano"] },
-      { "speaker": "b", "line": "Ahora toca tu cabeza.", "line_simple": "Toca... tu cabeza.", "line_en": "Now touch your head.", "visual_check": "Is a person touching the top of their own head?", "objects": [], "verb": "gesture", "new_words": ["toca", "cabeza"] },
-      { "speaker": "a", "line": "Muestra dos dedos.", "line_simple": "Dos... dedos.", "line_en": "Show two fingers.", "visual_check": "Is a person holding up exactly two fingers?", "objects": [], "verb": "gesture", "new_words": ["dos", "dedos"] },
-      { "speaker": "b", "line": "Cierra los ojos.", "line_simple": "Cierra... los ojos.", "line_en": "Close your eyes.", "visual_check": "Are the person's eyes closed?", "objects": [], "verb": "gesture", "new_words": ["ojos"] },
-      { "speaker": "a", "line": "Levanta los brazos.", "line_simple": "Levanta... los brazos.", "line_en": "Raise your arms.", "visual_check": "Is a person raising both arms above their head?", "objects": [], "verb": "gesture", "new_words": ["brazos"] }
+      {
+        "speaker": "a",
+        "line": "Saluda con la mano.",
+        "line_simple": "Saluda... con la mano.",
+        "line_en": "Wave your hand.",
+        "visual_check": "Is a person waving a hand at the camera?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "saluda",
+          "mano"
+        ]
+      },
+      {
+        "speaker": "b",
+        "line": "Ahora toca tu cabeza.",
+        "line_simple": "Toca... tu cabeza.",
+        "line_en": "Now touch your head.",
+        "visual_check": "Is a person touching the top of their own head?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "toca",
+          "cabeza"
+        ]
+      },
+      {
+        "speaker": "a",
+        "line": "Muestra dos dedos.",
+        "line_simple": "Dos... dedos.",
+        "line_en": "Show two fingers.",
+        "visual_check": "Is a person holding up exactly two fingers?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "dos",
+          "dedos"
+        ]
+      },
+      {
+        "speaker": "b",
+        "line": "Cierra los ojos.",
+        "line_simple": "Cierra... los ojos.",
+        "line_en": "Close your eyes.",
+        "visual_check": "Are the person's eyes closed?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "ojos"
+        ]
+      },
+      {
+        "speaker": "a",
+        "line": "Levanta los brazos.",
+        "line_simple": "Levanta... los brazos.",
+        "line_en": "Raise your arms.",
+        "visual_check": "Is a person raising both arms above their head?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "brazos"
+        ]
+      }
     ],
-    "praise": [{ "speaker": "a", "line": "¡Perfecto!" }, { "speaker": "b", "line": "¡Muy bien!" }, { "speaker": "a", "line": "¡Eso es!" }],
-    "finale": { "speaker": "b", "line": "¡Listo! Buen trabajo." }
+    "praise": [
+      {
+        "speaker": "a",
+        "line": "¡Perfecto!"
+      },
+      {
+        "speaker": "b",
+        "line": "¡Muy bien!"
+      },
+      {
+        "speaker": "a",
+        "line": "¡Eso es!"
+      }
+    ],
+    "finale": {
+      "speaker": "b",
+      "line": "¡Listo! Buen trabajo."
+    }
   },
   "fr": {
     "title": "Warm-up drill",
     "steps": [
-      { "speaker": "a", "line": "Salue avec la main.", "line_simple": "Salue... avec la main.", "line_en": "Wave your hand.", "visual_check": "Is a person waving a hand at the camera?", "objects": [], "verb": "gesture", "new_words": ["salue", "main"] },
-      { "speaker": "b", "line": "Maintenant, touche ta tête.", "line_simple": "Touche... ta tête.", "line_en": "Now touch your head.", "visual_check": "Is a person touching the top of their own head?", "objects": [], "verb": "gesture", "new_words": ["touche", "tête"] },
-      { "speaker": "a", "line": "Montre deux doigts.", "line_simple": "Deux... doigts.", "line_en": "Show two fingers.", "visual_check": "Is a person holding up exactly two fingers?", "objects": [], "verb": "gesture", "new_words": ["deux", "doigts"] },
-      { "speaker": "b", "line": "Ferme les yeux.", "line_simple": "Ferme... les yeux.", "line_en": "Close your eyes.", "visual_check": "Are the person's eyes closed?", "objects": [], "verb": "gesture", "new_words": ["yeux"] },
-      { "speaker": "a", "line": "Lève les bras.", "line_simple": "Lève... les bras.", "line_en": "Raise your arms.", "visual_check": "Is a person raising both arms above their head?", "objects": [], "verb": "gesture", "new_words": ["bras"] }
+      {
+        "speaker": "a",
+        "line": "Salue avec la main.",
+        "line_simple": "Salue... avec la main.",
+        "line_en": "Wave your hand.",
+        "visual_check": "Is a person waving a hand at the camera?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "salue",
+          "main"
+        ]
+      },
+      {
+        "speaker": "b",
+        "line": "Maintenant, touche ta tête.",
+        "line_simple": "Touche... ta tête.",
+        "line_en": "Now touch your head.",
+        "visual_check": "Is a person touching the top of their own head?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "touche",
+          "tête"
+        ]
+      },
+      {
+        "speaker": "a",
+        "line": "Montre deux doigts.",
+        "line_simple": "Deux... doigts.",
+        "line_en": "Show two fingers.",
+        "visual_check": "Is a person holding up exactly two fingers?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "deux",
+          "doigts"
+        ]
+      },
+      {
+        "speaker": "b",
+        "line": "Ferme les yeux.",
+        "line_simple": "Ferme... les yeux.",
+        "line_en": "Close your eyes.",
+        "visual_check": "Are the person's eyes closed?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "yeux"
+        ]
+      },
+      {
+        "speaker": "a",
+        "line": "Lève les bras.",
+        "line_simple": "Lève... les bras.",
+        "line_en": "Raise your arms.",
+        "visual_check": "Is a person raising both arms above their head?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "bras"
+        ]
+      }
     ],
-    "praise": [{ "speaker": "a", "line": "Parfait !" }, { "speaker": "b", "line": "Très bien !" }, { "speaker": "a", "line": "C'est ça !" }],
-    "finale": { "speaker": "b", "line": "Terminé ! Bon travail." }
+    "praise": [
+      {
+        "speaker": "a",
+        "line": "Parfait !"
+      },
+      {
+        "speaker": "b",
+        "line": "Très bien !"
+      },
+      {
+        "speaker": "a",
+        "line": "C'est ça !"
+      }
+    ],
+    "finale": {
+      "speaker": "b",
+      "line": "Terminé ! Bon travail."
+    }
   },
   "de": {
     "title": "Warm-up drill",
     "steps": [
-      { "speaker": "a", "line": "Wink mit der Hand.", "line_simple": "Wink... mit der Hand.", "line_en": "Wave your hand.", "visual_check": "Is a person waving a hand at the camera?", "objects": [], "verb": "gesture", "new_words": ["wink", "hand"] },
-      { "speaker": "b", "line": "Jetzt berühr deinen Kopf.", "line_simple": "Berühr... deinen Kopf.", "line_en": "Now touch your head.", "visual_check": "Is a person touching the top of their own head?", "objects": [], "verb": "gesture", "new_words": ["berühr", "kopf"] },
-      { "speaker": "a", "line": "Zeig zwei Finger.", "line_simple": "Zwei... Finger.", "line_en": "Show two fingers.", "visual_check": "Is a person holding up exactly two fingers?", "objects": [], "verb": "gesture", "new_words": ["zwei", "finger"] },
-      { "speaker": "b", "line": "Mach die Augen zu.", "line_simple": "Augen... zu.", "line_en": "Close your eyes.", "visual_check": "Are the person's eyes closed?", "objects": [], "verb": "gesture", "new_words": ["augen"] },
-      { "speaker": "a", "line": "Heb die Arme hoch.", "line_simple": "Arme... hoch.", "line_en": "Raise your arms.", "visual_check": "Is a person raising both arms above their head?", "objects": [], "verb": "gesture", "new_words": ["arme"] }
+      {
+        "speaker": "a",
+        "line": "Winke mit der Hand.",
+        "line_simple": "Winke... mit der Hand.",
+        "line_en": "Wave your hand.",
+        "visual_check": "Is a person waving a hand at the camera?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "winke",
+          "hand"
+        ]
+      },
+      {
+        "speaker": "b",
+        "line": "Jetzt berühr deinen Kopf.",
+        "line_simple": "Berühr... deinen Kopf.",
+        "line_en": "Now touch your head.",
+        "visual_check": "Is a person touching the top of their own head?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "berühr",
+          "kopf"
+        ]
+      },
+      {
+        "speaker": "a",
+        "line": "Zeig zwei Finger.",
+        "line_simple": "Zwei... Finger.",
+        "line_en": "Show two fingers.",
+        "visual_check": "Is a person holding up exactly two fingers?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "zwei",
+          "finger"
+        ]
+      },
+      {
+        "speaker": "b",
+        "line": "Mach die Augen zu.",
+        "line_simple": "Augen... zu.",
+        "line_en": "Close your eyes.",
+        "visual_check": "Are the person's eyes closed?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "augen"
+        ]
+      },
+      {
+        "speaker": "a",
+        "line": "Heb die Arme hoch.",
+        "line_simple": "Arme... hoch.",
+        "line_en": "Raise your arms.",
+        "visual_check": "Is a person raising both arms above their head?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "arme"
+        ]
+      }
     ],
-    "praise": [{ "speaker": "a", "line": "Perfekt!" }, { "speaker": "b", "line": "Sehr gut!" }, { "speaker": "a", "line": "Genau!" }],
-    "finale": { "speaker": "b", "line": "Fertig! Gute Arbeit." }
+    "praise": [
+      {
+        "speaker": "a",
+        "line": "Perfekt!"
+      },
+      {
+        "speaker": "b",
+        "line": "Sehr gut!"
+      },
+      {
+        "speaker": "a",
+        "line": "Genau!"
+      }
+    ],
+    "finale": {
+      "speaker": "b",
+      "line": "Fertig! Gute Arbeit."
+    }
   }
 }

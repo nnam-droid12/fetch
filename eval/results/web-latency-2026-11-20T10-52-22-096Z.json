@@ -1,0 +1,32 @@
+{
+  "at": "2026-11-20T10:52:22.096Z",
+  "image": "cup.jpg",
+  "host": {
+    "cpu": "Intel(R) Core(TM) i7-6500U CPU @ 2.50GHz",
+    "cores": 4,
+    "ramGB": 16
+  },
+  "deviceModelAvailability": "unavailable",
+  "summary": {
+    "only_in_cloud": {
+      "n": 1,
+      "ok": 0,
+      "ranOn": [],
+      "medianMs": null,
+      "minMs": null,
+      "maxMs": null,
+      "saidCup": 0
+    }
+  },
+  "runs": [
+    {
+      "mode": "only_in_cloud",
+      "i": 0,
+      "badge": "FAILED",
+      "latencyMs": 2350,
+      "verdict": null,
+      "meta": null,
+      "error": "AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/fetch-hybrid-2026/models/gemini-3.5-flash-lite:generateContent: AppCheck: 403 error. Attempts allowed again after 01d:00m:00s (appCheck/initial-throttle). (AI/error)"
+    }
+  ]
+}

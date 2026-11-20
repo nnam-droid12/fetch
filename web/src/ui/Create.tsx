@@ -56,7 +56,7 @@ export function Create({
   onExit: () => void;
 }) {
   const settings = getProgress().settings;
-  const lastRoom = getProgress().lastInventory ?? [];
+  const saved = getProgress();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [stage, setStage] = useState<Stage>("photos");
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -111,6 +111,8 @@ export function Create({
     }
   };
 
+  // The saved room's object names are in the language it was scanned in.
+  const lastRoom = saved.lastInventoryLanguage === language ? (saved.lastInventory ?? []) : [];
   const useLastRoom = () => {
     setItems(lastRoom);
     setChosen(new Set(lastRoom.map((i) => i.id)));
@@ -120,7 +122,7 @@ export function Create({
   const build = async () => {
     setStage("generating");
     const inventory = items.filter((i) => chosen.has(i.id));
-    rememberInventory(inventory.map(({ id, name_en, name_target, movable }) => ({ id, name_en, name_target, movable })));
+    rememberInventory(inventory.map(({ id, name_en, name_target, movable }) => ({ id, name_en, name_target, movable })), language);
     try {
       await reserveGeneration(cfg("daily_mission_cap"));
     } catch (e) {
@@ -170,6 +172,19 @@ export function Create({
         <section className="create-body">
           <h1>Show me your room.</h1>
           <p className="lede">Take 1–5 photos of everyday things nearby. They're used once to list objects, then discarded.</p>
+          <div className="pickers">
+            <label>
+              Language you're learning
+              {/* Chosen before the scan: object names come back in this language. */}
+              <select aria-label="Language" value={language} onChange={(e) => setLanguage(e.target.value as Language)}>
+                {LANGS.map((l) => (
+                  <option key={l.id} value={l.id}>
+                    {l.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
           {practise && practise.length > 0 && <p className="note">This mission will bring back: {practise.join(", ")}.</p>}
           {lastRoom.length >= 3 && (
             <button className="ghost" onClick={useLastRoom}>
@@ -265,16 +280,6 @@ export function Create({
             ))}
           </div>
           <div className="pickers">
-            <label>
-              Language
-              <select value={language} onChange={(e) => setLanguage(e.target.value as Language)}>
-                {LANGS.map((l) => (
-                  <option key={l.id} value={l.id}>
-                    {l.label}
-                  </option>
-                ))}
-              </select>
-            </label>
             <label>
               Level
               <select value={level} onChange={(e) => setLevel(e.target.value as Level)}>

@@ -1,0 +1,215 @@
+{
+  "at": "2026-11-20T13:51:43.111Z",
+  "photos": [
+    "room.jpg"
+  ],
+  "settings": {
+    "theme": "kitchen",
+    "lang": "fr",
+    "level": "A1"
+  },
+  "seconds": {
+    "inventory": 3.996,
+    "generationAndVoice": 33.308
+  },
+  "inventoryShown": [
+    "armchair / fauteuil / center, left",
+    "armchair / fauteuil / center, right",
+    "table / table / left foreground",
+    "table / table / right foreground",
+    "table / table / between armchairs",
+    "rug / tapis / center floor",
+    "pillow / coussin / on left armchair",
+    "pillow / coussin / on right armchair",
+    "bowl / bol / on right table",
+    "door / porte / far right"
+  ],
+  "attempts": [
+    {
+      "errors": [],
+      "warnings": [],
+      "ms": 3687
+    }
+  ],
+  "usedFallback": false,
+  "reason": null,
+  "voice": {
+    "normal": true,
+    "simple": false,
+    "notes": [
+      "simple/gemini-3.8-flash-tts: clip 1 length doesn't match its text (×0.28)",
+      "simple/gemini-3.8-flash-lite-tts: clip 4 length doesn't match its text (×0.29)"
+    ]
+  },
+  "mission": {
+    "id": "gen-mwp1eusj",
+    "version": 1,
+    "title": "Kitchen Rush",
+    "theme": "kitchen",
+    "language": "fr",
+    "level": "A1",
+    "cast": [
+      {
+        "id": "marco",
+        "name": "Chef Marco",
+        "role": "The impatient chef",
+        "personality": "Theatrical, impatient, secretly kind.",
+        "voice": "Fenrir",
+        "director_notes": "Fast, loud, theatrical.",
+        "tts_tag": "[excited]"
+      },
+      {
+        "id": "ana",
+        "name": "Ana",
+        "role": "The calm sous-chef",
+        "personality": "Warm, patient, quietly funny.",
+        "voice": "Aoede",
+        "director_notes": "Warm and reassuring, a little amused.",
+        "tts_tag": "[warmly]"
+      }
+    ],
+    "steps": [
+      {
+        "speaker": "marco",
+        "line": "Prends le bol s'il te plaît !",
+        "line_simple": "Prends ... le bol !",
+        "line_en": "Take the bowl please!",
+        "visual_check": "Is the player holding the bowl?",
+        "objects": [
+          "bowl"
+        ],
+        "verb": "take",
+        "new_words": [
+          "prends"
+        ],
+        "id": "s1",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "ana",
+        "line": "Pose le bol sur la table.",
+        "line_simple": "Pose ... le bol sur ... la table.",
+        "line_en": "Place the bowl on the table.",
+        "visual_check": "Is the bowl on the table?",
+        "objects": [
+          "bowl",
+          "table-console"
+        ],
+        "verb": "place_on",
+        "new_words": [
+          "pose"
+        ],
+        "id": "s2",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "marco",
+        "line": "Prends le coussin rouge !",
+        "line_simple": "Prends ... le coussin !",
+        "line_en": "Take the pillow!",
+        "visual_check": "Is the player holding the pillow?",
+        "objects": [
+          "pillow-left"
+        ],
+        "verb": "take",
+        "new_words": [
+          "coussin"
+        ],
+        "id": "s3",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "ana",
+        "line": "Mets le coussin sur le fauteuil.",
+        "line_simple": "Mets ... le coussin sur ... le fauteuil.",
+        "line_en": "Place the pillow on the armchair.",
+        "visual_check": "Is the pillow on the armchair?",
+        "objects": [
+          "pillow-left",
+          "armchair-left"
+        ],
+        "verb": "place_on",
+        "new_words": [
+          "mets"
+        ],
+        "id": "s4",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "marco",
+        "line": "Ouvre la porte vite !",
+        "line_simple": "Ouvre ... la porte !",
+        "line_en": "Open the door quickly!",
+        "visual_check": "Is the door open?",
+        "objects": [
+          "door"
+        ],
+        "verb": "open",
+        "new_words": [
+          "ouvre",
+          "porte"
+        ],
+        "id": "s5",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "ana",
+        "line": "Ferme la porte maintenant.",
+        "line_simple": "Ferme ... la porte !",
+        "line_en": "Close the door now.",
+        "visual_check": "Is the door closed?",
+        "objects": [
+          "door"
+        ],
+        "verb": "close",
+        "new_words": [
+          "ferme"
+        ],
+        "id": "s6",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "marco",
+        "line": "Montre le bol à tout le monde !",
+        "line_simple": "Montre ... le bol !",
+        "line_en": "Show the bowl to everyone!",
+        "visual_check": "Is the player showing the bowl?",
+        "objects": [
+          "bowl"
+        ],
+        "verb": "show",
+        "new_words": [
+          "montre"
+        ],
+        "id": "s7",
+        "cefr": "A1"
+      }
+    ],
+    "praise": [
+      {
+        "id": "p1",
+        "speaker": "marco",
+        "line": "Très bien !"
+      },
+      {
+        "id": "p2",
+        "speaker": "ana",
+        "line": "Bravo pour ton aide."
+      },
+      {
+        "id": "p3",
+        "speaker": "marco",
+        "line": "Parfait chef !"
+      }
+    ],
+    "finale": {
+      "id": "fin",
+      "speaker": "marco",
+      "line": "La cuisine est prête pour les invités !"
+    },
+    "audio": {
+      "base": "/packs/gen-mwp1eusj/",
+      "ext": ".wav"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import demo from "../../../shared/missions/demo-heist-es.json";
-import { isDeniedObject, repairDraft, validateMission, type InventoryItem, type MissionDraft, type ValidationContext } from "./validate";
+import { englishIntrusions, isDeniedObject, repairDraft, validateMission, type InventoryItem, type MissionDraft, type ValidationContext } from "./validate";
 import { lexicon, offLevelWords, parseLexicon, tokens } from "./level";
 
 const inventory: InventoryItem[] = [
@@ -106,6 +106,22 @@ describe("furniture and ids", () => {
     const d = draft();
     d.steps[1] = { ...d.steps[1]!, objects: ["cup", "small-table"], verb: "place_on", visual_check: "Is the cup on the small-table?" };
     expect(validateMission(d, withFurniture).errors.join(" | ")).toMatch(/visual_check uses ids \(small-table\)/);
+  });
+});
+
+describe("language purity", () => {
+  it("rejects English words leaking into a target-language line", async () => {
+    const { lexicon: lex } = await import("./level");
+    const fr = { ...ctx, language: "fr" as const, lexicon: lex("fr"), inventory: [...inventory, { id: "pillow", name_en: "pillow", name_target: "coussin" }] };
+    const d = draft();
+    d.steps[1] = { ...d.steps[1]!, line: "Mets ce coussin next to la table.", objects: ["pillow", "table"], verb: "place_next_to", visual_check: "Is the pillow next to the table?" };
+    expect(validateMission(d, fr).errors.join(" | ")).toMatch(/Step 2: the line mixes in English \(next\)/);
+  });
+
+  it("does not flag words that are also everyday target-language words", async () => {
+    const { lexicon: lex } = await import("./level");
+    expect(englishIntrusions("Winke mit der Hand.", lex("de"), [])).toEqual([]);
+    expect(englishIntrusions("Pon la taza en la mesa.", lex("es"), [])).toEqual([]);
   });
 });
 

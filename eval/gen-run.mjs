@@ -33,6 +33,7 @@ await page.addInitScript(() => {
 });
 await page.goto(URL);
 await page.getByRole("button", { name: "Create a mission" }).click();
+await page.getByLabel("Language").selectOption(lang);
 await page.locator('input[type="file"]').setInputFiles(photos);
 await page.waitForFunction((n) => document.querySelectorAll(".thumbs li").length >= n, photos.length);
 await page.getByRole("button", { name: "Find objects" }).click();
@@ -50,8 +51,7 @@ if (await page.getByRole("heading", { name: "That didn't work." }).isVisible()) 
 const shown = await page.locator(".inventory li").allInnerTexts();
 await page.getByRole("button", { name: /^Use \d+ objects$/ }).click();
 await page.getByRole("button", { name: new RegExp(THEME_TITLE) }).click();
-await page.locator(".pickers select").nth(0).selectOption(lang);
-await page.locator(".pickers select").nth(1).selectOption(level);
+await page.locator(".pickers select").nth(0).selectOption(level);
 await page.getByRole("button", { name: "Create my mission" }).click();
 t.genStart = Date.now();
 await page.getByRole("button", { name: "Start mission" }).waitFor({ timeout: 900_000 });

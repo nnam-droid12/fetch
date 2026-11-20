@@ -54,6 +54,17 @@ export interface ValidationResult {
 }
 
 const SAFETY = safety;
+
+/** Common English words a model may leak into a target-language line ("Mets ce coussin next to la table"). */
+const ENGLISH = new Set(
+  "the to and with next put take please now quickly quick gesture table chair cup book shoe shoes keys key pillow rug bottle here there under over inside of it your my this that show lift touch open close point head eyes very good great perfect well done hello".split(" "),
+);
+
+/** English words in a line that aren't also everyday words of the target language (e.g. German "Hand"). */
+export function englishIntrusions(line: string, lexicon: Lexicon, exempt: Iterable<string>): string[] {
+  const ex = new Set([...exempt].flatMap((e) => tokens(e)).map(fold));
+  return tokens(line).filter((t) => ENGLISH.has(fold(t)) && !ex.has(fold(t)) && !((lexicon.get(t) ?? Infinity) <= 2000));
+}
 const word = (s: string) => new RegExp(`(^|[^\\p{L}])${s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^\\p{L}]|$)`, "iu");
 
 export function isDeniedObject(name: string): boolean {
@@ -171,6 +182,8 @@ export function validateMission(draft: unknown, ctx: ValidationContext): Validat
       if (isStr(s.line_simple) && tokens(s.line_simple).length > count) {
         errors.push(`${n}: line_simple must not be longer than line.`);
       }
+      const english = englishIntrusions(s.line, ctx.lexicon, ctx.inventory.map((i) => i.name_target));
+      if (english.length) errors.push(`${n}: the line mixes in English (${english.join(", ")}); write the whole line in the target language.`);
       const avoid = (SAFETY.avoid_words[ctx.language] ?? []).map(fold);
       const regional = tokens(s.line).filter((t) => avoid.includes(fold(t)));
       if (regional.length) errors.push(`${n}: avoid "${regional.join(", ")}" (vulgar or confusing in some regions); use a neutral word.`);

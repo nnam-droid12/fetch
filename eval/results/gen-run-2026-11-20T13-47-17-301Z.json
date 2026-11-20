@@ -1,0 +1,188 @@
+{
+  "at": "2026-11-20T13:47:17.301Z",
+  "photos": [
+    "room.jpg"
+  ],
+  "settings": {
+    "theme": "kitchen",
+    "lang": "fr",
+    "level": "A1"
+  },
+  "seconds": {
+    "inventory": 4.954,
+    "generationAndVoice": 42.681
+  },
+  "inventoryShown": [
+    "armchair / sillón / center, left",
+    "armchair / sillón / center, right",
+    "table / mesa / left foreground",
+    "small table / mesita / right foreground",
+    "pillow / cojín / on armchair, left",
+    "pillow / cojín / on armchair, right",
+    "rug / alfombra / floor, center"
+  ],
+  "attempts": [
+    {
+      "errors": [
+        "Step 1: the armchair is furniture; it can only be a place (on, under, inside, next to), never moved or held.",
+        "Step 3: the armchair is furniture; it can only be a place (on, under, inside, next to), never moved or held.",
+        "Step 6: needs at least one object (or verb \"gesture\")."
+      ],
+      "warnings": [],
+      "ms": 4405
+    },
+    {
+      "errors": [],
+      "warnings": [],
+      "ms": 3075
+    }
+  ],
+  "usedFallback": false,
+  "reason": null,
+  "voice": {
+    "normal": true,
+    "simple": true,
+    "notes": [
+      "normal/gemini-3.8-flash-tts: clip 3 length doesn't match its text (×0.22)"
+    ]
+  },
+  "mission": {
+    "id": "gen-mwp18ywl",
+    "version": 1,
+    "title": "Kitchen Rush",
+    "theme": "kitchen",
+    "language": "fr",
+    "level": "A1",
+    "cast": [
+      {
+        "id": "marco",
+        "name": "Chef Marco",
+        "role": "The impatient chef",
+        "personality": "Theatrical, impatient, secretly kind.",
+        "voice": "Fenrir",
+        "director_notes": "Fast, loud, theatrical.",
+        "tts_tag": "[excited]"
+      },
+      {
+        "id": "ana",
+        "name": "Ana",
+        "role": "The calm sous-chef",
+        "personality": "Warm, patient, quietly funny.",
+        "voice": "Aoede",
+        "director_notes": "Warm and reassuring, a little amused.",
+        "tts_tag": "[warmly]"
+      }
+    ],
+    "steps": [
+      {
+        "speaker": "marco",
+        "line": "Prends le cojín et pose-le sur la mesa !",
+        "line_simple": "Prends ... le cojín ... et pose-le ... sur la mesa !",
+        "line_en": "Take the pillow and place it on the table!",
+        "visual_check": "Is the pillow on the table?",
+        "objects": [
+          "pillow-left",
+          "table"
+        ],
+        "verb": "place_on",
+        "new_words": [
+          "prends"
+        ],
+        "id": "s1",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "ana",
+        "line": "Très bien. Maintenant, prends l'autre cojín.",
+        "line_simple": "Très bien. ... Maintenant, ... prends l'autre cojín.",
+        "line_en": "Very good. Now, take the other pillow.",
+        "visual_check": "Is the player holding the second pillow?",
+        "objects": [
+          "pillow-right"
+        ],
+        "verb": "take",
+        "new_words": [
+          "bien"
+        ],
+        "id": "s2",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "marco",
+        "line": "Mets ce cojín next to la table, vite !",
+        "line_simple": "Mets ... ce cojín ... next to ... la table !",
+        "line_en": "Put this pillow next to the table, quickly!",
+        "visual_check": "Is the second pillow next to the table?",
+        "objects": [
+          "pillow-right",
+          "table"
+        ],
+        "verb": "place_next_to",
+        "new_words": [
+          "mets",
+          "vite"
+        ],
+        "id": "s3",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "ana",
+        "line": "Regarde la alfombra sur le sol.",
+        "line_simple": "Regarde ... la alfombra ... sur le sol.",
+        "line_en": "Look at the rug on the floor.",
+        "visual_check": "Is the player pointing at the rug?",
+        "objects": [
+          "rug"
+        ],
+        "verb": "point_at",
+        "new_words": [
+          "regarde",
+          "alfombra"
+        ],
+        "id": "s4",
+        "cefr": "A1"
+      },
+      {
+        "speaker": "marco",
+        "line": "Parfait ! Salue les clients avec un gesture.",
+        "line_simple": "Parfait ! ... Salue ... avec un gesture.",
+        "line_en": "Perfect! Greet the guests with a gesture.",
+        "visual_check": "Is the player doing a greeting gesture?",
+        "objects": [],
+        "verb": "gesture",
+        "new_words": [
+          "parfait",
+          "salue"
+        ],
+        "id": "s5",
+        "cefr": "A1"
+      }
+    ],
+    "praise": [
+      {
+        "id": "p1",
+        "speaker": "ana",
+        "line": "Excellent travail !"
+      },
+      {
+        "id": "p2",
+        "speaker": "marco",
+        "line": "Très rapide !"
+      },
+      {
+        "id": "p3",
+        "speaker": "ana",
+        "line": "Bravo l'ami !"
+      }
+    ],
+    "finale": {
+      "id": "fin",
+      "speaker": "marco",
+      "line": "La cuisine est prête ! Bon appétit !"
+    },
+    "audio": {
+      "base": "/packs/gen-mwp18ywl/",
+      "ext": ".wav"
+    }
+  }
+}
