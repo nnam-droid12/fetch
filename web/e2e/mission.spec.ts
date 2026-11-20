@@ -17,7 +17,7 @@ async function fakeModel(route: Route) {
 
 test("a player completes the demo mission", async ({ page }) => {
   let modelCalls = 0;
-  await page.route("https://firebaseappcheck.googleapis.com/**", (r) =>
+  await page.route(/firebaseappcheck.googleapis.com/, (r) =>
     r.fulfill({ contentType: "application/json", body: JSON.stringify({ token: "e2e", ttl: "3600s" }) }),
   );
   await page.route("https://firebasevertexai.googleapis.com/**", (r) => {

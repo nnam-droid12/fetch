@@ -39,7 +39,7 @@ function syntheticTake(lineLengths: number[]): string {
 
 test("a player creates a mission from their room and completes it", async ({ page }) => {
   const calls: string[] = [];
-  await page.route("https://firebaseappcheck.googleapis.com/**", (r) => reply(r, { token: "e2e", ttl: "3600s" }));
+  await page.route(/firebaseappcheck.googleapis.com/, (r) => reply(r, { token: "e2e", ttl: "3600s" }));
   await page.route("https://firebasevertexai.googleapis.com/**", async (route) => {
     const url = route.request().url();
     const body = route.request().postDataJSON() as { contents?: { parts: { text?: string }[] }[] };

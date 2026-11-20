@@ -295,6 +295,14 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
           <span className="nudge">Not yet — {checker.lastCheck.problem}</span>
         )}
         {checker.deviceDistrusted && <span className="nudge">On-device AI gave unusable answers — checking in the cloud instead.</span>}
+        {checker.lastLog?.error && /app.?check/i.test(checker.lastLog.error) && (
+          <span className="nudge">
+            This browser couldn't be verified (App Check), so cloud checks are paused. Try reloading, or another browser.
+          </span>
+        )}
+        {checker.lastLog?.error && /quota|429|RESOURCE_EXHAUSTED/i.test(checker.lastLog.error) && (
+          <span className="nudge">The free cloud quota is used up for now. Checks resume later; on-device checks aren't affected.</span>
+        )}
         <span className="votes" aria-label={`${checker.vote.yes} of 3 checks agree`}>
           {[0, 1, 2].map((i) => (
             <i key={i} className={checker.vote.recent[i] === undefined ? "" : checker.vote.recent[i] ? "yes" : "no"} />

@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 test("a stuck player climbs the help ladder and the word is recorded as shaky", async ({ page }) => {
   let wordsShown = false;
   await page.route("https://identitytoolkit.googleapis.com/**", (r) => r.abort());
-  await page.route("https://firebaseappcheck.googleapis.com/**", (r) =>
+  await page.route(/firebaseappcheck.googleapis.com/, (r) =>
     r.fulfill({ contentType: "application/json", body: JSON.stringify({ token: "e2e", ttl: "3600s" }) }),
   );
   await page.route("https://firebasevertexai.googleapis.com/**", (r) => {
