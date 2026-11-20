@@ -15,6 +15,8 @@ const LOOKS: Record<string, Look> = {
   ana: { bg: "#7aa7ff", skin: "#6b4430", hair: "#141126", shirt: "#2c2552", hairStyle: "bun", extra: "glasses" },
   rosa: { bg: "#ffb547", skin: "#b5775a", hair: "#d9d4cf", shirt: "#c2410c", hairStyle: "wavy", extra: "flower" },
   tito: { bg: "#4ade9a", skin: "#a8673f", hair: "#1d1a2f", shirt: "#2563eb", hairStyle: "cap" },
+  amara: { bg: "#7ad3ff", skin: "#5a3726", hair: "#141126", shirt: "#f4f1ea", hairStyle: "curly", extra: "glasses" },
+  teo: { bg: "#b39dff", skin: "#d9a07a", hair: "#5a3a22", shirt: "#0f766e", hairStyle: "short", extra: "scarf" },
 };
 
 function Hair({ l }: { l: Look }) {

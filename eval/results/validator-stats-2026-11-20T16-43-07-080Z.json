@@ -1,0 +1,124 @@
+{
+  "at": "2026-11-20T16:43:07.081Z",
+  "summary": {
+    "template": "fetch-mission-v1-2-0",
+    "runs": 3,
+    "interruptedByCallFailure": 0,
+    "firstTryPass": 0,
+    "firstTryN": 3,
+    "within3N": 3,
+    "passWithin3": 67,
+    "fallback": 33,
+    "medianCallMs": 8725,
+    "byLanguage": {
+      "es": {
+        "firstTry": 0,
+        "within3": 100
+      },
+      "fr": {
+        "firstTry": 0,
+        "within3": 100
+      },
+      "de": {
+        "firstTry": 0,
+        "within3": 0
+      }
+    },
+    "topRejections": [
+      [
+        "needs at least one object _.",
+        5
+      ],
+      [
+        "visual_check must mention the _.",
+        4
+      ],
+      [
+        "the _ is furniture; it can only be a place _, never moved or held.",
+        1
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "room": "living",
+      "theme": "clinic",
+      "language": "es",
+      "level": "A1",
+      "seated": true,
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 8725,
+          "errors": [
+            "Step 3: needs at least one object (or verb \"gesture\")."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 46469,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "clinic",
+      "language": "fr",
+      "level": "A2",
+      "seated": true,
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 2809,
+          "errors": [
+            "Step 4: needs at least one object (or verb \"gesture\")."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 4041,
+          "errors": [],
+          "transientRetries": 1
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "clinic",
+      "language": "de",
+      "level": "B1",
+      "seated": true,
+      "passed": false,
+      "attempts": [
+        {
+          "ms": 24512,
+          "errors": [
+            "Step 1: the armchair is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 52394,
+          "errors": [
+            "Step 3: needs at least one object (or verb \"gesture\").",
+            "Step 4: needs at least one object (or verb \"gesture\").",
+            "Step 6: needs at least one object (or verb \"gesture\")."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 3429,
+          "errors": [
+            "Step 3: visual_check must mention the book.",
+            "Step 4: visual_check must mention the book.",
+            "Step 6: visual_check must mention the book.",
+            "Step 7: visual_check must mention the book."
+          ],
+          "transientRetries": 0
+        }
+      ]
+    }
+  ]
+}

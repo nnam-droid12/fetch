@@ -6,8 +6,24 @@
     "color": "#2fb3a0",
     "scene": "A light-hearted, harmless spy caper at home: the player is a rookie agent hiding everyday objects from an imaginary rival. Playful tension, never violence.",
     "cast": [
-      { "id": "lola", "name": "Lola", "role": "Your handler", "personality": "Calm, dry, secretly delighted when you get it right.", "voice": "Kore", "director_notes": "Urgent whisper, as if hiding behind a door.", "tts_tag": "[whispers]" },
-      { "id": "bruno", "name": "Bruno", "role": "The nervous inside man", "personality": "Jumpy, talks fast, always worried someone is coming.", "voice": "Puck", "director_notes": "Fast, breathless, comic panic.", "tts_tag": "[excited]" }
+      {
+        "id": "lola",
+        "name": "Lola",
+        "role": "Your handler",
+        "personality": "Calm, dry, secretly delighted when you get it right.",
+        "voice": "Kore",
+        "director_notes": "Urgent whisper, as if hiding behind a door.",
+        "tts_tag": "[whispers]"
+      },
+      {
+        "id": "bruno",
+        "name": "Bruno",
+        "role": "The nervous inside man",
+        "personality": "Jumpy, talks fast, always worried someone is coming.",
+        "voice": "Puck",
+        "director_notes": "Fast, breathless, comic panic.",
+        "tts_tag": "[excited]"
+      }
     ]
   },
   {
@@ -17,8 +33,24 @@
     "color": "#ff7a59",
     "scene": "A chaotic but cheerful restaurant kitchen game set in the player's own home: the player is the new assistant preparing a table before the guests arrive. Only cold, safe objects; no cooking, no heat, no knives.",
     "cast": [
-      { "id": "marco", "name": "Chef Marco", "role": "The impatient chef", "personality": "Theatrical, impatient, secretly kind.", "voice": "Fenrir", "director_notes": "Fast, loud, theatrical.", "tts_tag": "[excited]" },
-      { "id": "ana", "name": "Ana", "role": "The calm sous-chef", "personality": "Warm, patient, quietly funny.", "voice": "Aoede", "director_notes": "Warm and reassuring, a little amused.", "tts_tag": "[warmly]" }
+      {
+        "id": "marco",
+        "name": "Chef Marco",
+        "role": "The impatient chef",
+        "personality": "Theatrical, impatient, secretly kind.",
+        "voice": "Fenrir",
+        "director_notes": "Fast, loud, theatrical.",
+        "tts_tag": "[excited]"
+      },
+      {
+        "id": "ana",
+        "name": "Ana",
+        "role": "The calm sous-chef",
+        "personality": "Warm, patient, quietly funny.",
+        "voice": "Aoede",
+        "director_notes": "Warm and reassuring, a little amused.",
+        "tts_tag": "[warmly]"
+      }
     ]
   },
   {
@@ -28,8 +60,51 @@
     "color": "#ffb547",
     "scene": "A friendly street-market game: the player helps a vendor arrange their stall (the player's room) before the market opens. Bright, sociable, a bit of bargaining humour.",
     "cast": [
-      { "id": "rosa", "name": "Rosa", "role": "The market vendor", "personality": "Warm, chatty, loves a bargain.", "voice": "Sulafat", "director_notes": "Warm, sing-song market voice.", "tts_tag": "[cheerfully]" },
-      { "id": "tito", "name": "Tito", "role": "Rosa's grandson", "personality": "Curious, cheeky, easily excited.", "voice": "Leda", "director_notes": "Bright, quick, playful.", "tts_tag": "[excited]" }
+      {
+        "id": "rosa",
+        "name": "Rosa",
+        "role": "The market vendor",
+        "personality": "Warm, chatty, loves a bargain.",
+        "voice": "Sulafat",
+        "director_notes": "Warm, sing-song market voice.",
+        "tts_tag": "[cheerfully]"
+      },
+      {
+        "id": "tito",
+        "name": "Tito",
+        "role": "Rosa's grandson",
+        "personality": "Curious, cheeky, easily excited.",
+        "voice": "Leda",
+        "director_notes": "Bright, quick, playful.",
+        "tts_tag": "[excited]"
+      }
+    ]
+  },
+  {
+    "id": "clinic",
+    "title": "First Visit",
+    "tagline": "Your first appointment at a new doctor's practice.",
+    "color": "#7ad3ff",
+    "scene": "A calm, friendly first visit to a new family doctor's practice, the everyday language a newcomer needs: the receptionist and the doctor ask the player to show, point at and place everyday things and to touch or point at body parts (head, arm, knee, hand, eyes). Reassuring and practical. Never about illness details, pain, injections or medicine.",
+    "cast": [
+      {
+        "id": "amara",
+        "name": "Dr. Amara",
+        "role": "The family doctor",
+        "personality": "Calm, kind, explains slowly and smiles a lot.",
+        "voice": "Vindemiatrix",
+        "director_notes": "Calm, warm, unhurried, clear.",
+        "tts_tag": "[calmly]"
+      },
+      {
+        "id": "teo",
+        "name": "Teo",
+        "role": "The receptionist",
+        "personality": "Friendly, efficient, a little chatty.",
+        "voice": "Achird",
+        "director_notes": "Friendly, upbeat, clear.",
+        "tts_tag": "[cheerfully]"
+      }
     ]
   }
 ]
