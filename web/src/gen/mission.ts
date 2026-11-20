@@ -123,8 +123,8 @@ export async function generateMission(o: {
     const input = feedback.length ? { ...vars, feedback } : vars;
     const { result, log } =
       writer === "cloud template"
-        ? await router.call("mission_write", "template", 0, () => template.generateContent({ templateId, templateVariables: input }))
-        : await router.call("mission_write", InferenceMode.ONLY_ON_DEVICE, 0, () => onDeviceMissionModel(o.language).generateContent(onDeviceMissionPrompt(input)));
+        ? await router.call("mission_write", "template", 0, () => template.generateContent({ templateId, templateVariables: input }), "writing the mission happens once, in the cloud")
+        : await router.call("mission_write", InferenceMode.ONLY_ON_DEVICE, 0, () => onDeviceMissionModel(o.language).generateContent(onDeviceMissionPrompt(input)), pick.reason);
     const ms = Math.round(performance.now() - t0);
     if (!result) {
       report.attempts.push({ errors: [`Call failed: ${log.error}`], warnings: [], ms, writer });

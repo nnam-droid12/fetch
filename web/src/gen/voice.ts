@@ -68,6 +68,7 @@ export async function voiceMission(m: Mission, onTake?: (kind: string) => void):
       });
       const { result, log } = await router.call(`voice_${take.kind}`, "tts", 0, () =>
         model.generateContent({ contents: [{ role: "user", parts: ttsParts(m, take) }] }),
+        "voices are made once, in the cloud, then kept on this device",
       );
       const audio = result?.response.inlineDataParts()?.[0]?.inlineData;
       if (!audio) {

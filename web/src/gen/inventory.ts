@@ -76,6 +76,7 @@ export async function scanRoom(photos: Photo[], language: Language): Promise<Inv
       prompt,
       ...photos.map((p) => ({ type: "inlineData" as const, inlineData: { data: p.base64, mimeType: "image/jpeg" } })),
     ]),
+    "your room photos, once, to list objects (you choose which to keep)",
   );
   if (!result) throw new Error(log.error ?? "Inventory call failed");
   return cleanInventory(JSON.parse(result.response.text()));

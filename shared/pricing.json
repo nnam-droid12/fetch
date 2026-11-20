@@ -1,0 +1,11 @@
+{
+  "$comment": "Published Gemini Developer API paid-tier prices used for cost estimates (Fetch itself runs on the free tier). Read by web/src/ai/receipt.ts and eval/session-cost.mjs.",
+  "url": "https://ai.google.dev/gemini-api/docs/pricing",
+  "retrieved": "2026-11-20",
+  "flashLiteInPerM": 0.3,
+  "flashLiteOutPerM": 2.5,
+  "imageTokens": 258,
+  "checkPromptTokens": 110,
+  "checkOutputTokens": 40,
+  "frameBytesMeasured": 36495
+}

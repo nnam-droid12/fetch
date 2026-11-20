@@ -84,7 +84,7 @@ export async function checkSpoken(expected: string, heard: string, lang: string)
   const policy = choose("speak_check");
   if (policy.mode === "skip" || policy.mode === "template") return { verdict: verdict(overlap, undefined, cfg("check_confidence_threshold")) };
   const model = speakModel(lang, policy.mode);
-  const { result, log } = await router.call("speak_check", policy.mode, 0, () => model.generateContent(speakPrompt(expected, heard)));
+  const { result, log } = await router.call("speak_check", policy.mode, 0, () => model.generateContent(speakPrompt(expected, heard)), policy.reason);
   let parsed: SpeakVerdict["model"];
   try {
     const o = JSON.parse(result?.response.text() ?? "") as Record<string, unknown>;

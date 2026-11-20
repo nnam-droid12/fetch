@@ -39,6 +39,11 @@ test("a player completes the demo mission", async ({ page }) => {
   // Five steps, each needs 2 agreeing checks; cloud cadence is 3 s, voice lines are ~3 s each.
   await expect(page.getByRole("heading", { name: "Misión cumplida." })).toBeVisible({ timeout: 150_000 });
   await expect(page.locator(".proof img")).toHaveCount(mission.steps.length);
+  // The privacy receipt lists where every model call ran during this mission.
+  const receipt = page.getByRole("region", { name: "What left your device" });
+  await expect(receipt).toBeVisible();
+  await expect(receipt.getByRole("row", { name: /Watching you/ })).toBeVisible();
+  if (process.env.SHOT_DIR) await receipt.screenshot({ path: `${process.env.SHOT_DIR}/receipt.png` });
   await expect(page.locator(".words li")).toHaveCount(new Set(mission.steps.flatMap((s) => s.new_words)).size);
   expect(modelCalls).toBeGreaterThanOrEqual(10);
 

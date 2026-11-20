@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { router, Router, type CallLog } from "../ai/router";
+import { router, type CallLog } from "../ai/router";
+import { buildReceipt, formatBytes, STAGE_LABEL } from "../ai/receipt";
+import { cfg } from "../config";
 import type { Mission } from "../mission/types";
 import type { MissionResult } from "./Play";
 import { useProgress } from "../progress/store";
@@ -21,7 +23,7 @@ export function Complete({
   const [logs, setLogs] = useState<readonly CallLog[]>([]);
   useEffect(() => router.subscribe(setLogs), []);
   const progress = useProgress();
-  const s = Router.summarize(logs);
+  const r = buildReceipt(logs, result.startedAt, result.seconds, cfg("check_interval_ms_device"));
   const m = Math.floor(result.seconds / 60);
   const by = (o: string) => [...new Map(result.words.filter((w) => w.outcome === o).map((w) => [w.lemma, w])).values()];
   const proven = by("proven");
@@ -111,20 +113,49 @@ export function Complete({
         </section>
       )}
 
-      <dl className="how-stats">
-        <div>
-          <dt>On-device checks</dt>
-          <dd>{s.onDevice}</dd>
-        </div>
-        <div>
-          <dt>Cloud calls</dt>
-          <dd>{s.cloud}</dd>
-        </div>
-        <div className="wide">
-          <dt>Camera images sent to the cloud</dt>
-          <dd>{(s.imageBytesToCloud / 1024).toFixed(1)} KB</dd>
-        </div>
-      </dl>
+      <section className="receipt" aria-label="What left your device">
+        <h2>What left your device</h2>
+        <p className="receipt-big">
+          <b className={r.cameraBytesToCloud === 0 ? "zero" : ""}>{formatBytes(r.cameraBytesToCloud)}</b> of camera images sent to the cloud
+          {r.cameraFramesOnDevice > 0 && <> · {r.cameraFramesOnDevice} camera checks ran on this device</>}
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>On this device</th>
+              <th>Cloud</th>
+            </tr>
+          </thead>
+          <tbody>
+            {r.lines.map((l) => (
+              <tr key={l.stage}>
+                <td>
+                  {STAGE_LABEL[l.stage] ?? l.stage.replace("_", " ")}
+                  {l.reasons.length > 0 && <span className="why">{l.reasons.join(" · ")}</span>}
+                  {l.failed > 0 && <span className="why">{l.failed} failed (counted as "not yet")</span>}
+                </td>
+                <td>{l.onDevice}</td>
+                <td>{l.cloud}</td>
+              </tr>
+            ))}
+            {r.lines.length === 0 && (
+              <tr>
+                <td colSpan={3}>No model calls during this mission (Replay mode or recorded decisions).</td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+        <p className="small">
+          A cloud-only design would have sent about {r.cloudOnly.frames} camera frames ({formatBytes(r.cloudOnly.bytes)}) of your room to a server
+          for this mission, costing about ${r.cloudOnly.usd.toFixed(4)} at paid-tier prices; this session&apos;s camera checks cost about $
+          {r.usdThisSession.toFixed(4)}. Estimates from{" "}
+          <a href={r.priceSource.url} target="_blank" rel="noreferrer">
+            published prices
+          </a>{" "}
+          (retrieved {r.priceSource.retrieved}). Mission writing and voices happen once, in the cloud, before you play.
+        </p>
+      </section>
 
       <div className="row-buttons">
         {missed.length + shaky.length > 0 && (

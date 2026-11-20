@@ -14,6 +14,7 @@ export async function checkFrame(
   mode: InferenceMode,
   question: string,
   frame: Frame,
+  reason?: string,
 ): Promise<{ log: CallLog; parsed?: ParseResult }> {
   const model = frameCheckModel(mode);
   const { result, log } = await router.call(stage, mode, frame.bytes, () =>
@@ -21,6 +22,7 @@ export async function checkFrame(
       checkPrompt(question),
       { type: "inlineData", inlineData: { data: frame.base64, mimeType: "image/jpeg" } },
     ]),
+    reason,
   );
   return { log, parsed: result ? parseStepCheck(result.response.text()) : undefined };
 }

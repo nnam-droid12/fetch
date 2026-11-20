@@ -29,6 +29,8 @@ export interface MissionResult {
   points: number;
   maxPoints: number;
   seconds: number;
+  /** Wall-clock start (Date.now()), so the receipt counts only this mission's model calls. */
+  startedAt: number;
   /** Present when this session was recorded for Replay mode. */
   recording?: { video: Blob; bundle: ReplayBundle };
 }
@@ -75,6 +77,7 @@ export function Play({
   const words = useRef<WordResult[]>([]);
   const points = useRef(0);
   const started = useRef(0);
+  const startedAt = useRef(0);
   const recorder = useRef<MediaRecorder | null>(null);
   const chunks = useRef<Blob[]>([]);
   const recordStart = useRef(0);
@@ -92,6 +95,7 @@ export function Play({
   useEffect(() => {
     let stream: MediaStream | undefined;
     started.current = performance.now();
+    startedAt.current = Date.now();
     const video = videoRef.current;
     if (!video) return;
     // A superseded attempt (unmount, or React StrictMode's double mount) must not report an error
@@ -228,6 +232,7 @@ export function Play({
             points: points.current,
             maxPoints: mission.steps.length * POINTS.proven,
             seconds: Math.round((performance.now() - started.current) / 1000),
+            startedAt: startedAt.current,
             recording: await finishRecording(),
           });
         } else {

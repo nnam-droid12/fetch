@@ -23,6 +23,8 @@ export interface CallLog {
   /** Image bytes in the request. Counted as "sent to cloud" only when ranOn is in_cloud. */
   imageBytes: number;
   at: number;
+  /** Why this call ran where it did (from the hybrid policy), shown on the privacy receipt. */
+  reason?: string;
 }
 
 interface ResponseLike {
@@ -44,6 +46,7 @@ export class Router {
     mode: CallMode,
     imageBytes: number,
     fn: () => Promise<T>,
+    reason?: string,
   ): Promise<{ result?: T; log: CallLog }> {
     const start = this.clock();
     let result: T | undefined;
@@ -69,6 +72,7 @@ export class Router {
       error,
       imageBytes,
       at: Date.now(),
+      ...(reason ? { reason } : {}),
     };
     this.logs = [log, ...this.logs].slice(0, 200);
     this.listeners.forEach((l) => l(this.logs));

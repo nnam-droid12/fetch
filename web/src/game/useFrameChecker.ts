@@ -97,7 +97,7 @@ export function useFrameChecker(o: Options): CheckerState {
       lastDiff = 0;
       setState((s) => ({ ...s, inFlight: true, paused: undefined }));
       const frame = captureJpeg(video);
-      const { log, parsed } = await checkFrame("frame_check", policy.mode, opts.current.question, frame);
+      const { log, parsed } = await checkFrame("frame_check", policy.mode, opts.current.question, frame, policy.reason);
       if (done) return;
       cloud = log.ranOn === InferenceSource.IN_CLOUD;
       const check = parsed?.ok ? parsed.value : undefined;
@@ -118,7 +118,7 @@ export function useFrameChecker(o: Options): CheckerState {
         const tieBreak = choose("tie_break");
         if (cfg("cloud_tiebreak_enabled") && vote.needsTieBreak(opts.current.isFinalStep) && !cloud && tieBreak.mode !== "skip" && tieBreak.mode !== "template") {
           setState((s) => ({ ...s, confirming: true }));
-          const tb = await checkFrame("tie_break", tieBreak.mode, opts.current.question, frame);
+          const tb = await checkFrame("tie_break", tieBreak.mode, opts.current.question, frame, opts.current.isFinalStep ? "final step: one frame double-checked in the cloud" : "on-device votes flip-flopped: one frame double-checked in the cloud");
           if (done) return;
           const ok = tb.parsed?.ok && tb.parsed.value.done && tb.parsed.value.confidence >= opts.current.threshold;
           opts.current.onCheck?.({ stage: "tie_break", log: tb.log, check: tb.parsed?.ok ? tb.parsed.value : null });

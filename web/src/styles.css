@@ -318,3 +318,15 @@ a.ghost { text-decoration: none; display: inline-flex; align-items: center; }
 .play-bottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 8px; padding: 0 16px 14px; background: linear-gradient(transparent, rgba(10, 8, 20, 0.85) 40%); }
 .play-bottom .speaker-card { position: static; margin: 0 auto; width: 100%; border-left: 5px solid var(--theme, var(--amber)); }
 .play-bottom .play-status { position: static; background: none; padding: 0 0 2px; }
+
+/* Privacy receipt on the scorecard */
+.receipt { margin: 24px 0; padding: 18px; border-radius: 16px; background: var(--ink-2); border: 1px dashed var(--ink-3); }
+.receipt h2 { margin-top: 0; }
+.receipt-big { font-size: 1.05rem; }
+.receipt-big b { font-size: 1.6rem; color: var(--amber); font-variant-numeric: tabular-nums; }
+.receipt-big b.zero { color: var(--mint); }
+.receipt table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.receipt th { text-align: left; color: var(--muted); font-weight: 600; padding: 6px 0; border-bottom: 1px solid #3a3170; }
+.receipt th:not(:first-child), .receipt td:not(:first-child) { text-align: right; width: 22%; }
+.receipt td { padding: 8px 0; border-bottom: 1px solid #2c2552; vertical-align: top; }
+.receipt .why { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }

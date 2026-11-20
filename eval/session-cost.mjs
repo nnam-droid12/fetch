@@ -13,12 +13,13 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 
-const PRICE = { flashLiteInPerM: 0.3, flashLiteOutPerM: 2.5, retrieved: "2026-11-20", url: "https://ai.google.dev/gemini-api/docs/pricing" };
+import pricing from "../shared/pricing.json" with { type: "json" };
+const PRICE = { flashLiteInPerM: pricing.flashLiteInPerM, flashLiteOutPerM: pricing.flashLiteOutPerM, retrieved: pricing.retrieved, url: pricing.url };
 const SESSION_MIN = 15;
 const CHECK_INTERVAL_S = 1.5; // web/src/configDefaults.ts check_interval_ms_device
-const IMAGE_TOKENS = 258; // a 512×384 frame fits one 768×768 tile
-const CHECK_PROMPT_TOKENS = 110; // checkPrompt() text, ~110 tokens (English ≈ 4 chars/token; prompt is ~430 chars)
-const CHECK_OUTPUT_TOKENS = 40; // {"done":…,"confidence":…,"seen":…,"problem":…}
+const IMAGE_TOKENS = pricing.imageTokens; // a 512×384 frame fits one 768×768 tile
+const CHECK_PROMPT_TOKENS = pricing.checkPromptTokens; // checkPrompt() text, ~110 tokens (English ≈ 4 chars/token; prompt is ~430 chars)
+const CHECK_OUTPUT_TOKENS = pricing.checkOutputTokens; // {"done":…,"confidence":…,"seen":…,"problem":…}
 
 // Measure one app-style frame.
 const photo = process.argv[2] ?? "eval/data/raw/room.jpg";
