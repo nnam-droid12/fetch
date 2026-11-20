@@ -257,7 +257,7 @@ private fun Wave(talking: Boolean) {
 }
 
 @Composable
-private fun CameraPreview(onReady: (PreviewView) -> Unit) {
+internal fun CameraPreview(onReady: (PreviewView) -> Unit) {
     val lifecycleOwner = LocalLifecycleOwner.current
     AndroidView(
         modifier = Modifier.fillMaxSize(),

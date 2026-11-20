@@ -24,6 +24,7 @@ import com.fetch.app.mission.Mission
 import com.fetch.app.mission.Missions
 import com.fetch.app.progress.ProgressStore
 import com.fetch.app.ui.CompleteScreen
+import com.fetch.app.ui.CoopScreen
 import com.fetch.app.ui.HomeScreen
 import com.fetch.app.ui.MissionResult
 import com.fetch.app.ui.Palette
@@ -50,6 +51,7 @@ private sealed interface Screen {
     data object Home : Screen
     data class Play(val mission: Mission, val run: Long = System.nanoTime()) : Screen
     data class Complete(val mission: Mission, val result: MissionResult) : Screen
+    data object Coop : Screen
 }
 
 @Composable
@@ -59,6 +61,7 @@ private fun FetchRoot() {
     val progress = remember { ProgressStore(context) }
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
     var deviceText by remember { mutableStateOf("Checking this phone's on-device AI…") }
+    var onDeviceReady by remember { mutableStateOf(false) }
     var hasCamera by remember {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
     }
@@ -68,14 +71,15 @@ private fun FetchRoot() {
         runCatching { Firebase.auth.currentUser ?: Firebase.auth.signInAnonymously().await() }
         // The "Karrot problem": start the on-device model download as early as possible and show it.
         when (OnDevice.status()) {
-            OnDevice.Status.AVAILABLE -> deviceText = "On-device AI ready (Gemini Nano)"
+            OnDevice.Status.AVAILABLE -> { deviceText = "On-device AI ready (Gemini Nano)"; onDeviceReady = true }
             OnDevice.Status.UNAVAILABLE, OnDevice.Status.UNKNOWN -> deviceText = "This phone can't run on-device AI — checks run in the cloud"
             else -> OnDevice.download()?.collect { deviceText = it } ?: run { deviceText = "On-device AI unavailable — cloud mode" }
         }
     }
 
     when (val s = screen) {
-        Screen.Home -> HomeScreen(missions, deviceText, { screen = Screen.Play(it) }, hasCamera) { askCamera.launch(Manifest.permission.CAMERA) }
+        Screen.Home -> HomeScreen(missions, deviceText, { screen = Screen.Play(it) }, hasCamera, { askCamera.launch(Manifest.permission.CAMERA) }) { screen = Screen.Coop }
+        Screen.Coop -> CoopScreen(missions, onDeviceReady, router) { screen = Screen.Home }
         is Screen.Play -> PlayScreen(
             mission = s.mission,
             router = router,

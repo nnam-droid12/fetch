@@ -49,7 +49,7 @@ fun Cta(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enable
 }
 
 @Composable
-fun HomeScreen(missions: List<Mission>, deviceText: String, onPlay: (Mission) -> Unit, hasCamera: Boolean, onAskCamera: () -> Unit) {
+fun HomeScreen(missions: List<Mission>, deviceText: String, onPlay: (Mission) -> Unit, hasCamera: Boolean, onAskCamera: () -> Unit, onCoop: () -> Unit) {
     Column(
         Modifier.fillMaxSize().background(Palette.Ink).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -90,6 +90,15 @@ fun HomeScreen(missions: List<Mission>, deviceText: String, onPlay: (Mission) ->
                 )
                 if (hasCamera) Cta(if (i == 0) "Play the demo mission" else "Play", { onPlay(m) }) else Cta("Allow camera", onAskCamera)
             }
+        }
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Palette.Ink2).padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text("TWO PLAYERS · TWO DEVICES", color = Palette.Amber, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text("Relay: one says it, the other does it", color = Palette.Paper, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Text("Take turns giving orders out loud and acting them out. Plays with phones and laptops.", color = Palette.Muted, fontSize = 14.sp)
+            if (hasCamera) Cta("Play together", onCoop) else Cta("Allow camera", onAskCamera)
         }
         Text(deviceText, color = Palette.Paper, fontSize = 14.sp, modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(Palette.Ink2).padding(12.dp))
         Text(
