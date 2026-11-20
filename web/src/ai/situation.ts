@@ -19,7 +19,8 @@ export const setDeviceDistrusted = (v: boolean) => {
 
 export function situation(): Situation {
   return {
-    online: typeof navigator === "undefined" ? true : navigator.onLine,
+    // Only an explicit false means offline (some environments have a navigator without onLine).
+    online: typeof navigator === "undefined" || navigator.onLine !== false,
     device,
     deviceDistrusted: distrusted,
     cloudQuotaExhausted: cloudQuotaExhausted(),

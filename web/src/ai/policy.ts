@@ -64,8 +64,9 @@ export function decide(stage: Stage, s: Situation, override?: string): Decision 
 
     case "mission_write":
       if (cloudReady(s)) return { mode: "template", reason: "online: the cloud prompt template writes the best missions" };
-      if (deviceReady(s)) return { mode: InferenceMode.ONLY_ON_DEVICE, reason: "offline: Gemini Nano writes a shorter mission, same validator" };
-      return { mode: "skip", reason: "offline and no on-device model: safe built-in mission" };
+      if (deviceReady(s))
+        return { mode: InferenceMode.ONLY_ON_DEVICE, reason: `${s.online ? "cloud quota used up" : "offline"}: Gemini Nano writes a shorter mission, same validator` };
+      return { mode: "skip", reason: `${s.online ? "cloud quota used up" : "offline"} and no on-device model: safe built-in mission` };
   }
 }
 
@@ -75,4 +76,8 @@ export const noteQuotaExhausted = (now = Date.now()) => {
   quotaUntil = now + 10 * 60_000; // back off cloud calls for 10 minutes
 };
 export const cloudQuotaExhausted = (now = Date.now()) => now < quotaUntil;
+/** Clear the backoff (tests, or when the cloud answers again). */
+export const resetQuotaBackoff = () => {
+  quotaUntil = 0;
+};
 export const isQuotaError = (error = "") => /\b429\b|RESOURCE_EXHAUSTED|quota/i.test(error);
