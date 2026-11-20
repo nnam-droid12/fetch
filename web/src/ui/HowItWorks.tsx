@@ -1,12 +1,24 @@
 import { useEffect, useState } from "react";
 import { InferenceSource } from "firebase/ai";
 import { router, Router, type CallLog } from "../ai/router";
+import { latestDecisions, onDecisions } from "../ai/situation";
+
+const MODE_LABEL: Record<string, string> = {
+  prefer_on_device: "on-device first",
+  only_on_device: "on-device only",
+  only_in_cloud: "cloud",
+  prefer_in_cloud: "cloud first",
+  template: "cloud template",
+  skip: "paused",
+};
 
 /** Live "How Fetch works" panel: real counters from the router log, nothing simulated. */
 export function HowItWorks({ onClose }: { onClose: () => void }) {
   const [logs, setLogs] = useState<readonly CallLog[]>([]);
   useEffect(() => router.subscribe(setLogs), []);
   const s = Router.summarize(logs);
+  const [decisions, setDecisions] = useState(latestDecisions);
+  useEffect(() => onDecisions(() => setDecisions(latestDecisions())), []);
 
   return (
     <aside className="how" aria-label="How Fetch works">
@@ -42,6 +54,17 @@ export function HowItWorks({ onClose }: { onClose: () => void }) {
           <dd>{(s.imageBytesToCloud / 1024).toFixed(1)} KB</dd>
         </div>
       </dl>
+      <h3>Hybrid policy (live)</h3>
+      <ul className="how-policy">
+        {decisions.map(([stage, d]) => (
+          <li key={stage}>
+            <span className="feed-stage">{stage.replace("_", " ")}</span>
+            <span className={`policy-mode ${d.mode}`}>{MODE_LABEL[d.mode] ?? d.mode}</span>
+            <span className="policy-why">{d.reason}</span>
+          </li>
+        ))}
+        {decisions.length === 0 && <li className="empty">Decided at the first check.</li>}
+      </ul>
       <h3>Recent checks</h3>
       <ol className="how-feed">
         {logs.slice(0, 8).map((l) => (
