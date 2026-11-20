@@ -32,8 +32,16 @@ def words(text: str) -> list[str]:
     return [w for w in (norm(t) for t in text.split()) if w]
 
 
+def sounds(word: str) -> str:
+    """Spanish sound-alikes Whisper can't tell apart (seseo, b/v, ll/y, silent h): taza == tasa."""
+    w = re.sub(r"^h", "", word)
+    for a, b in (("ce", "se"), ("ci", "si"), ("z", "s"), ("v", "b"), ("ll", "y"), ("qu", "k"), ("c", "k")):
+        w = w.replace(a, b)
+    return w
+
+
 def similarity(a: list[str], b: list[str]) -> float:
-    return difflib.SequenceMatcher(a=a, b=b).ratio()
+    return difflib.SequenceMatcher(a=[sounds(x) for x in a], b=[sounds(x) for x in b]).ratio()
 
 
 def load_wav(path: Path) -> tuple[np.ndarray, int]:
@@ -67,7 +75,7 @@ def main() -> None:
 
         # Map every expected word to a heard word, then take each line's first/last matched word.
         expected = [(li, w) for li, (_, _, text) in enumerate(meta["lines"]) for w in words(text)]
-        sm = difflib.SequenceMatcher(a=[w for _, w in expected], b=[w for w, _, _ in heard], autojunk=False)
+        sm = difflib.SequenceMatcher(a=[sounds(w) for _, w in expected], b=[sounds(w) for w, _, _ in heard], autojunk=False)
         line_span: dict[int, list[int]] = {}
         for block in sm.get_matching_blocks():
             for k in range(block.size):
@@ -79,13 +87,22 @@ def main() -> None:
         if missing:
             print(f"! {kind}: no audio found for {missing}; regenerate this take")
             continue
-        starts = [heard[min(line_span[i])][1] for i in range(n)]
-        ends = [heard[max(line_span[i])][2] for i in range(n)]
-        # Cut halfway through the silence between lines (with a little lead-in/out at the edges).
-        cuts = [max(0.0, starts[0] - 0.15)] + [(ends[i] + starts[i + 1]) / 2 for i in range(n - 1)] + [ends[-1] + 0.4]
+        first = [min(line_span[i]) for i in range(n)]
+        last = [max(line_span[i]) for i in range(n)]
+        # Each clip runs from its first to its last matched word, padded into the surrounding silence,
+        # but never into a word that isn't part of the line (TTS sometimes adds an extra "va" or "perfecto").
+        bounds = []
+        for i in range(n):
+            a = heard[first[i]][1] - 0.15
+            b = heard[last[i]][2] + 0.35
+            if first[i] > 0:
+                a = max(a, (heard[first[i] - 1][2] + heard[first[i]][1]) / 2)
+            if last[i] + 1 < len(heard):
+                b = min(b, (heard[last[i]][2] + heard[last[i] + 1][1]) / 2)
+            bounds.append((max(0.0, a), b))
 
         for i, (clip_id, speaker, text) in enumerate(meta["lines"]):
-            a, b = cuts[i], cuts[i + 1]
+            a, b = bounds[i]
             got = [w for w, s, e in heard if s >= a - 0.05 and e <= b + 0.05]
             score = round(similarity(words(text), got), 2)
             status = "ok" if score >= MIN_SCORE else "REJECTED"

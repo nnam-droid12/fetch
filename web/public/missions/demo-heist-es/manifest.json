@@ -6,72 +6,126 @@
       "text": "Hola, agente. Muestra tu mano a la cámara.",
       "kind": "normal",
       "voice": "Kore",
-      "model": "gemini-3.8-flash-lite-tts",
+      "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 3.59
+      "duration_s": 3.55
     },
     "s3": {
       "speaker": "bruno",
       "text": "¡Rápido! Pon el libro encima de la mesa.",
       "kind": "normal",
       "voice": "Puck",
-      "model": "gemini-3.8-flash-lite-tts",
+      "model": "gemini-3.8-flash-tts",
       "verified_score": 0.88,
-      "duration_s": 3.23
+      "duration_s": 2.98
     },
     "s4": {
       "speaker": "bruno",
       "text": "¡Viene alguien! Pon las llaves dentro del zapato.",
       "kind": "normal",
       "voice": "Puck",
-      "model": "gemini-3.8-flash-lite-tts",
+      "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 3.9
+      "duration_s": 2.88
     },
     "s5": {
       "speaker": "lola",
       "text": "Perfecto. Ahora enseña el zapato a la cámara.",
       "kind": "normal",
       "voice": "Kore",
-      "model": "gemini-3.8-flash-lite-tts",
-      "verified_score": 0.88,
-      "duration_s": 4.01
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 3.52
     },
     "p1": {
       "speaker": "lola",
       "text": "¡Perfecto!",
       "kind": "normal",
       "voice": "Kore",
-      "model": "gemini-3.8-flash-lite-tts",
+      "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 1.84
+      "duration_s": 0.96
     },
     "p2": {
       "speaker": "bruno",
       "text": "¡Muy bien!",
       "kind": "normal",
       "voice": "Puck",
-      "model": "gemini-3.8-flash-lite-tts",
+      "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 1.78
+      "duration_s": 0.98
     },
     "p3": {
       "speaker": "lola",
       "text": "¡Eso es!",
       "kind": "normal",
       "voice": "Kore",
-      "model": "gemini-3.8-flash-lite-tts",
+      "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 1.85
+      "duration_s": 1.0
     },
     "fin": {
       "speaker": "lola",
       "text": "Misión cumplida, agente. Buen trabajo.",
       "kind": "normal",
       "voice": "Kore",
-      "model": "gemini-3.8-flash-lite-tts",
+      "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 3.65
+      "duration_s": 2.71
+    },
+    "s2": {
+      "speaker": "lola",
+      "text": "Bien. Levanta la taza.",
+      "kind": "normal",
+      "voice": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 2.8
+    },
+    "s1-simple": {
+      "speaker": "lola",
+      "text": "Muestra... tu mano.",
+      "kind": "simple",
+      "voice": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 2.79
+    },
+    "s3-simple": {
+      "speaker": "bruno",
+      "text": "El libro... encima de... la mesa.",
+      "kind": "simple",
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 4.13
+    },
+    "s4-simple": {
+      "speaker": "bruno",
+      "text": "Las llaves... dentro del... zapato.",
+      "kind": "simple",
+      "voice": "Puck",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 3.88
+    },
+    "s5-simple": {
+      "speaker": "lola",
+      "text": "Enseña... el zapato.",
+      "kind": "simple",
+      "voice": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 2.85
+    },
+    "s2-simple": {
+      "speaker": "lola",
+      "text": "Levanta... la taza.",
+      "kind": "simple",
+      "voice": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 3.69
     }
   }
 }
