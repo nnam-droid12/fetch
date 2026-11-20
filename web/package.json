@@ -12,7 +12,9 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "test:rules:run": "vitest run --config vitest.rules.config.ts",
-    "e2e:coop:run": "cross-env FETCH_EMULATORS=1 playwright test e2e/coop.spec.ts"
+    "e2e:coop:run": "cross-env FETCH_EMULATORS=1 playwright test e2e/coop.spec.ts",
+    "eval:validator:run": "vitest run --config vitest.eval.config.ts validator-stats",
+    "eval:accuracy:run": "vitest run --config vitest.eval.config.ts frame-accuracy"
   },
   "dependencies": {
     "firebase": "^13.4.0",

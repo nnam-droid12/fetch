@@ -13,7 +13,9 @@
     "typecheck": "npm run typecheck -w web",
     "test": "npm run test -w web",
     "test:rules": "firebase emulators:exec --only firestore --project demo-fetch \"npm run test:rules:run -w web\"",
-    "e2e:coop": "firebase emulators:exec --only auth,firestore --project fetch-hybrid-2026 \"npm run e2e:coop:run -w web\""
+    "e2e:coop": "firebase emulators:exec --only auth,firestore --project fetch-hybrid-2026 \"npm run e2e:coop:run -w web\"",
+    "eval:validator": "npm run eval:validator:run -w web",
+    "eval:accuracy": "npm run eval:accuracy:run -w web"
   },
   "engines": {
     "node": ">=24"

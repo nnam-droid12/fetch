@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fetch — small learner trial</title>
+<style>
+  :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #141126; color: #fff6e8; }
+  body { max-width: 760px; margin: 0 auto; padding: 20px; }
+  p, li { color: #a7a1c4; line-height: 1.5; }
+  button, select, input { font: inherit; }
+  button { padding: 12px 18px; border-radius: 99px; border: 0; background: #ffb547; color: #2a1a00; font-weight: 700; cursor: pointer; }
+  button.ghost { background: transparent; color: #ffb547; border: 1px solid #ffb547; }
+  .card { background: #1f1a3a; border-radius: 18px; padding: 28px; text-align: center; margin: 16px 0; }
+  .word { font-size: 2.6rem; font-weight: 800; margin: 0; } .gloss { font-size: 1.2rem; color: #4ade9a; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; } td, th { padding: 6px; border-bottom: 1px solid #2c2552; text-align: left; }
+  input[type=text] { background: #2c2552; color: #fff6e8; border: 0; border-radius: 8px; padding: 8px; width: 100%; }
+  .timer { font-variant-numeric: tabular-nums; font-size: 1.4rem; color: #ffb547; }
+</style>
+</head>
+<body>
+<h1>Small learner trial</h1>
+<p>Protocol: <code>docs/TRIAL.md</code>. This page runs the <b>flashcard</b> condition and the <b>next-day recall test</b>.
+The Fetch condition is a mission in the app: set A = “The Breakfast Heist” (demo), set B = Spanish “Warm-up drill”.
+Nothing leaves this page; results download as a CSV row.</p>
+
+<div class="row">
+  <label>Participant <input type="text" id="pid" placeholder="P1" style="width:80px" /></label>
+  <label>Mode <select id="mode"><option value="flash">Flashcards (5 min)</option><option value="recall">Recall test (next day)</option></select></label>
+  <label>Set <select id="set"><option value="A">A</option><option value="B">B</option></select></label>
+  <button id="start">Start</button>
+</div>
+<div id="app"></div>
+
+<script type="module">
+  const SETS = {
+    A: [["taza", "cup"], ["libro", "book"], ["mesa", "table"], ["llaves", "keys"], ["zapato", "shoe"], ["levantar", "to lift"]],
+    B: [["saluda", "wave"], ["toca", "touch"], ["cabeza", "head"], ["dedos", "fingers"], ["ojos", "eyes"], ["brazos", "arms"]],
+  };
+  const say = (w) => { const u = new SpeechSynthesisUtterance(w); u.lang = "es-ES"; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); };
+  const app = document.getElementById("app");
+  const download = (name, text) => Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([text], { type: "text/csv" })), download: name }).click();
+
+  function flashcards(set) {
+    const cards = SETS[set];
+    let i = 0, flipped = false, left = 300;
+    const draw = () => {
+      const [w, g] = cards[i];
+      app.innerHTML = `<p class="timer" id="t">${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}</p>
+        <div class="card"><p class="word">${w}</p><p class="gloss">${flipped ? g : "&nbsp;"}</p></div>
+        <div class="row"><button class="ghost" id="hear">🔊 Hear it</button><button class="ghost" id="flip">Show meaning</button><button id="next">Next card</button></div>
+        <p>Go through the cards as many times as you like until the timer ends.</p>`;
+      document.getElementById("hear").onclick = () => say(w);
+      document.getElementById("flip").onclick = () => { flipped = !flipped; draw(); };
+      document.getElementById("next").onclick = () => { i = (i + 1) % cards.length; flipped = false; draw(); say(cards[i][0]); };
+    };
+    draw();
+    const timer = setInterval(() => {
+      left--;
+      const t = document.getElementById("t");
+      if (t) t.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+      if (left <= 0) { clearInterval(timer); app.innerHTML = `<div class="card"><p class="word">Time's up</p><p class="gloss">Thank you!</p></div>`; }
+    }, 1000);
+  }
+
+  function recall(pid) {
+    // All 12 words, random order; each heard once; the participant says/writes the meaning; the experimenter scores.
+    const items = [...SETS.A.map((x) => ["A", ...x]), ...SETS.B.map((x) => ["B", ...x])].sort(() => Math.random() - 0.5);
+    app.innerHTML = `<p>Play each word <b>once</b>. Type what the participant says it means, then tick if correct.</p>
+      <table><tr><th>#</th><th></th><th>Their answer</th><th>Correct?</th></tr>${items
+        .map((it, k) => `<tr><td>${k + 1}</td><td><button class="ghost" data-w="${it[1]}">🔊 Play</button></td><td><input type="text" id="a${k}" /></td><td><input type="checkbox" id="c${k}" title="Expected: ${it[2]}" /></td></tr>`)
+        .join("")}</table><div class="row"><button id="done">Save results CSV</button></div>`;
+    app.querySelectorAll("button[data-w]").forEach((b) => (b.onclick = () => { say(b.dataset.w); b.disabled = true; }));
+    document.getElementById("done").onclick = () => {
+      const score = (set) => items.filter((it, k) => it[0] === set && document.getElementById(`c${k}`).checked).length;
+      const rows = items.map((it, k) => [pid, it[0], it[1], it[2], JSON.stringify(document.getElementById(`a${k}`).value), document.getElementById(`c${k}`).checked ? 1 : 0].join(","));
+      download(`recall-${pid}.csv`, "participant,set,word,meaning,answer,correct\n" + rows.join("\n") + "\n");
+      app.insertAdjacentHTML("beforeend", `<p>Set A: ${score("A")}/6 · Set B: ${score("B")}/6. Add the participant's condition order to eval/data/trial.csv.</p>`);
+    };
+  }
+
+  document.getElementById("start").onclick = () => {
+    const pid = document.getElementById("pid").value.trim() || "P?";
+    document.getElementById("mode").value === "flash" ? flashcards(document.getElementById("set").value) : recall(pid);
+  };
+</script>
+</body>
+</html>

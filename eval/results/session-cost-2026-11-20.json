@@ -1,0 +1,29 @@
+{
+  "at": "2026-11-20T14:13:47.782Z",
+  "assumptions": {
+    "SESSION_MIN": 15,
+    "CHECK_INTERVAL_S": 1.5,
+    "IMAGE_TOKENS": 258,
+    "CHECK_PROMPT_TOKENS": 110,
+    "CHECK_OUTPUT_TOKENS": 40,
+    "price": {
+      "flashLiteInPerM": 0.3,
+      "flashLiteOutPerM": 2.5,
+      "retrieved": "2026-11-20",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    "frameBytesMeasured": 36495,
+    "photo": "room.jpg"
+  },
+  "cloudOnly": {
+    "frameChecksInCloud": 600,
+    "usd": 0.12624,
+    "cameraBytesOffDevice": 21897000
+  },
+  "fetchOnDevice": {
+    "frameChecksInCloud": 1,
+    "cloudCalls": 4,
+    "usd": 0.0051574,
+    "cameraBytesOffDevice": 36495
+  }
+}

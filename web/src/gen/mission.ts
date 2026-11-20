@@ -1,13 +1,13 @@
 import { getTemplateGenerativeModel } from "firebase/ai";
 import { ai } from "../ai/models";
 import { router } from "../ai/router";
-import safety from "../../../shared/safety.json";
 import fallback from "../../../shared/missions/fallback-gestures.json";
 import themes from "../../../shared/themes.json";
 import { lexicon, type Language, type Level } from "../mission/level";
 import { repairDraft, validateMission, type InventoryItem, type MissionDraft, type ValidationResult } from "../mission/validate";
 import type { CastMember, Mission } from "../mission/types";
 import { cfg } from "../config";
+import { templateVars } from "./templateVars";
 
 export const MAX_ATTEMPTS = 3; // first try + 2 retries with the validator's errors
 
@@ -20,7 +20,6 @@ export interface Theme {
   cast: CastMember[];
 }
 export const THEMES: Theme[] = themes;
-const LANGUAGE_NAME: Record<Language, string> = { es: "Spanish", fr: "French", de: "German" };
 
 export interface GenerationReport {
   attempts: { errors: string[]; warnings: string[]; ms: number }[];
@@ -81,27 +80,9 @@ export async function generateMission(o: {
   onProgress?: (p: Progress) => void;
 }): Promise<{ mission: Mission; report: GenerationReport }> {
   const model = getTemplateGenerativeModel(ai);
-  const limits = safety.level_limits[o.level];
   const id = `gen-${Date.now().toString(36)}`;
   const report: GenerationReport = { attempts: [], usedFallback: false };
-  const vars = {
-    language_name: LANGUAGE_NAME[o.language],
-    level: o.level,
-    max_words: limits.max_words,
-    min_steps: safety.mission.min_steps,
-    max_steps: safety.mission.max_steps,
-    theme_title: o.theme.title,
-    theme_scene: o.theme.scene,
-    cast: o.theme.cast.map(({ id: cid, name, role, personality }) => ({ id: cid, name, role, personality })),
-    inventory: o.inventory.map(({ id: iid, name_en, name_target, movable }) => ({
-      id: iid,
-      name_en,
-      name_target,
-      kind: movable === false ? "furniture: only a place, never move it" : "movable",
-    })),
-    allowed_verbs: safety.allowed_verbs,
-    ...(o.missedWords?.length ? { missed_words: o.missedWords } : {}),
-  };
+  const vars = templateVars(o);
   let feedback: string[] = [];
   if (!cfg("cloud_generation_enabled")) {
     report.usedFallback = true;
