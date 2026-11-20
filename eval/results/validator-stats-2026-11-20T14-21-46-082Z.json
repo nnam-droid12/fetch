@@ -1,0 +1,481 @@
+{
+  "at": "2026-11-20T14:21:46.084Z",
+  "summary": {
+    "template": "fetch-mission-v1-1-0",
+    "runs": 27,
+    "interruptedByCallFailure": 0,
+    "firstTryPass": 70,
+    "firstTryN": 27,
+    "within3N": 27,
+    "passWithin3": 100,
+    "fallback": 0,
+    "medianCallMs": 8404,
+    "byLanguage": {
+      "es": {
+        "firstTry": 89,
+        "within3": 100
+      },
+      "fr": {
+        "firstTry": 44,
+        "within3": 100
+      },
+      "de": {
+        "firstTry": 78,
+        "within3": 100
+      }
+    },
+    "topRejections": [
+      [
+        "the _ is furniture; it can only be a place _, never moved or held.",
+        7
+      ],
+      [
+        "visual_check must mention the _.",
+        3
+      ],
+      [
+        "the line mixes in English _; write the whole line in the target langua",
+        1
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "room": "living",
+      "theme": "heist",
+      "language": "es",
+      "level": "A1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 7228,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "heist",
+      "language": "fr",
+      "level": "A2",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 8404,
+          "errors": [
+            "Step 1: the table is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 7742,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "heist",
+      "language": "de",
+      "level": "B1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 4258,
+          "errors": [
+            "Step 5: the armchair is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 5388,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "kitchen",
+      "language": "es",
+      "level": "A2",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 26233,
+          "errors": [],
+          "transientRetries": 1
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "kitchen",
+      "language": "fr",
+      "level": "B1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 11892,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "kitchen",
+      "language": "de",
+      "level": "A1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 13097,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "market",
+      "language": "es",
+      "level": "B1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 6289,
+          "errors": [
+            "Step 5: visual_check must mention the remote control.",
+            "Step 6: the rug is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 13928,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "market",
+      "language": "fr",
+      "level": "A1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 4821,
+          "errors": [
+            "Step 6: the table is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 6210,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "market",
+      "language": "de",
+      "level": "A2",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 11227,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "kitchen",
+      "theme": "heist",
+      "language": "es",
+      "level": "A2",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 6955,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "kitchen",
+      "theme": "heist",
+      "language": "fr",
+      "level": "B1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 10425,
+          "errors": [
+            "Step 4: the line mixes in English (next); write the whole line in the target language."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 5936,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "kitchen",
+      "theme": "heist",
+      "language": "de",
+      "level": "A1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 9725,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "kitchen",
+      "theme": "kitchen",
+      "language": "es",
+      "level": "B1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 4898,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "kitchen",
+      "theme": "kitchen",
+      "language": "fr",
+      "level": "A1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 9345,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "kitchen",
+      "theme": "kitchen",
+      "language": "de",
+      "level": "A2",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 4066,
+          "errors": [
+            "Step 3: visual_check must mention the table."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 10285,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "kitchen",
+      "theme": "market",
+      "language": "es",
+      "level": "A1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 8375,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "kitchen",
+      "theme": "market",
+      "language": "fr",
+      "level": "A2",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 9398,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "kitchen",
+      "theme": "market",
+      "language": "de",
+      "level": "B1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 11643,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "bedroom",
+      "theme": "heist",
+      "language": "es",
+      "level": "B1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 10763,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "bedroom",
+      "theme": "heist",
+      "language": "fr",
+      "level": "A1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 4711,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "bedroom",
+      "theme": "heist",
+      "language": "de",
+      "level": "A2",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 8695,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "bedroom",
+      "theme": "kitchen",
+      "language": "es",
+      "level": "A1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 5101,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "bedroom",
+      "theme": "kitchen",
+      "language": "fr",
+      "level": "A2",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 7812,
+          "errors": [
+            "Step 1: the bed is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+          ],
+          "transientRetries": 0
+        },
+        {
+          "ms": 18282,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "bedroom",
+      "theme": "kitchen",
+      "language": "de",
+      "level": "B1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 14279,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "bedroom",
+      "theme": "market",
+      "language": "es",
+      "level": "A2",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 16270,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "bedroom",
+      "theme": "market",
+      "language": "fr",
+      "level": "B1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 6070,
+          "errors": [
+            "Step 1: the bed is furniture; it can only be a place (on, under, inside, next to), never moved or held.",
+            "Step 5: visual_check must mention the keys.",
+            "Step 6: the drawer is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+          ],
+          "transientRetries": 1
+        },
+        {
+          "ms": 7945,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    },
+    {
+      "room": "bedroom",
+      "theme": "market",
+      "language": "de",
+      "level": "A1",
+      "passed": true,
+      "attempts": [
+        {
+          "ms": 13488,
+          "errors": [],
+          "transientRetries": 0
+        }
+      ]
+    }
+  ]
+}
