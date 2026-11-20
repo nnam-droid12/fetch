@@ -16,7 +16,7 @@
     },
     "mission_template_id": {
       "defaultValue": {
-        "value": "fetch-mission-v1-1-0"
+        "value": "fetch-mission-v1-2-0"
       },
       "description": "Server prompt template that writes missions",
       "valueType": "STRING"

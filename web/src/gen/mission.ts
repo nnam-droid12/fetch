@@ -101,6 +101,8 @@ export async function generateMission(o: {
   language: Language;
   level: Level;
   missedWords?: string[];
+  /** Seated mode: the prompt asks for it and the validator enforces it. */
+  seated?: boolean;
   onProgress?: (p: Progress) => void;
 }): Promise<{ mission: Mission; report: GenerationReport }> {
   const template = getTemplateGenerativeModel(ai);
@@ -149,6 +151,7 @@ export async function generateMission(o: {
         level: o.level,
         lexicon: lexicon(o.language),
         missedWords: o.missedWords,
+        seated: o.seated,
       });
     } catch (e) {
       check = { ok: false, errors: [`Output was not valid JSON (${e instanceof Error ? e.message : e}).`], warnings: [] };

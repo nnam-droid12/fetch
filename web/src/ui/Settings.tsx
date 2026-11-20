@@ -44,6 +44,13 @@ export function Settings({ onBack }: { onBack: () => void }) {
 
       <section className="setting-row">
         <label>
+          <input type="checkbox" checked={!!settings.seated} onChange={(e) => updateSettings({ seated: e.target.checked })} />
+          Seated mode: every step within arm&apos;s reach, no standing up (for wheelchair users, older learners or a small space)
+        </label>
+      </section>
+
+      <section className="setting-row">
+        <label>
           <input type="checkbox" checked={settings.proofFrames} onChange={(e) => updateSettings({ proofFrames: e.target.checked })} />
           Keep proof frames on my scorecard (they never leave this device)
         </label>

@@ -131,6 +131,33 @@ describe("language purity", () => {
   });
 });
 
+describe("body actions", () => {
+  it("repair turns an object-less touch/show into a gesture, and safety checks still apply", () => {
+    const d = draft();
+    d.steps[1] = { ...d.steps[1]!, verb: "touch", objects: [], line_en: "Touch your knee.", visual_check: "Is the person touching their knee?" };
+    const fixed = repairDraft(d);
+    expect(fixed.steps[1]!.verb).toBe("gesture");
+    expect(validateMission(fixed, ctx).errors.filter((e) => e.startsWith("Step 2"))).toEqual([]);
+    fixed.steps[1]!.line_en = "Climb on the chair and touch your knee.";
+    expect(validateMission(fixed, ctx).errors.some((e) => e.includes("forbidden action"))).toBe(true);
+  });
+});
+
+describe("seated mode", () => {
+  it("rejects steps that need the player to get up, only in seated mode", () => {
+    const d = draft();
+    d.steps[0]!.line_en = "Stand up and show the camera your keys.";
+    expect(validateMission(d, ctx).errors.some((e) => e.includes("seated"))).toBe(false);
+    expect(validateMission(d, { ...ctx, seated: true }).errors).toContain(
+      `Step 1: the player is seated; "stand up, stand" needs them to get up. Use only things within arm's reach.`,
+    );
+  });
+
+  it("accepts the demo mission and every safe drill in seated mode", () => {
+    expect(validateMission(draft(), { ...ctx, seated: true }).errors).toEqual([]);
+  });
+});
+
 describe("regional words and repair", () => {
   it("rejects Spanish 'coger' forms, even when listed as new words", () => {
     const d = draft();

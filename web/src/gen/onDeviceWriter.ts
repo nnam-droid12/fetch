@@ -1,6 +1,6 @@
 import { getGenerativeModel, InferenceMode, type GenerativeModel } from "firebase/ai";
 import { ai } from "../ai/models";
-import missionPrompt from "../../../prompts/fetch-mission-v1-1-0.prompt?raw";
+import missionPrompt from "../../../prompts/fetch-mission-v1-2-0.prompt?raw";
 import { renderPrompt } from "./dotprompt";
 import type { templateVars } from "./templateVars";
 

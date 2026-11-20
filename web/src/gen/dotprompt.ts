@@ -1,6 +1,6 @@
 /**
  * A tiny renderer for the Dotprompt subset our mission template uses, so the exact prompt file deployed as
- * a server prompt template (prompts/fetch-mission-v1-1-0.prompt) can also drive Gemini Nano on the device:
+ * a server prompt template (prompts/fetch-mission-v1-2-0.prompt) can also drive Gemini Nano on the device:
  * one prompt, two inference engines. Supports frontmatter, {{role "x"}}, {{#each list}}…{{/each}},
  * {{#if key}}…{{/if}}, {{this}} and {{field}} (looked up in the loop item, then the root variables).
  */

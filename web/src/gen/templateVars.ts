@@ -15,7 +15,7 @@ export interface TemplateTheme {
  * The exact inputs the mission template receives. Pure (no Firebase), so the app and the eval scripts
  * (eval/validator-stats) send identical requests.
  */
-export function templateVars(o: { inventory: InventoryItem[]; theme: TemplateTheme; language: Language; level: Level; missedWords?: string[] }) {
+export function templateVars(o: { inventory: InventoryItem[]; theme: TemplateTheme; language: Language; level: Level; missedWords?: string[]; seated?: boolean }) {
   return {
     language_name: LANGUAGE_NAME[o.language],
     level: o.level,
@@ -33,5 +33,6 @@ export function templateVars(o: { inventory: InventoryItem[]; theme: TemplateThe
     })),
     allowed_verbs: safety.allowed_verbs,
     ...(o.missedWords?.length ? { missed_words: o.missedWords } : {}),
+    ...(o.seated ? { seated: true } : {}),
   };
 }

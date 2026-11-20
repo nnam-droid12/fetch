@@ -4,7 +4,7 @@ import { scanRoom, type Photo } from "../gen/inventory";
 import { generateMission, THEMES, type GenerationReport, type Theme } from "../gen/mission";
 import { voiceMission, type VoiceReport } from "../gen/voice";
 import { savePack } from "../gen/pack";
-import { getProgress, rememberInventory } from "../progress/store";
+import { getProgress, rememberInventory, updateSettings } from "../progress/store";
 import { CapReachedError, reserveGeneration } from "../progress/sync";
 import { cfg } from "../config";
 import type { Language, Level } from "../mission/level";
@@ -65,6 +65,7 @@ export function Create({
   const [chosen, setChosen] = useState<Set<string>>(new Set());
   const [language, setLanguage] = useState<Language>(settings.language);
   const [level, setLevel] = useState<Level>(settings.level);
+  const [seated, setSeated] = useState(!!settings.seated);
   const [theme, setTheme] = useState<Theme>(THEMES[0] as Theme);
   const [gen, setGen] = useState<GenState>({ writing: "", voice: "" });
   const [mission, setMission] = useState<Mission>();
@@ -136,6 +137,7 @@ export function Create({
       language,
       level,
       missedWords: practise,
+      seated,
       onProgress: (p) =>
         setGen((g) => ({
           ...g,
@@ -295,6 +297,17 @@ export function Create({
                   </option>
                 ))}
               </select>
+            </label>
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={seated}
+                onChange={(e) => {
+                  setSeated(e.target.checked);
+                  updateSettings({ seated: e.target.checked });
+                }}
+              />
+              Seated: everything within arm&apos;s reach
             </label>
           </div>
           <button className="cta next" onClick={() => void build()}>

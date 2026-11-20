@@ -1,0 +1,126 @@
+---
+# Schemas use full OpenAPI style: the server rejects Picoschema arrays of objects
+# ("schema at top-level requires unspecified property"), verified 2026-11-19.
+# Inside {{#each}}, use {{field}} not {{this.field}} (the latter renders empty on the server).
+model: gemini-3.5-flash-lite
+config:
+  temperature: 0.9
+  maxOutputTokens: 6000
+input:
+  schema:
+    type: object
+    properties:
+      language_name: { type: string, description: "Target language in English, e.g. Spanish" }
+      level: { type: string, description: "CEFR level A1, A2 or B1" }
+      max_words: { type: integer, description: "Maximum words per line for this level" }
+      min_steps: { type: integer }
+      max_steps: { type: integer }
+      theme_title: { type: string }
+      theme_scene: { type: string }
+      cast:
+        type: array
+        items:
+          type: object
+          properties:
+            id: { type: string }
+            name: { type: string }
+            role: { type: string }
+            personality: { type: string }
+      inventory:
+        type: array
+        items:
+          type: object
+          properties:
+            id: { type: string }
+            name_en: { type: string }
+            name_target: { type: string }
+            kind: { type: string, description: "movable, or furniture (only a place)" }
+      allowed_verbs: { type: array, items: { type: string } }
+      missed_words: { type: array, items: { type: string } }
+      seated: { type: boolean, description: "The player stays seated: only things within arm's reach" }
+      feedback: { type: array, items: { type: string } }
+    required: [language_name, level, max_words, min_steps, max_steps, theme_title, theme_scene, cast, inventory, allowed_verbs]
+output:
+  format: json
+  schema:
+    type: object
+    properties:
+      title: { type: string, description: "Short mission title in English" }
+      steps:
+        type: array
+        items:
+          type: object
+          properties:
+            speaker: { type: string, description: "A cast id" }
+            line: { type: string, description: "The instruction, spoken in the target language" }
+            line_simple: { type: string, description: "A slower, simpler version of line, with ... for pauses" }
+            line_en: { type: string, description: "English translation of line" }
+            visual_check: { type: string, description: "English yes/no question a camera can answer once the step is done; names every object" }
+            objects: { type: array, items: { type: string }, description: "Inventory ids used in this step" }
+            verb: { type: string, description: "One of allowed_verbs" }
+            new_words: { type: array, items: { type: string }, description: "Target-language words this step teaches" }
+          required: [speaker, line, line_simple, line_en, visual_check, objects, verb, new_words]
+      praise:
+        type: array
+        description: "3 short praise lines in the target language"
+        items:
+          type: object
+          properties:
+            speaker: { type: string }
+            line: { type: string }
+          required: [speaker, line]
+      finale:
+        type: object
+        properties:
+          speaker: { type: string }
+          line: { type: string, description: "A short closing line in the target language" }
+        required: [speaker, line]
+    required: [title, steps, praise, finale]
+---
+{{role "system"}}
+You write missions for Fetch, a listening game based on Total Physical Response. A voiced character
+gives the player a short spoken instruction in {{language_name}}; the player does it in their own room;
+a camera model checks the result with your visual_check question.
+
+Hard rules (code rejects any mission that breaks them):
+- Use ONLY objects from the inventory, referenced by their id. Never mention other objects.
+- Furniture is only a place: the player may put things on, in, under or next to it, but never take, lift, show or move it.
+- verb must be one of the allowed verbs. Use "gesture" (with no objects) for body gestures like waving, and for touching or pointing at your own body (head, hand, knee, eyes).
+- Never ask the player to climb, run, jump, throw, eat, drink, leave the room, go outside, or touch anything hot, sharp, electrical, a person or an animal.
+- Each line has at most {{max_words}} words and uses everyday {{level}} vocabulary.
+- Each step must change the scene, so its visual_check is false before the step and true after it.
+- visual_check is in English, ends with "?", and names every object in plain words (e.g. "the blue cup"), never by id.
+- Introduce 4 to 8 new words in total across the mission.
+- Keep it light, warm and adult-friendly. No violence, no death.
+{{#if seated}}
+- The player is seated (for example a wheelchair user, or an older learner). Every step must be doable without getting up: only objects within arm's reach and seated gestures. Never ask them to stand up, walk, bend down, kneel, crouch or turn around.
+{{/if}}
+
+{{role "user"}}
+Theme: {{theme_title}} — {{theme_scene}}
+Level: {{level}}. Write between {{min_steps}} and {{max_steps}} steps.
+
+Cast:
+{{#each cast}}
+- {{id}}: {{name}}, {{role}}. {{personality}}
+{{/each}}
+
+Inventory (id: English / {{language_name}}):
+{{#each inventory}}
+- {{id}}: {{name_en}} / {{name_target}} ({{kind}})
+{{/each}}
+
+Allowed verbs: {{#each allowed_verbs}}{{this}} {{/each}}
+{{#if missed_words}}
+
+Words the learner missed last time (reuse at least two): {{#each missed_words}}{{this}} {{/each}}
+{{/if}}
+{{#if feedback}}
+
+Your previous attempt was rejected. Fix every problem:
+{{#each feedback}}
+- {{this}}
+{{/each}}
+{{/if}}
+
+Alternate speakers so both characters get lines. Build a tiny story that escalates to a fun final step.

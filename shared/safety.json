@@ -95,6 +95,20 @@
     "window ledge",
     "balcony"
   ],
+  "seated_forbidden_actions": [
+    "stand up",
+    "stand",
+    "get up",
+    "walk",
+    "bend down",
+    "bend over",
+    "kneel",
+    "crouch",
+    "squat",
+    "turn around",
+    "go to",
+    "step"
+  ],
   "level_limits": {
     "A1": {
       "max_words": 10,

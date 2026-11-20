@@ -4,7 +4,7 @@ import { promptBody, renderPrompt } from "./dotprompt";
 import { templateVars } from "./templateVars";
 import themes from "../../../shared/themes.json";
 
-const source = readFileSync(new URL("../../../prompts/fetch-mission-v1-1-0.prompt", import.meta.url), "utf8");
+const source = readFileSync(new URL("../../../prompts/fetch-mission-v1-2-0.prompt", import.meta.url), "utf8");
 const theme = themes.find((t) => t.id === "heist")!;
 const inventory = [
   { id: "keys", name_en: "keys", name_target: "llaves" },
@@ -35,6 +35,13 @@ describe("renderPrompt (one prompt file, cloud template and on-device)", () => {
     const { user } = renderPrompt(source, vars);
     expect(user).toContain("reuse at least two): zapato taza");
     expect(user).toContain("- Unknown object id: laptop.");
+  });
+
+  it("adds the seated rule only in seated mode", () => {
+    const off = renderPrompt(source, templateVars({ inventory, theme, language: "es", level: "A1" }));
+    const on = renderPrompt(source, templateVars({ inventory, theme, language: "es", level: "A1", seated: true }));
+    expect(off.system).not.toContain("The player is seated");
+    expect(on.system).toContain("Never ask them to stand up");
   });
 
   it("handles nested blocks and missing values", () => {

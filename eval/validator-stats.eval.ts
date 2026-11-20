@@ -19,7 +19,7 @@ import { lexicon, type Language, type Level } from "../web/src/mission/level";
 const PROJECT = "fetch-hybrid-2026";
 const KEY = "AIzaSyDjeTdoKOVWTT1rvg5C2zGNvjn-vCBR6tg"; // public web config key
 const APP = "1:634868590389:web:e7cc56e750439a1aaa4e7c";
-const TEMPLATE = process.env.TEMPLATE_ID ?? "fetch-mission-v1-1-0";
+const TEMPLATE = process.env.TEMPLATE_ID ?? "fetch-mission-v1-2-0";
 
 type Names = Record<Language, string>;
 const obj = (id: string, en: string, names: Names, movable = true) => ({ id, en, names, movable });
@@ -101,14 +101,17 @@ test("mission validator stats", async () => {
   const configs = Object.entries(ROOMS).flatMap(([room, items], ri) =>
     themes.flatMap((theme, ti) => (["es", "fr", "de"] as Language[]).map((language, li) => ({ room, items, theme, language, level: LEVELS[(ri + ti + li) % 3] as Level }))),
   );
-  const limit = Number(process.env.EVAL_N ?? configs.length);
+  // EVAL_THEME=clinic runs one theme only; EVAL_SEATED=1 runs in seated mode (prompt rule + validator rule).
+  const seated = process.env.EVAL_SEATED === "1";
+  const pool = process.env.EVAL_THEME ? configs.filter((c) => c.theme.id === process.env.EVAL_THEME) : configs;
+  const limit = Number(process.env.EVAL_N ?? pool.length);
   const runs: unknown[] = [];
   const golden: unknown[] = [];
   const partial = `../eval/results/validator-stats-partial.json`;
 
-  for (const c of configs.slice(0, limit)) {
+  for (const c of pool.slice(0, limit)) {
     const inventory: InventoryItem[] = c.items.map((o) => ({ id: o.id, name_en: o.en, name_target: o.names[c.language], movable: o.movable }));
-    const base = templateVars({ inventory, theme: c.theme, language: c.language, level: c.level });
+    const base = templateVars({ inventory, theme: c.theme, language: c.language, level: c.level, seated });
     const attempts: { ms: number; errors: string[]; transientRetries: number }[] = [];
     let feedback: string[] = [];
     let passed = false;
@@ -120,10 +123,10 @@ test("mission validator stats", async () => {
       }
       let errors: string[];
       const keep = (verdict: string[]) =>
-        golden.push({ room: c.room, theme: c.theme.id, language: c.language, level: c.level, attempt: a, inventory, feedback, raw: res.text, errors: verdict });
+        golden.push({ room: c.room, theme: c.theme.id, language: c.language, level: c.level, seated, attempt: a, inventory, feedback, raw: res.text, errors: verdict });
       try {
         const draft = repairDraft(JSON.parse(res.text) as MissionDraft);
-        errors = validateMission(draft, { language: c.language, inventory, castIds: c.theme.cast.map((x) => x.id), level: c.level, lexicon: lexicon(c.language) }).errors;
+        errors = validateMission(draft, { language: c.language, inventory, castIds: c.theme.cast.map((x) => x.id), level: c.level, lexicon: lexicon(c.language), seated }).errors;
       } catch (e) {
         errors = [`invalid JSON (${String(e).slice(0, 60)})`];
       }
@@ -132,7 +135,7 @@ test("mission validator stats", async () => {
       passed = errors.length === 0;
       feedback = errors.slice(0, 12);
     }
-    runs.push({ room: c.room, theme: c.theme.id, language: c.language, level: c.level, passed, attempts });
+    runs.push({ room: c.room, theme: c.theme.id, language: c.language, level: c.level, seated, passed, attempts });
     fs.mkdirSync("../eval/results", { recursive: true });
     fs.writeFileSync(partial, JSON.stringify({ partial: true, runs }, null, 2)); // never lose finished runs
     console.log(`${c.room}/${c.theme.id}/${c.language}/${c.level}: ${passed ? `pass on attempt ${attempts.length}` : "FAIL → safe fallback"}`);
@@ -167,7 +170,7 @@ test("mission validator stats", async () => {
   fs.writeFileSync(out, JSON.stringify({ at: new Date().toISOString(), summary, runs }, null, 2));
   fs.rmSync(partial, { force: true });
   if (process.env.EVAL_GOLDEN) {
-    const g = `../tests/golden/fixtures/template-replies-${new Date().toISOString().slice(0, 10)}.json`;
+    const g = `../tests/golden/fixtures/template-replies-${TEMPLATE}${seated ? "-seated" : ""}-${new Date().toISOString().replace(/[:.]/g, "-")}.json`;
     fs.mkdirSync("../tests/golden/fixtures", { recursive: true });
     fs.writeFileSync(g, JSON.stringify({ capturedAt: new Date().toISOString(), template: TEMPLATE, source: "eval/validator-stats.eval.ts (real calls)", replies: golden }, null, 2));
     console.log("golden fixtures ->", g);

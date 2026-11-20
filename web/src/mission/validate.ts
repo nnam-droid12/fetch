@@ -44,6 +44,8 @@ export interface ValidationContext {
   lexicon: Lexicon;
   /** Words the learner missed last time; the mission should reuse some of them. */
   missedWords?: string[];
+  /** Seated mode: every step must be doable without getting up. */
+  seated?: boolean;
 }
 
 export interface ValidationResult {
@@ -101,6 +103,8 @@ const isStr = (v: unknown): v is string => typeof v === "string" && v.trim().len
  * Deterministic fixes for metadata the model often gets slightly wrong. Never changes what is spoken:
  * trims ids/whitespace, drops new_words that don't appear in the line, then caps the total at the maximum.
  */
+const BODY_VERBS = new Set(["touch", "show", "point_at", "lift"]);
+
 export function repairDraft(draft: MissionDraft): MissionDraft {
   const d: MissionDraft = structuredClone(draft);
   const max = SAFETY.mission.max_new_words;
@@ -109,6 +113,9 @@ export function repairDraft(draft: MissionDraft): MissionDraft {
     if (!Array.isArray(s.objects) || !Array.isArray(s.new_words)) continue;
     s.objects = s.objects.map((o) => String(o).trim().toLowerCase());
     s.verb = String(s.verb ?? "").trim().toLowerCase();
+    // "Touch your head" / "show your hand": a body action with no object is a gesture. Metadata only;
+    // every safety check still runs on the step.
+    if (s.objects.length === 0 && BODY_VERBS.has(s.verb)) s.verb = "gesture";
     s.new_words = s.new_words
       .map((w) => String(w).trim().toLowerCase())
       .filter((w) => w && fold(s.line ?? "").includes(fold(w).slice(0, Math.max(3, fold(w).length - 2))))
@@ -186,6 +193,10 @@ export function validateMission(draft: unknown, ctx: ValidationContext): Validat
     }
     const unsafe = forbiddenActions(`${s.line_en ?? ""} ${s.visual_check ?? ""}`);
     if (unsafe.length) errors.push(`${n}: forbidden action (${unsafe.join(", ")}). Keep the player in place with safe objects.`);
+    if (ctx.seated) {
+      const standing = SAFETY.seated_forbidden_actions.filter((a) => word(a).test(`${s.line_en ?? ""} ${s.visual_check ?? ""}`));
+      if (standing.length) errors.push(`${n}: the player is seated; "${standing.join(", ")}" needs them to get up. Use only things within arm's reach.`);
+    }
 
     if (isStr(s.line)) {
       const count = tokens(s.line).length;

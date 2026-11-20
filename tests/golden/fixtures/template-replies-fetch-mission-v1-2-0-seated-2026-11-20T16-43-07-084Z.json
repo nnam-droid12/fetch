@@ -1,0 +1,452 @@
+{
+  "capturedAt": "2026-11-20T16:43:07.085Z",
+  "template": "fetch-mission-v1-2-0",
+  "source": "eval/validator-stats.eval.ts (real calls)",
+  "replies": [
+    {
+      "room": "living",
+      "theme": "clinic",
+      "language": "es",
+      "level": "A1",
+      "seated": true,
+      "attempt": 1,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "cojín",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "libro",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "taza",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "mando",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "cuenco",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "mesa",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "sillón",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "alfombra",
+          "movable": false
+        }
+      ],
+      "feedback": [],
+      "raw": "{\"title\":\"First Visit\",\"steps\":[{\"speaker\":\"teo\",\"line\":\"Buenos días. Muestra el libro por favor.\",\"line_simple\":\"Buenos días... Muestra... el libro... por favor.\",\"line_en\":\"Good morning. Show the book please.\",\"visual_check\":\"Is the book shown to the camera?\",\"objects\":[\"book\"],\"verb\":\"show\",\"new_words\":[\"días\",\"libro\"]},{\"speaker\":\"teo\",\"line\":\"Pon el libro sobre la mesa.\",\"line_simple\":\"Pon... el libro... sobre... la mesa.\",\"line_en\":\"Put the book on the table.\",\"visual_check\":\"Is the book on the table?\",\"objects\":[\"book\",\"table\"],\"verb\":\"place_on\",\"new_words\":[\"mesa\",\"sobre\"]},{\"speaker\":\"amara\",\"line\":\"Toca tu cabeza ahora.\",\"line_simple\":\"Toca... tu... cabeza... ahora.\",\"line_en\":\"Touch your head now.\",\"visual_check\":\"Is the person touching their head?\",\"objects\":[],\"verb\":\"touch\",\"new_words\":[\"cabeza\",\"toca\"]},{\"speaker\":\"amara\",\"line\":\"Toma la taza por favor.\",\"line_simple\":\"Toma... la taza... por favor.\",\"line_en\":\"Take the cup please.\",\"visual_check\":\"Is the cup in the person's hand?\",\"objects\":[\"cup\"],\"verb\":\"take\",\"new_words\":[\"taza\",\"toma\"]},{\"speaker\":\"amara\",\"line\":\"Coloca la taza en el cuenco.\",\"line_simple\":\"Coloca... la taza... en... el cuenco.\",\"line_en\":\"Place the cup in the bowl.\",\"visual_check\":\"Is the cup inside the bowl?\",\"objects\":[\"cup\",\"bowl\"],\"verb\":\"place_inside\",\"new_words\":[\"cuenco\",\"coloca\"]},{\"speaker\":\"teo\",\"line\":\"Señala el cojín en el sillón.\",\"line_simple\":\"Señala... el cojín... en... el sillón.\",\"line_en\":\"Point at the pillow on the armchair.\",\"visual_check\":\"Is the person pointing at the pillow on the armchair?\",\"objects\":[\"pillow\",\"armchair\"],\"verb\":\"point_at\",\"new_words\":[\"cojín\",\"sillón\"]}],\"praise\":[{\"speaker\":\"teo\",\"line\":\"¡Muy bien hecho! Todo perfecto.\"},{\"speaker\":\"amara\",\"line\":\"Excelente trabajo hoy.\"},{\"speaker\":\"teo\",\"line\":\"Fantástico amigo.\"}],\"finale\":{\"speaker\":\"amara\",\"line\":\"Muchas gracias y adiós.\"}}",
+      "errors": []
+    },
+    {
+      "room": "living",
+      "theme": "clinic",
+      "language": "es",
+      "level": "A1",
+      "seated": true,
+      "attempt": 2,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "cojín",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "libro",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "taza",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "mando",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "cuenco",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "mesa",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "sillón",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "alfombra",
+          "movable": false
+        }
+      ],
+      "feedback": [
+        "Step 3: needs at least one object (or verb \"gesture\")."
+      ],
+      "raw": "{\"title\": \"First Visit\", \"steps\": [{\"speaker\": \"teo\", \"line\": \"Hola, pon el libro en la mesa.\", \"line_simple\": \"Hola... pon el libro... en la mesa.\", \"line_en\": \"Hello, put the book on the table.\", \"visual_check\": \"Is the book on the table?\", \"objects\": [\"book\", \"table\"], \"verb\": \"place_on\", \"new_words\": [\"hola\", \"libro\", \"mesa\", \"pon\"]}, {\"speaker\": \"amara\", \"line\": \"Toca tu cabeza, por favor.\", \"line_simple\": \"Toca... tu cabeza...\", \"line_en\": \"Touch your head, please.\", \"visual_check\": \"Is the player touching their head?\", \"objects\": [], \"verb\": \"gesture\", \"new_words\": [\"toca\", \"cabeza\", \"por favor\"]}, {\"speaker\": \"teo\", \"line\": \"Muestra el cojín.\", \"line_simple\": \"Muestra... el cojín.\", \"line_en\": \"Show the pillow.\", \"visual_check\": \"Is the player holding the pillow?\", \"objects\": [\"pillow\"], \"verb\": \"show\", \"new_words\": [\"cojín\", \"muestra\"]}, {\"speaker\": \"amara\", \"line\": \"Pon el cojín en el sillón.\", \"line_simple\": \"Pon el cojín... en el sillón.\", \"line_en\": \"Put the pillow on the armchair.\", \"visual_check\": \"Is the pillow on the armchair?\", \"objects\": [\"pillow\", \"armchair\"], \"verb\": \"place_on\", \"new_words\": [\"sillón\"]}, {\"speaker\": \"teo\", \"line\": \"Toca tu mano.\", \"line_simple\": \"Toca... tu mano.\", \"line_en\": \"Touch your hand.\", \"visual_check\": \"Is the player touching their hand?\", \"objects\": [], \"verb\": \"gesture\", \"new_words\": [\"mano\"]}, {\"speaker\": \"amara\", \"line\": \"Toma la taza.\", \"line_simple\": \"Toma... la taza.\", \"line_en\": \"Take the cup.\", \"visual_check\": \"Is the player holding the cup?\", \"objects\": [\"cup\"], \"verb\": \"take\", \"new_words\": [\"taza\", \"toma\"]}], \"praise\": [{\"speaker\": \"teo\", \"line\": \"Muy bien.\"}, {\"speaker\": \"amara\", \"line\": \"Excelente trabajo.\"}, {\"speaker\": \"teo\", \"line\": \"Perfecto.\"}], \"finale\": {\"speaker\": \"amara\", \"line\": \"Gracias por venir hoy.\"}}",
+      "errors": []
+    },
+    {
+      "room": "living",
+      "theme": "clinic",
+      "language": "fr",
+      "level": "A2",
+      "seated": true,
+      "attempt": 1,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "coussin",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "livre",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "tasse",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "télécommande",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "bol",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "table",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "fauteuil",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "tapis",
+          "movable": false
+        }
+      ],
+      "feedback": [],
+      "raw": "{\"title\": \"First Visit\", \"steps\": [{\"speaker\": \"teo\", \"line\": \"Bonjour! Prenez le livre, s'il vous plaît.\", \"line_simple\": \"Bonjour ... Prenez ... le livre\", \"line_en\": \"Hello! Take the book, please.\", \"visual_check\": \"Is the book in the player's hands?\", \"objects\": [\"book\"], \"verb\": \"take\", \"new_words\": [\"bonjour\", \"livre\"]}, {\"speaker\": \"teo\", \"line\": \"Placez le livre sur la table.\", \"line_simple\": \"Placez ... sur ... la table\", \"line_en\": \"Place the book on the table.\", \"visual_check\": \"Is the book on the table?\", \"objects\": [\"book\"], \"verb\": \"place_on\", \"new_words\": [\"table\"]}, {\"speaker\": \"amara\", \"line\": \"Bonjour! Montrez votre main.\", \"line_simple\": \"Bonjour ... Montrez ... votre main\", \"line_en\": \"Hello! Show your hand.\", \"visual_check\": \"Is the player showing their hand?\", \"objects\": [], \"verb\": \"gesture\", \"new_words\": [\"main\"]}, {\"speaker\": \"amara\", \"line\": \"Touchez votre genou doucement.\", \"line_simple\": \"Touchez ... votre genou\", \"line_en\": \"Touch your knee gently.\", \"visual_check\": \"Is the player touching their knee?\", \"objects\": [], \"verb\": \"touch\", \"new_words\": [\"genou\"]}, {\"speaker\": \"teo\", \"line\": \"Prenez la tasse.\", \"line_simple\": \"Prenez ... la tasse\", \"line_en\": \"Take the cup.\", \"visual_check\": \"Is the cup in the player's hands?\", \"objects\": [\"cup\"], \"verb\": \"take\", \"new_words\": [\"tasse\"]}, {\"speaker\": \"amara\", \"line\": \"Placez la tasse sur le tapis.\", \"line_simple\": \"Placez ... sur ... le tapis\", \"line_en\": \"Place the cup on the rug.\", \"visual_check\": \"Is the cup on the rug?\", \"objects\": [\"cup\"], \"verb\": \"place_on\", \"new_words\": [\"tapis\"]}], \"praise\": [{\"speaker\": \"teo\", \"line\": \"Très bien!\"}, {\"speaker\": \"amara\", \"line\": \"Parfait!\"}, {\"speaker\": \"teo\", \"line\": \"Formidable!\"}], \"finale\": {\"speaker\": \"amara\", \"line\": \"Merci beaucoup et au revoir!\"}}",
+      "errors": []
+    },
+    {
+      "room": "living",
+      "theme": "clinic",
+      "language": "fr",
+      "level": "A2",
+      "seated": true,
+      "attempt": 2,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "coussin",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "livre",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "tasse",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "télécommande",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "bol",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "table",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "fauteuil",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "tapis",
+          "movable": false
+        }
+      ],
+      "feedback": [
+        "Step 4: needs at least one object (or verb \"gesture\")."
+      ],
+      "raw": "{\n  \"title\": \"A Friendly Visit\",\n  \"steps\": [\n    {\n      \"speaker\": \"teo\",\n      \"line\": \"Bonjour! Veuillez vous asseoir dans le fauteuil.\",\n      \"line_simple\": \"Bonjour! ... Veuillez vous asseoir ... dans le fauteuil.\",\n      \"line_en\": \"Hello! Please sit down in the armchair.\",\n      \"visual_check\": \"Is the player sitting in the armchair?\",\n      \"objects\": [\n        \"armchair\"\n      ],\n      \"verb\": \"gesture\",\n      \"new_words\": [\n        \"fauteuil\"\n      ]\n    },\n    {\n      \"speaker\": \"teo\",\n      \"line\": \"Posez le livre sur la table, s'il vous plaît.\",\n      \"line_simple\": \"Posez ... le livre ... sur la table.\",\n      \"line_en\": \"Place the book on the table, please.\",\n      \"visual_check\": \"Is the book on the table?\",\n      \"objects\": [\n        \"book\",\n        \"table\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"livre\",\n        \"table\"\n      ]\n    },\n    {\n      \"speaker\": \"amara\",\n      \"line\": \"Bonjour, je suis le docteur Amara. Montrez-moi votre tasse.\",\n      \"line_simple\": \"Montrez-moi ... votre tasse.\",\n      \"line_en\": \"Hello, I am Dr. Amara. Show me your cup.\",\n      \"visual_check\": \"Is the player showing the cup?\",\n      \"objects\": [\n        \"cup\"\n      ],\n      \"verb\": \"show\",\n      \"new_words\": [\n        \"docteur\",\n        \"tasse\"\n      ]\n    },\n    {\n      \"speaker\": \"amara\",\n      \"line\": \"Posez la tasse sur le coussin.\",\n      \"line_simple\": \"Posez ... la tasse ... sur le coussin.\",\n      \"line_en\": \"Place the cup on the pillow.\",\n      \"visual_check\": \"Is the cup on the pillow?\",\n      \"objects\": [\n        \"cup\",\n        \"pillow\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"coussin\"\n      ]\n    },\n    {\n      \"speaker\": \"teo\",\n      \"line\": \"Mettez la télécommande dans le bol.\",\n      \"line_simple\": \"Mettez ... la télécommande ... dans le bol.\",\n      \"line_en\": \"Put the remote control in the bowl.\",\n      \"visual_check\": \"Is the remote control in the bowl?\",\n      \"objects\": [\n        \"remote\",\n        \"bowl\"\n      ],\n      \"verb\": \"place_inside\",\n      \"new_words\": [\n        \"télécommande\",\n        \"bol\"\n      ]\n    },\n    {\n      \"speaker\": \"amara\",\n      \"line\": \"Touchez votre main avec le livre.\",\n      \"line_simple\": \"Touchez ... votre main ... avec le livre.\",\n      \"line_en\": \"Touch your hand with the book.\",\n      \"visual_check\": \"Is the player touching their hand with the book?\",\n      \"objects\": [\n        \"book\"\n      ],\n      \"verb\": \"touch\",\n      \"new_words\": [\n        \"main\"\n      ]\n    },\n    {\n      \"speaker\": \"amara\",\n      \"line\": \"Pointez vers le tapis avec le livre.\",\n      \"line_simple\": \"Pointez ... vers le tapis ... avec le livre.\",\n      \"line_en\": \"Point at the rug with the book.\",\n      \"visual_check\": \"Is the player pointing at the rug with the book?\",\n      \"objects\": [\n        \"book\",\n        \"rug\"\n      ],\n      \"verb\": \"point_at\",\n      \"new_words\": [\n        \"tapis\"\n      ]\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"teo\",\n      \"line\": \"Très bien!\"\n    },\n    {\n      \"speaker\": \"amara\",\n      \"line\": \"Parfait!\"\n    },\n    {\n      \"speaker\": \"teo\",\n      \"line\": \"Excellent!\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"amara\",\n      \"line\": \"Merci pour votre visite. Au revoir!\"\n  }\n}",
+      "errors": []
+    },
+    {
+      "room": "living",
+      "theme": "clinic",
+      "language": "de",
+      "level": "B1",
+      "seated": true,
+      "attempt": 1,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "Kissen",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "Buch",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "Tasse",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "Fernbedienung",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "Schüssel",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "Tisch",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "Sessel",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "Teppich",
+          "movable": false
+        }
+      ],
+      "feedback": [],
+      "raw": "{\n  \"title\": \"A Friendly First Visit\",\n  \"steps\": [\n    {\n      \"speaker\": \"teo\",\n      \"line\": \"Guten Tag! Setzen Sie sich auf den Sessel und zeigen Sie mir bitte das Buch.\",\n      \"line_simple\": \"Guten Tag... Setzen Sie sich auf den Sessel... zeigen Sie mir bitte das Buch.\",\n      \"line_en\": \"Good day! Sit in the armchair and please show me the book.\",\n      \"visual_check\": \"Is the book visible and being shown near the armchair?\",\n      \"objects\": [\n        \"book\",\n        \"armchair\"\n      ],\n      \"verb\": \"show\",\n      \"new_words\": [\n        \"der Sessel\",\n        \"das Buch\"\n      ]\n    },\n    {\n      \"speaker\": \"amara\",\n      \"line\": \"Hallo! Platzieren Sie nun das Buch auf dem Tisch.\",\n      \"line_simple\": \"Hallo... Platzieren Sie nun das Buch... auf dem Tisch.\",\n      \"line_en\": \"Hello! Now place the book on the table.\",\n      \"visual_check\": \"Is the book placed on the table?\",\n      \"objects\": [\n        \"book\",\n        \"table\"\n      ],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"der Tisch\",\n        \"platzieren\"\n      ]\n    },\n    {\n      \"speaker\": \"teo\",\n      \"line\": \"Sehr gut. Nehmen Sie bitte die Tasse und stellen Sie sie neben das Kissen.\",\n      \"line_simple\": \"Sehr gut... Nehmen Sie bitte die Tasse... und stellen Sie sie neben das Kissen.\",\n      \"line_en\": \"Very good. Please take the cup and place it next to the pillow.\",\n      \"visual_check\": \"Is the cup placed next to the pillow?\",\n      \"objects\": [\n        \"cup\",\n        \"pillow\"\n      ],\n      \"verb\": \"place_next_to\",\n      \"new_words\": [\n        \"die Tasse\",\n        \"das Kissen\"\n      ]\n    },\n    {\n      \"speaker\": \"amara\",\n      \"line\": \"Zeigen Sie mir jetzt Ihre Hände und berühren Sie die Schüssel.\",\n      \"line_simple\": \"Zeigen Sie mir jetzt Ihre Hände... und berühren Sie die Schüssel.\",\n      \"line_en\": \"Now show me your hands and touch the bowl.\",\n      \"visual_check\": \"Are the hands visible and touching the bowl?\",\n      \"objects\": [\n        \"bowl\"\n      ],\n      \"verb\": \"touch\",\n      \"new_words\": [\n        \"die Hände\",\n        \"die Schüssel\"\n      ]\n    },\n    {\n      \"speaker\": \"teo\",\n      \"line\": \"Prima! Zeigen Sie bitte auf die Fernbedienung auf dem Tisch.\",\n      \"line_simple\": \"Prima... Zeigen Sie bitte auf die Fernbedienung... auf dem Tisch.\",\n      \"line_en\": \"Great! Please point at the remote control on the table.\",\n      \"visual_check\": \"Is someone pointing at the remote control on the table?\",\n      \"objects\": [\n        \"remote\",\n        \"table\"\n      ],\n      \"verb\": \"point_at\",\n      \"new_words\": [\n        \"die Fernbedienung\"\n      ]\n    },\n    {\n      \"speaker\": \"amara\",\n      \"line\": \"Zum Schluss, legen Sie die Fernbedienung unter das Buch.\",\n      \"line_simple\": \"Zum Schluss... legen Sie die Fernbedienung... unter das Buch.\",\n      \"line_en\": \"Finally, place the remote control under the book.\",\n      \"visual_check\": \"Is the remote control placed under the book on the table?\",\n      \"objects\": [\n        \"remote\",\n        \"book\",\n        \"table\"\n      ],\n      \"verb\": \"place_under\",\n      \"new_words\": [\n        \"unter\"\n      ]\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"amara\",\n      \"line\": \"Wunderbar gemacht!\"\n    },\n    {\n      \"speaker\": \"teo\",\n      \"line\": \"Das haben Sie toll gemacht!\"\n    },\n    {\n      \"speaker\": \"amara\",\n      \"line\": \"Sehr ruhige und gute Arbeit.\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"amara\",\n    \"line\": \"Vielen Dank für Ihre Hilfe heute. Auf Wiedersehen!\"\n  }\n}",
+      "errors": [
+        "Step 1: the armchair is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+      ]
+    },
+    {
+      "room": "living",
+      "theme": "clinic",
+      "language": "de",
+      "level": "B1",
+      "seated": true,
+      "attempt": 2,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "Kissen",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "Buch",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "Tasse",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "Fernbedienung",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "Schüssel",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "Tisch",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "Sessel",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "Teppich",
+          "movable": false
+        }
+      ],
+      "feedback": [
+        "Step 1: the armchair is furniture; it can only be a place (on, under, inside, next to), never moved or held."
+      ],
+      "raw": "{\n  \"title\": \"Welcome to the Practice\",\n  \"steps\": [\n    {\n      \"speaker\": \"teo\",\n      \"line\": \"Guten Morgen! Legen Sie bitte das Buch auf den Tisch.\",\n      \"line_simple\": \"Guten Morgen! ... Legen Sie bitte ... das Buch auf den Tisch.\",\n      \"line_en\": \"Good morning! Please place the book on the table.\",\n      \"visual_check\": \"Is the book on the table?\",\n      \"objects\": [\"book\", \"table\"],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"Morgen\",\n        \"Tisch\"\n      ]\n    },\n    {\n      \"speaker\": \"teo\",\n      \"line\": \"Nehmen Sie das Kissen und legen Sie es auf den Sessel.\",\n      \"line_simple\": \"Nehmen Sie ... das Kissen ... und legen Sie es auf den Sessel.\",\n      \"line_en\": \"Take the pillow and place it on the armchair.\",\n      \"visual_check\": \"Is the pillow on the armchair?\",\n      \"objects\": [\"pillow\", \"armchair\"],\n      \"verb\": \"place_on\",\n      \"new_words\": [\n        \"Kissen\",\n        \"Sessel\"\n      ]\n    },\n    {\n      \"speaker\": \"amara\",\n      \"line\": \"Herzlich willkommen! Zeigen Sie mir bitte Ihre Hand.\",\n      \"line_simple\": \"Herzlich willkommen! ... Zeigen Sie mir ... bitte Ihre Hand.\",\n      \"line_en\": \"Welcome! Please show me your hand.\",\n      \"visual_check\": \"Is the player showing their hand?\",\n      \"objects\": [],\n      \"verb\": \"show\",\n      \"new_words\": [\n        \"willkommen\",\n        \"Hand\"\n      ]\n    },\n    {\n      \"speaker\": \"amara\",\n      \"line\": \"Sehr gut. Berühren Sie jetzt bitte Ihren Kopf.\",\n      \"line_simple\": \"Sehr gut. ... Berühren Sie jetzt ... bitte Ihren Kopf.\",\n      \"line_en\": \"Very good. Now please touch your head.\",\n      \"visual_check\": \"Is the player touching their head?\",\n      \"objects\": [],\n      \"verb\": \"touch\",\n      \"new_words\": [\n        \"Kopf\"\n      ]\n    },\n    {\n      \"speaker\": \"teo\",\n      \"line\": \"Stellen Sie die Tasse neben das Buch auf den Tisch.\",\n      \"line_simple\": \"Stellen Sie die Tasse ... neben das Buch ... auf den Tisch.\",\n      \"line_en\": \"Place the cup next to the book on the table.\",\n      \"visual_check\": \"Is the cup next to the book on the table?\",\n      \"objects\": [\"cup\", \"book\", \"table\"],\n      \"verb\": \"place_next_to\",\n      \"new_words\": [\n        \"Tasse\"\n      ]\n    },\n    {\n      \"speaker\": \"amara\",\n      \"line\": \"Wunderbar. Zum Schluss, zeigen Sie mir bitte Ihre Augen.\",\n      \"line_simple\": \"Wunderbar. ... Zum Schluss, ... zeigen Sie mir bitte Ihre Augen.\",\n      \"line_en\": \"Wonderful. Finally, please show me your eyes.\",\n      \"visual_check\": \"Is the player showing their eyes?\",\n      \"objects\": [],\n      \"verb\": \"show\",\n      \"new_words\": [\n        \"Augen\"\n      ]\n    }\n  ],\n  \"praise\": [\n    {\n      \"speaker\": \"teo\",\n      \"line\": \"Das haben Sie sehr gut gemacht!\"\n    },\n    {\n      \"speaker\": \"amara\",\n      \"line\": \"Ausgezeichnet, vielen Dank!\"\n    },\n    {\n      \"speaker\": \"teo\",\n      \"line\": \"Sie machen das wunderbar ruhig.\"\n    }\n  ],\n  \"finale\": {\n    \"speaker\": \"amara\",\n    \"line\": \"Sie sind bereit für einen schönen Tag hier. Auf Wiedersehen!\"\n  }\n}",
+      "errors": []
+    },
+    {
+      "room": "living",
+      "theme": "clinic",
+      "language": "de",
+      "level": "B1",
+      "seated": true,
+      "attempt": 3,
+      "inventory": [
+        {
+          "id": "pillow",
+          "name_en": "pillow",
+          "name_target": "Kissen",
+          "movable": true
+        },
+        {
+          "id": "book",
+          "name_en": "book",
+          "name_target": "Buch",
+          "movable": true
+        },
+        {
+          "id": "cup",
+          "name_en": "cup",
+          "name_target": "Tasse",
+          "movable": true
+        },
+        {
+          "id": "remote",
+          "name_en": "remote control",
+          "name_target": "Fernbedienung",
+          "movable": true
+        },
+        {
+          "id": "bowl",
+          "name_en": "bowl",
+          "name_target": "Schüssel",
+          "movable": true
+        },
+        {
+          "id": "table",
+          "name_en": "table",
+          "name_target": "Tisch",
+          "movable": false
+        },
+        {
+          "id": "armchair",
+          "name_en": "armchair",
+          "name_target": "Sessel",
+          "movable": false
+        },
+        {
+          "id": "rug",
+          "name_en": "rug",
+          "name_target": "Teppich",
+          "movable": false
+        }
+      ],
+      "feedback": [
+        "Step 3: needs at least one object (or verb \"gesture\").",
+        "Step 4: needs at least one object (or verb \"gesture\").",
+        "Step 6: needs at least one object (or verb \"gesture\")."
+      ],
+      "raw": "{\"title\":\"First Visit at the Practice\",\"steps\":[{\"speaker\":\"teo\",\"line\":\"Guten Tag. Bitte legen Sie das Buch auf den Tisch.\",\"line_simple\":\"Guten Tag ... bitte legen Sie das Buch auf den Tisch.\",\"line_en\":\"Good day. Please place the book on the table.\",\"visual_check\":\"Is the book placed on the table?\",\"objects\":[\"book\"],\"verb\":\"place_on\",\"new_words\":[\"Guten Tag\",\"Buch\",\"Tisch\"]},{\"speaker\":\"teo\",\"line\":\"Danke schön. Nehmen Sie bitte das Kissen und zeigen Sie es mir.\",\"line_simple\":\"Danke schön ... nehmen Sie bitte das Kissen und zeigen Sie es.\",\"line_en\":\"Thank you very much. Please take the pillow and show it to me.\",\"visual_check\":\"Is the player holding and showing the pillow?\",\"objects\":[\"pillow\"],\"verb\":\"show\",\"new_words\":[\"Kissen\",\"zeigen\"]},{\"speaker\":\"amara\",\"line\":\"Hallo! Bitte berühren Sie Ihren Kopf.\",\"line_simple\":\"Hallo ... bitte berühren Sie Ihren Kopf.\",\"line_en\":\"Hello! Please touch your head.\",\"visual_check\":\"Is the player touching their head?\",\"objects\":[\"book\"],\"verb\":\"gesture\",\"new_words\":[\"Kopf\",\"berühren\"]},{\"speaker\":\"amara\",\"line\":\"Sehr gut. Zeigen Sie jetzt auf Ihre Augen, bitte.\",\"line_simple\":\"Sehr gut ... zeigen Sie jetzt auf Ihre Augen.\",\"line_en\":\"Very good. Point to your eyes now, please.\",\"visual_check\":\"Is the player pointing at their eyes?\",\"objects\":[\"book\"],\"verb\":\"gesture\",\"new_words\":[\"Augen\",\"Punkt\"]},{\"speaker\":\"amara\",\"line\":\"Danke. Legen Sie nun die Tasse auf den Tisch.\",\"line_simple\":\"Danke ... legen Sie nun die Tasse auf den Tisch.\",\"line_en\":\"Thanks. Now place the cup on the table.\",\"visual_check\":\"Is the cup placed on the table?\",\"objects\":[\"cup\"],\"verb\":\"place_on\",\"new_words\":[\"Tasse\"]},{\"speaker\":\"teo\",\"line\":\"Bitte berühren Sie Ihren Arm.\",\"line_simple\":\"Bitte berühren Sie Ihren Arm.\",\"line_en\":\"Please touch your arm.\",\"visual_check\":\"Is the player touching their arm?\",\"objects\":[\"book\"],\"verb\":\"gesture\",\"new_words\":[\"Arm\"]},{\"speaker\":\"amara\",\"line\":\"Wunderbar. Zeigen Sie auf Ihre Hand.\",\"line_simple\":\"Wunderbar ... zeigen Sie auf Ihre Hand.\",\"line_en\":\"Wonderful. Point to your hand.\",\"visual_check\":\"Is the player pointing at their hand?\",\"objects\":[\"book\"],\"verb\":\"gesture\",\"new_words\":[\"Hand\"]}],\"praise\":[{\"speaker\":\"teo\",\"line\":\"Ausgezeichnet gemacht!\"},{\"speaker\":\"amara\",\"line\":\"Das haben Sie sehr gut gemacht.\"},{\"speaker\":\"teo\",\"line\":\"Vielen Dank für alles!\"}],\"finale\":{\"speaker\":\"amara\",\"line\":\"Sie sind bereit. Alles Gute für Sie!\"}}",
+      "errors": [
+        "Step 3: visual_check must mention the book.",
+        "Step 4: visual_check must mention the book.",
+        "Step 6: visual_check must mention the book.",
+        "Step 7: visual_check must mention the book."
+      ]
+    }
+  ],
+  "rebaselinedAt": "2026-11-20T16:44:05.323Z"
+}
