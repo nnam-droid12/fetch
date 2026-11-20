@@ -349,6 +349,7 @@ function AgentView({ room, mission, onExit }: { room: Room; mission: Mission; on
           <p>¡Perfecto!</p>
         </div>
       )}
+      <div className="play-bottom">
       <section className="speaker-card">
         <Portrait id="bruno" />
         <div className="speaker-body">
@@ -364,6 +365,7 @@ function AgentView({ room, mission, onExit }: { room: Room; mission: Mission; on
           </span>
         )}
       </footer>
+      </div>
     </>
   );
 }

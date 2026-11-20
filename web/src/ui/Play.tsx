@@ -11,6 +11,9 @@ import { cfg } from "../config";
 import { getProgress } from "../progress/store";
 import { useReplayChecker } from "../replay/useReplayChecker";
 import type { ReplayBundle, ReplayEvent } from "../replay/replay";
+import themes from "../../../shared/themes.json";
+
+const THEME_COLOR: Record<string, string> = Object.fromEntries(themes.map((t) => [t.id, t.color]));
 
 export interface WordResult {
   lemma: string;
@@ -329,8 +332,9 @@ export function Play({
         </div>
       )}
 
+      <div className="play-bottom">
       {step && !cameraError && (
-        <section className={`speaker-card ${level > 0.02 ? "talking" : ""}`} key={step.id}>
+        <section style={{ ["--theme" as string]: THEME_COLOR[mission.theme] ?? "var(--amber)" }} className={`speaker-card ${level > 0.02 ? "talking" : ""}`} key={step.id}>
           <Portrait id={speaker?.id ?? "lola"} talking={level > 0.05} />
           <div className="speaker-body">
             <p className="speaker-name">
@@ -400,6 +404,7 @@ export function Play({
           ))}
         </span>
       </footer>
+      </div>
 
       {toast && (
         <div className="toast" role="status" onClick={() => setToast(undefined)}>
