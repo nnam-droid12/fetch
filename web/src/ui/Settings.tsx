@@ -49,6 +49,13 @@ export function Settings({ onBack }: { onBack: () => void }) {
         </label>
       </section>
 
+      <section className="setting-row">
+        <label>
+          <input type="checkbox" checked={!!settings.recordNext} onChange={(e) => updateSettings({ recordNext: e.target.checked })} />
+          Record my next mission for Replay mode (saves the camera video and the AI's decisions as files on this computer)
+        </label>
+      </section>
+
       <section>
         <h2 className="section-title">Why it's private</h2>
         <p className="lede">

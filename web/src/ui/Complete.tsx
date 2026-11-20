@@ -93,6 +93,24 @@ export function Complete({
         </section>
       )}
 
+      {result.recording && (
+        <section className="note" aria-label="Replay recording">
+          <b>Replay recording ready.</b> Save both files; they stay on this computer unless you share them.
+          <div className="row-buttons" style={{ marginTop: 10 }}>
+            <a className="ghost" download="session.webm" href={URL.createObjectURL(result.recording.video)}>
+              Save session.webm
+            </a>
+            <a
+              className="ghost"
+              download="bundle.json"
+              href={URL.createObjectURL(new Blob([JSON.stringify(result.recording.bundle, null, 2)], { type: "application/json" }))}
+            >
+              Save bundle.json
+            </a>
+          </div>
+        </section>
+      )}
+
       <dl className="how-stats">
         <div>
           <dt>On-device checks</dt>

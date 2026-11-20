@@ -28,6 +28,8 @@ interface Options {
   threshold: number;
   /** Called once per step when the vote (and any tie-break) passes, with the proof frame. */
   onPass: (proofJpegBase64: string) => void;
+  /** Optional: every decision as it happens (used to record sessions for Replay mode). */
+  onCheck?: (d: { stage: string; log: CallLog; check: StepCheck | null }) => void;
 }
 
 const EMPTY_VOTE: VoteState = { passed: false, yes: 0, recent: [], flips: 0 };
@@ -89,6 +91,7 @@ export function useFrameChecker(o: Options): CheckerState {
       if (done) return;
       cloud = log.ranOn === InferenceSource.IN_CLOUD;
       const check = parsed?.ok ? parsed.value : undefined;
+      opts.current.onCheck?.({ stage: "frame_check", log, check: check ?? null });
       if (log.ranOn === InferenceSource.ON_DEVICE) {
         badOnDevice = check ? 0 : badOnDevice + 1;
         if (badOnDevice >= MAX_BAD_ON_DEVICE && !deviceDistrusted) {
@@ -106,6 +109,7 @@ export function useFrameChecker(o: Options): CheckerState {
           const tb = await checkFrame("tie_break", InferenceMode.ONLY_IN_CLOUD, opts.current.question, frame);
           if (done) return;
           const ok = tb.parsed?.ok && tb.parsed.value.done && tb.parsed.value.confidence >= opts.current.threshold;
+          opts.current.onCheck?.({ stage: "tie_break", log: tb.log, check: tb.parsed?.ok ? tb.parsed.value : null });
           // If the cloud is unreachable (offline / quota), trust the on-device majority.
           if (!ok && tb.log.ok) {
             vote.reset();

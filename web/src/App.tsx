@@ -3,7 +3,8 @@ import { ensureSignedIn } from "./firebase";
 import { DEMO_MISSION, type Mission } from "./mission/types";
 import { unlockAudio } from "./audio/voice";
 import { Home } from "./ui/Home";
-import { Play, type MissionResult } from "./ui/Play";
+import { Play, type MissionResult, type ReplaySource } from "./ui/Play";
+import { validateBundle } from "./replay/replay";
 import { Complete } from "./ui/Complete";
 import { Create } from "./ui/Create";
 import { Lab } from "./ui/Lab";
@@ -13,14 +14,14 @@ import { Settings } from "./ui/Settings";
 import { Coop } from "./ui/Coop";
 import { useDevice } from "./ui/useDevice";
 import { initConfig } from "./config";
-import { recordMission, useProgress } from "./progress/store";
+import { recordMission, updateSettings, useProgress } from "./progress/store";
 import { startSync } from "./progress/sync";
 import { router, Router } from "./ai/router";
 
 type Screen =
   | { name: "home" }
   | { name: "create"; practise?: string[] }
-  | { name: "play"; mission: Mission; run: number }
+  | { name: "play"; mission: Mission; run: number; replay?: ReplaySource; record?: boolean }
   | { name: "complete"; mission: Mission; result: MissionResult }
   | { name: "progress" }
   | { name: "settings" }
@@ -31,6 +32,7 @@ export function App() {
   const [screen, setScreen] = useState<Screen>({ name: "home" });
   const device = useDevice();
   const progress = useProgress();
+  const [replaySource, setReplaySource] = useState<ReplaySource>();
 
   useEffect(() => {
     const onHash = () => setRoute(location.hash);
@@ -38,6 +40,14 @@ export function App() {
     void ensureSignedIn();
     void initConfig();
     const stopSync = startSync();
+    // A recorded demo session, if one ships with the site (web/public/replay/demo/).
+    fetch("/replay/demo/bundle.json")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((raw: unknown) => {
+        const bundle = validateBundle(raw);
+        setReplaySource({ bundle, videoUrl: `/replay/demo/${bundle.video}` });
+      })
+      .catch(() => setReplaySource(undefined));
     return () => {
       window.removeEventListener("hashchange", onHash);
       stopSync();
@@ -52,7 +62,9 @@ export function App() {
     unlockAudio();
     // Start the on-device model download during the click (Chrome needs user activation).
     void device.prepare();
-    setScreen({ name: "play", mission, run: Date.now() });
+    const record = !!progress.settings.recordNext;
+    if (record) updateSettings({ recordNext: false });
+    setScreen({ name: "play", mission, run: Date.now(), record });
   };
   const create = (practise?: string[]) => {
     void device.prepare();
@@ -69,6 +81,14 @@ export function App() {
           onCreate={() => create()}
           onProgress={() => setScreen({ name: "progress" })}
           onSettings={() => setScreen({ name: "settings" })}
+          onReplay={
+            replaySource
+              ? () => {
+                  unlockAudio();
+                  setScreen({ name: "play", mission: DEMO_MISSION, run: Date.now(), replay: replaySource });
+                }
+              : undefined
+          }
           onCoop={() => {
             unlockAudio();
             void device.prepare();
@@ -83,6 +103,8 @@ export function App() {
         <Play
           key={screen.run}
           mission={screen.mission}
+          replay={screen.replay}
+          record={screen.record}
           onExit={home}
           onDone={(result) => {
             const s = Router.summarize(router.logsSnapshot());

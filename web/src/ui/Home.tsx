@@ -16,6 +16,7 @@ export function Home({
   onProgress,
   onSettings,
   onCoop,
+  onReplay,
 }: {
   mission: Mission;
   device: DeviceStatus;
@@ -24,6 +25,7 @@ export function Home({
   onProgress: () => void;
   onSettings: () => void;
   onCoop: () => void;
+  onReplay?: () => void;
 }) {
   const progress = useProgress();
   const days = streak(progress.playDays, localDay(new Date()));
@@ -91,6 +93,19 @@ export function Home({
           Create a mission
         </button>
       </section>
+
+      {onReplay && (
+        <section className="create-card replay-entry" aria-label="Watch a replay">
+          <div>
+            <p className="eyebrow">No camera? No objects?</p>
+            <h2>Watch a recorded session</h2>
+            <p className="need">A real mission, recorded earlier, played through the real game logic. Clearly marked REPLAY — not live.</p>
+          </div>
+          <button className="cta alt" onClick={onReplay}>
+            Watch the replay
+          </button>
+        </section>
+      )}
 
       <section className="create-card coop-entry" aria-label="Play together">
         <div>

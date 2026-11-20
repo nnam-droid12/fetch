@@ -301,3 +301,8 @@ a.ghost { text-decoration: none; display: inline-flex; align-items: center; }
 .coop-round .progress li { background: var(--ink-3); }
 .coop-round .progress li.now { background: var(--amber); }
 .coop-round .progress li.done { background: var(--mint); }
+
+/* ---------- Replay ---------- */
+.badge.replay { background: #c9b6ff; }
+.badge.rec { background: var(--coral); }
+.replay-banner { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); z-index: 2; margin: 0; padding: 6px 14px; border-radius: 99px; background: #c9b6ff; color: var(--ink); font-weight: 700; font-size: 0.8rem; text-align: center; max-width: calc(100% - 32px); }

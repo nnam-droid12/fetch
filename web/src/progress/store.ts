@@ -15,6 +15,8 @@ export interface Settings {
   voiceRate: number;
   /** Keep proof frames on the scorecard (they never leave the device either way). */
   proofFrames: boolean;
+  /** Record the next mission (camera video + model decisions) as a Replay-mode session. */
+  recordNext?: boolean;
 }
 
 export interface MissionSummary {

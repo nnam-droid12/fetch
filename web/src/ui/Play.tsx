@@ -9,6 +9,8 @@ import { Portrait } from "./Portrait";
 import { HowItWorks } from "./HowItWorks";
 import { cfg } from "../config";
 import { getProgress } from "../progress/store";
+import { useReplayChecker } from "../replay/useReplayChecker";
+import type { ReplayBundle, ReplayEvent } from "../replay/replay";
 
 export interface WordResult {
   lemma: string;
@@ -22,6 +24,14 @@ export interface MissionResult {
   points: number;
   maxPoints: number;
   seconds: number;
+  /** Present when this session was recorded for Replay mode. */
+  recording?: { video: Blob; bundle: ReplayBundle };
+}
+
+/** Replay a recorded session (no camera, no model calls) instead of playing live. */
+export interface ReplaySource {
+  bundle: ReplayBundle;
+  videoUrl: string;
 }
 
 type Phase = "camera" | "speaking" | "acting" | "success" | "finale";
@@ -32,7 +42,19 @@ interface Help {
 }
 const NO_HELP: Help = { slowPlayed: false, transcript: false, translation: false };
 
-export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r: MissionResult) => void; onExit: () => void }) {
+export function Play({
+  mission,
+  onDone,
+  onExit,
+  replay,
+  record = false,
+}: {
+  mission: Mission;
+  onDone: (r: MissionResult) => void;
+  onExit: () => void;
+  replay?: ReplaySource;
+  record?: boolean;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [cameraError, setCameraError] = useState<string>();
   const [phase, setPhase] = useState<Phase>("camera");
@@ -48,6 +70,10 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
   const words = useRef<WordResult[]>([]);
   const points = useRef(0);
   const started = useRef(0);
+  const recorder = useRef<MediaRecorder | null>(null);
+  const chunks = useRef<Blob[]>([]);
+  const recordStart = useRef(0);
+  const recorded = useRef<ReplayEvent[]>([]);
   const { voiceRate, proofFrames } = getProgress().settings;
 
   const step = mission.steps[stepIndex];
@@ -65,11 +91,27 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
     // A superseded attempt (unmount, or React StrictMode's double mount) must not report an error
     // or keep its camera stream.
     let cancelled = false;
+    if (replay) {
+      // Replay: the recorded session video stands in for the camera. Muted: the game's own voices play.
+      video.srcObject = null;
+      video.src = replay.videoUrl;
+      video.muted = true;
+      void video.play().then(() => !cancelled && setPhase("speaking"), (e: unknown) => setCameraError(String(e)));
+    } else
     openCamera(video)
       .then((s) => {
         stream = s;
         if (cancelled) s.getTracks().forEach((t) => t.stop());
-        else setPhase("speaking");
+        else {
+          if (record && typeof MediaRecorder !== "undefined") {
+            const rec = new MediaRecorder(s, { mimeType: MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm", videoBitsPerSecond: 900_000 });
+            rec.ondataavailable = (e) => e.data.size && chunks.current.push(e.data);
+            rec.start(1000);
+            recorder.current = rec;
+            recordStart.current = performance.now();
+          }
+          setPhase("speaking");
+        }
       })
       .catch((e: unknown) => {
         if (!cancelled) setCameraError(e instanceof Error ? e.message : String(e));
@@ -81,9 +123,10 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
     ]);
     return () => {
       cancelled = true;
+      if (recorder.current?.state === "recording") recorder.current.stop();
       stream?.getTracks().forEach((t) => t.stop());
     };
-  }, [mission]);
+  }, [mission, replay, record]);
 
   const speak = useCallback(
     async (clipId: string, text: string, rate = voiceRate) => {
@@ -141,6 +184,22 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
     return () => window.clearTimeout(t);
   }, [rung, help.slowPlayed, step, speak, voiceRate]);
 
+  /** Stop recording (if any) and package the video + decisions as a Replay bundle. */
+  const finishRecording = useCallback(async (): Promise<MissionResult["recording"]> => {
+    const rec = recorder.current;
+    if (!rec) return undefined;
+    const video = await new Promise<Blob>((resolve) => {
+      rec.onstop = () => resolve(new Blob(chunks.current, { type: "video/webm" }));
+      if (rec.state === "recording") rec.stop();
+      else resolve(new Blob(chunks.current, { type: "video/webm" }));
+    });
+    recorder.current = null;
+    return {
+      video,
+      bundle: { version: 1, missionId: mission.id, recordedAt: new Date().toISOString(), device: navigator.userAgent, video: "session.webm", events: recorded.current },
+    };
+  }, [mission.id]);
+
   const onPass = useCallback(
     (jpeg: string) => {
       if (!step) return;
@@ -163,6 +222,7 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
             points: points.current,
             maxPoints: mission.steps.length * POINTS.proven,
             seconds: Math.round((performance.now() - started.current) / 1000),
+            recording: await finishRecording(),
           });
         } else {
           setStepIndex((i) => i + 1);
@@ -173,20 +233,40 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
         }
       })();
     },
-    [step, stepIndex, isFinal, mission, speak, onDone, help, proofFrames],
+    [step, stepIndex, isFinal, mission, speak, onDone, help, proofFrames, finishRecording],
   );
 
-  const checker = useFrameChecker({
+  const liveChecker = useFrameChecker({
     videoRef,
     question: step?.visual_check ?? "",
     stepKey: step?.id ?? "",
-    active: phase === "acting",
+    active: phase === "acting" && !replay,
     isFinalStep: isFinal,
     threshold: cfg("check_confidence_threshold"),
     onPass,
+    onCheck: record
+      ? ({ stage, log, check }) =>
+          recorded.current.push({
+            t: Math.round(performance.now() - recordStart.current),
+            step: stepIndex,
+            stage,
+            ranOn: log.ranOn,
+            latencyMs: log.latencyMs,
+            check,
+          })
+      : undefined,
   });
+  const replayChecker = useReplayChecker({
+    videoRef,
+    events: replay?.bundle.events ?? [],
+    step: stepIndex,
+    active: phase === "acting" && !!replay,
+    threshold: cfg("check_confidence_threshold"),
+    onPass,
+  });
+  const checker = replay ? replayChecker : liveChecker;
 
-  const replay = async () => {
+  const replayLine = async () => {
     if (!step || phase !== "acting") return;
     setPlays((n) => n + 1);
     await speak(step.id, step.line);
@@ -210,6 +290,11 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
     <main className={`play phase-${phase}`}>
       <video ref={videoRef} className={`feed ${checker.inFlight ? "checking" : ""}`} playsInline muted />
 
+      {replay && (
+        <p className="replay-banner" role="note">
+          REPLAY — a recorded session ({new Date(replay.bundle.recordedAt).toLocaleDateString()}) played through the real game logic. Not live.
+        </p>
+      )}
       <header className="play-top">
         <button className="icon" onClick={onExit} aria-label="Leave mission">
           ←
@@ -278,7 +363,7 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
               </div>
             )}
           </div>
-          <button className="replay" onClick={() => void replay()} disabled={phase !== "acting"} aria-label="Replay line">
+          <button className="replay" onClick={() => void replayLine()} disabled={phase !== "acting"} aria-label="Replay line">
             ↻
           </button>
         </section>
@@ -286,11 +371,17 @@ export function Play({ mission, onDone, onExit }: { mission: Mission; onDone: (r
 
       <footer className="play-status" aria-live="polite">
         {status && <span className="status-text">{status}</span>}
-        {checker.lastLog && (
+        {checker.lastLog && replay && (
+          <span className="badge replay" title="Recorded decision, played back — not a live check">
+            REPLAY · recorded {ranOn === InferenceSource.ON_DEVICE ? "on-device" : "in cloud"} · {checker.lastLog.latencyMs} ms
+          </span>
+        )}
+        {checker.lastLog && !replay && (
           <span className={`badge ${ranOn === InferenceSource.ON_DEVICE ? "device" : cloud ? "cloud" : "fail"}`}>
             {ranOn === InferenceSource.ON_DEVICE ? "ON-DEVICE" : cloud ? "CLOUD" : "CHECK FAILED"} · {checker.lastLog.latencyMs} ms
           </span>
         )}
+        {record && !replay && <span className="badge rec">● REC</span>}
         {phase === "acting" && checker.lastCheck && !checker.lastCheck.done && checker.lastCheck.problem && (
           <span className="nudge">Not yet — {checker.lastCheck.problem}</span>
         )}
