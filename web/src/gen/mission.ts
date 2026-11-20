@@ -1,4 +1,4 @@
-import { getTemplateGenerativeModel } from "firebase/ai";
+import { getTemplateGenerativeModel, InferenceMode } from "firebase/ai";
 import { ai } from "../ai/models";
 import { router } from "../ai/router";
 import fallback from "../../../shared/missions/fallback-gestures.json";
@@ -8,6 +8,8 @@ import { repairDraft, validateMission, type InventoryItem, type MissionDraft, ty
 import type { CastMember, Mission } from "../mission/types";
 import { cfg } from "../config";
 import { templateVars } from "./templateVars";
+import { onDeviceMissionModel, onDeviceMissionPrompt } from "./onDeviceWriter";
+import { choose } from "../ai/situation";
 
 export const MAX_ATTEMPTS = 3; // first try + 2 retries with the validator's errors
 
@@ -21,8 +23,12 @@ export interface Theme {
 }
 export const THEMES: Theme[] = themes;
 
+export type Writer = "cloud template" | "on-device";
+
 export interface GenerationReport {
-  attempts: { errors: string[]; warnings: string[]; ms: number }[];
+  attempts: { errors: string[]; warnings: string[]; ms: number; writer?: Writer }[];
+  /** Who wrote the mission that was played (absent when the safe drill was used). */
+  writtenBy?: Writer;
   usedFallback: boolean;
   reason?: string;
 }
@@ -36,7 +42,7 @@ export const setRetryDelay = (ms: number) => {
   retryDelayMs = ms;
 };
 
-export type Progress = { stage: "writing"; attempt: number } | { stage: "checking"; attempt: number; errors: number };
+export type Progress = { stage: "writing"; attempt: number; writer: Writer } | { stage: "checking"; attempt: number; errors: number };
 
 /** Draft (model output) + theme → a playable Mission with ids, cast and clip ids. */
 export function assembleMission(draft: MissionDraft, theme: Theme, language: Language, level: Level, id: string): Mission {
@@ -68,8 +74,26 @@ export function fallbackMission(theme: Theme, language: Language, level: Level, 
 }
 
 /**
- * Model proposes, code verifies: write with the server prompt template, repair metadata in code,
- * validate, and send the validator's errors back for up to two retries. Then fall back to a safe mission.
+ * Which writer to use for this attempt. Hybrid policy: the cloud template when it's reachable (and not
+ * paused by the kill switch); otherwise Gemini Nano on the device with the same prompt; otherwise none.
+ */
+export function pickWriter(cloudAllowed: boolean): { writer?: Writer; reason: string } {
+  const d = choose("mission_write");
+  if (d.mode === "template" && cloudAllowed) return { writer: "cloud template", reason: d.reason };
+  if (d.mode === InferenceMode.ONLY_ON_DEVICE) return { writer: "on-device", reason: d.reason };
+  if (d.mode === "template") {
+    // Kill switch: cloud writing is paused, but the device may still write.
+    return choose("feedback").mode === InferenceMode.ONLY_ON_DEVICE
+      ? { writer: "on-device", reason: "cloud writing paused; writing on this device" }
+      : { reason: "Mission writing is paused right now (kill switch)." };
+  }
+  return { reason: d.reason };
+}
+
+/**
+ * Model proposes, code verifies: write with the server prompt template (or, offline, Gemini Nano with the
+ * same prompt), repair metadata in code, validate, and send the validator's errors back for up to two
+ * retries. Then fall back to a safe mission.
  */
 export async function generateMission(o: {
   inventory: InventoryItem[];
@@ -79,37 +103,39 @@ export async function generateMission(o: {
   missedWords?: string[];
   onProgress?: (p: Progress) => void;
 }): Promise<{ mission: Mission; report: GenerationReport }> {
-  const model = getTemplateGenerativeModel(ai);
+  const template = getTemplateGenerativeModel(ai);
   const id = `gen-${Date.now().toString(36)}`;
   const report: GenerationReport = { attempts: [], usedFallback: false };
   const vars = templateVars(o);
   let feedback: string[] = [];
-  if (!cfg("cloud_generation_enabled")) {
-    report.usedFallback = true;
-    report.reason = "Mission writing is paused right now (kill switch).";
-    return { mission: fallbackMission(o.theme, o.language, o.level, id), report };
-  }
+  const cloudAllowed = cfg("cloud_generation_enabled");
   const templateId = cfg("mission_template_id");
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-    o.onProgress?.({ stage: "writing", attempt });
+    const pick = pickWriter(cloudAllowed);
+    if (!pick.writer) {
+      report.reason ??= pick.reason;
+      break;
+    }
+    const writer = pick.writer;
+    o.onProgress?.({ stage: "writing", attempt, writer });
     const t0 = performance.now();
-    const { result, log } = await router.call("mission_write", "template", 0, () =>
-      model.generateContent({
-        templateId,
-        templateVariables: feedback.length ? { ...vars, feedback } : vars,
-      }),
-    );
+    const input = feedback.length ? { ...vars, feedback } : vars;
+    const { result, log } =
+      writer === "cloud template"
+        ? await router.call("mission_write", "template", 0, () => template.generateContent({ templateId, templateVariables: input }))
+        : await router.call("mission_write", InferenceMode.ONLY_ON_DEVICE, 0, () => onDeviceMissionModel(o.language).generateContent(onDeviceMissionPrompt(input)));
     const ms = Math.round(performance.now() - t0);
     if (!result) {
-      report.attempts.push({ errors: [`Call failed: ${log.error}`], warnings: [], ms });
+      report.attempts.push({ errors: [`Call failed: ${log.error}`], warnings: [], ms, writer });
       report.reason = log.error;
-      // Temporary overload ("high demand", 500/503): wait and try again. Quota (429), App Check (403)
-      // and other failures won't fix themselves in seconds, so fall back straight away.
+      // Temporary overload ("high demand", 500/503): wait and try again.
       if (isTransient(log.error) && attempt < MAX_ATTEMPTS) {
         await sleep(retryDelayMs * attempt);
         continue;
       }
+      // Quota (429) marks the cloud as exhausted, so the policy may now pick the device: try it.
+      if (writer === "cloud template" && attempt < MAX_ATTEMPTS && pickWriter(cloudAllowed).writer === "on-device") continue;
       break;
     }
     let check: ValidationResult;
@@ -127,9 +153,9 @@ export async function generateMission(o: {
     } catch (e) {
       check = { ok: false, errors: [`Output was not valid JSON (${e instanceof Error ? e.message : e}).`], warnings: [] };
     }
-    report.attempts.push({ errors: check.errors, warnings: check.warnings, ms });
+    report.attempts.push({ errors: check.errors, warnings: check.warnings, ms, writer });
     o.onProgress?.({ stage: "checking", attempt, errors: check.errors.length });
-    if (check.ok && draft) return { mission: assembleMission(draft, o.theme, o.language, o.level, id), report };
+    if (check.ok && draft) return { mission: assembleMission(draft, o.theme, o.language, o.level, id), report: { ...report, writtenBy: writer } };
     feedback = check.errors.slice(0, 12);
   }
   report.usedFallback = true;

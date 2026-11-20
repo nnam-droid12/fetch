@@ -139,10 +139,16 @@ export function Create({
       onProgress: (p) =>
         setGen((g) => ({
           ...g,
-          writing: p.stage === "writing" ? (p.attempt === 1 ? "Writing your mission…" : `Rewriting (attempt ${p.attempt}) to fix what the checks found…`) : p.errors ? `Checks found ${p.errors} problem${p.errors > 1 ? "s" : ""}` : "Passed the safety and level checks",
+          writing:
+            p.stage === "writing"
+              ? `${p.attempt === 1 ? "Writing your mission" : `Rewriting (attempt ${p.attempt}) to fix what the checks found`}${p.writer === "on-device" ? " on this device (Gemini Nano)" : ""}…` : p.errors ? `Checks found ${p.errors} problem${p.errors > 1 ? "s" : ""}` : "Passed the safety and level checks",
         })),
     });
-    setGen((g) => ({ ...g, report, writing: report.usedFallback ? "Using a safe warm-up mission instead" : "Mission written and checked", voice: "Casting voices…" }));
+    setGen((g) => ({ ...g, report, writing: report.usedFallback
+        ? "Using a safe warm-up mission instead"
+        : report.writtenBy === "on-device"
+          ? "Mission written on this device and checked"
+          : "Mission written and checked", voice: "Casting voices…" }));
     let voiceReport: VoiceReport = { normal: false, simple: false, notes: ["Cache Storage unavailable"] };
     try {
       voiceReport = await voiceMission(m, (k) => setGen((g) => ({ ...g, voice: k === "normal" ? "Recording the lines…" : "Recording the slow versions…" })));
