@@ -10,6 +10,8 @@ import { HowItWorks } from "./HowItWorks";
 import { cfg } from "../config";
 import { getProgress } from "../progress/store";
 import { useReplayChecker } from "../replay/useReplayChecker";
+import { coach } from "../ai/coach";
+import { tokens, type Language, type Level } from "../mission/level";
 import type { ReplayBundle, ReplayEvent } from "../replay/replay";
 import themes from "../../../shared/themes.json";
 
@@ -84,6 +86,7 @@ export function Play({
   const isFinal = stepIndex === mission.steps.length - 1;
   const ladder = { slowMs: cfg("help_slow_ms"), transcriptMs: cfg("help_transcript_ms"), translationMs: cfg("help_translation_ms") };
   const rung = phase === "acting" ? rungAt(elapsed, ladder) : 0;
+
 
   // Camera on mount; release on unmount.
   useEffect(() => {
@@ -269,6 +272,25 @@ export function Play({
   });
   const checker = replay ? replayChecker : liveChecker;
 
+  // On-device coach: when the camera says "not yet", Gemini Nano writes a short hint in the target language.
+  const [hint, setHint] = useState<{ stepId: string; text: string }>();
+  const lastCoach = useRef(0);
+  const problem = phase === "acting" && !replay && checker.lastCheck && !checker.lastCheck.done ? checker.lastCheck.problem : undefined;
+  useEffect(() => {
+    if (!problem || !step || performance.now() - lastCoach.current < 8000) return;
+    lastCoach.current = performance.now();
+    const stepId = step.id;
+    void coach({
+      line: step.line,
+      problem,
+      seen: checker.lastCheck?.seen ?? "",
+      language: mission.language as Language,
+      level: (mission.level as Level) ?? "A1",
+      exempt: [...step.new_words, ...tokens(step.line)],
+    }).then((r) => r.hint && setHint({ stepId, text: r.hint }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [problem, step?.id]);
+
   const replayLine = async () => {
     if (!step || phase !== "acting") return;
     setPlays((n) => n + 1);
@@ -389,7 +411,13 @@ export function Play({
         {phase === "acting" && checker.lastCheck && !checker.lastCheck.done && checker.lastCheck.problem && (
           <span className="nudge">Not yet — {checker.lastCheck.problem}</span>
         )}
+        {phase === "acting" && hint && hint.stepId === step?.id && (
+          <span className="nudge coach" lang={mission.language}>
+            <span className="badge device">ON-DEVICE COACH</span> {hint.text}
+          </span>
+        )}
         {checker.deviceDistrusted && <span className="nudge">On-device AI gave unusable answers — checking in the cloud instead.</span>}
+        {checker.paused && <span className="nudge">Paused: {checker.paused}.</span>}
         {checker.lastLog?.error && /app.?check/i.test(checker.lastLog.error) && (
           <span className="nudge">
             This browser couldn't be verified (App Check), so cloud checks are paused. Try reloading, or another browser.
