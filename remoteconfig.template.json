@@ -90,6 +90,13 @@
       },
       "description": "Max generated missions per user per day",
       "valueType": "NUMBER"
+    },
+    "policy_overrides": {
+      "defaultValue": {
+        "value": "{}"
+      },
+      "description": "Per-stage inference mode overrides for the hybrid policy, e.g. {\"frame_check\":\"only_in_cloud\"}; \"auto\" or absent = policy decides",
+      "valueType": "JSON"
     }
   }
 }

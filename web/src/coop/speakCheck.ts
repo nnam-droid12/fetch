@@ -3,6 +3,7 @@ import { ai } from "../ai/models";
 import { router, type CallLog } from "../ai/router";
 import { cfg } from "../config";
 import { fold, tokens } from "../mission/level";
+import { choose } from "../ai/situation";
 
 /**
  * Co-op speaking check (stage table: "did the Handler say the right thing?"). Text only, so it runs
@@ -47,12 +48,12 @@ const SCHEMA = {
 };
 
 const cache = new Map<string, GenerativeModel>();
-function speakModel(lang: string): GenerativeModel {
-  const key = `${lang}|${cfg("model_cloud_check")}`;
+function speakModel(lang: string, mode: InferenceMode): GenerativeModel {
+  const key = `${lang}|${mode}|${cfg("model_cloud_check")}`;
   let m = cache.get(key);
   if (!m) {
     m = getGenerativeModel(ai, {
-      mode: InferenceMode.PREFER_ON_DEVICE,
+      mode,
       onDeviceParams: {
         createOptions: { expectedInputs: [{ type: "text", languages: ["en", lang] }], expectedOutputs: [{ type: "text", languages: ["en"] }] },
         promptOptions: { responseConstraint: SCHEMA },
@@ -79,8 +80,11 @@ export async function checkSpoken(expected: string, heard: string, lang: string)
   const overlap = phraseOverlap(expected, heard);
   // Clear cases need no model call at all.
   if (overlap >= 0.75 || overlap === 0) return { verdict: verdict(overlap, undefined, cfg("check_confidence_threshold")) };
-  const model = speakModel(lang);
-  const { result, log } = await router.call("speak_check", InferenceMode.PREFER_ON_DEVICE, 0, () => model.generateContent(speakPrompt(expected, heard)));
+  // Hybrid policy: on-device if ready, else cloud, else decide on the word match alone.
+  const policy = choose("speak_check");
+  if (policy.mode === "skip" || policy.mode === "template") return { verdict: verdict(overlap, undefined, cfg("check_confidence_threshold")) };
+  const model = speakModel(lang, policy.mode);
+  const { result, log } = await router.call("speak_check", policy.mode, 0, () => model.generateContent(speakPrompt(expected, heard)));
   let parsed: SpeakVerdict["model"];
   try {
     const o = JSON.parse(result?.response.text() ?? "") as Record<string, unknown>;

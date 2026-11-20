@@ -17,4 +17,5 @@ export const DEFAULTS = {
   cloud_tiebreak_enabled: true,
   cloud_generation_enabled: true,
   daily_mission_cap: 5,
+  policy_overrides: "{}",
 } as const;

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { deviceModelAvailability, type DeviceAvailability } from "../ai/availability";
 import { frameCheckModel, InferenceMode } from "../ai/models";
+import { setDeviceModel } from "../ai/situation";
 
 export interface DeviceStatus {
   availability?: DeviceAvailability;
@@ -25,6 +26,9 @@ export function useDevice(): DeviceStatus {
   useEffect(() => {
     void deviceModelAvailability().then(setAvailability);
   }, []);
+  useEffect(() => {
+    if (availability) setDeviceModel(availability);
+  }, [availability]);
 
   const prepare = useCallback(async () => {
     const a = await deviceModelAvailability();

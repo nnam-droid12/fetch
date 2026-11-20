@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
-import { InferenceMode, InferenceSource } from "firebase/ai";
+import { InferenceSource } from "firebase/ai";
+import { choose, setDeviceDistrusted } from "../ai/situation";
 import { checkFrame } from "../ai/checkFrame";
 import type { CallLog } from "../ai/router";
 import type { StepCheck } from "../ai/frameCheck";
@@ -17,6 +18,8 @@ export interface CheckerState {
   confirming: boolean;
   /** On-device output was unusable repeatedly, so checks now run in the cloud. */
   deviceDistrusted: boolean;
+  /** Set when the hybrid policy can't check right now (e.g. offline with no on-device model), with why. */
+  paused?: string;
 }
 
 interface Options {
@@ -80,14 +83,21 @@ export function useFrameChecker(o: Options): CheckerState {
       });
       if (!decision.run) return;
 
+      // Hybrid policy: which mode to ask Firebase AI Logic for, given connectivity and the on-device model.
+      const policy = choose("frame_check");
+      if (policy.mode === "skip" || policy.mode === "template") {
+        const reason = policy.reason;
+        setState((st) => (st.paused === reason ? st : { ...st, paused: reason }));
+        lastStart = performance.now();
+        return;
+      }
       inFlight = true;
       lastStart = performance.now();
       lastThumb = thumb;
       lastDiff = 0;
-      setState((s) => ({ ...s, inFlight: true }));
+      setState((s) => ({ ...s, inFlight: true, paused: undefined }));
       const frame = captureJpeg(video);
-      const mode = deviceDistrusted ? InferenceMode.ONLY_IN_CLOUD : InferenceMode.PREFER_ON_DEVICE;
-      const { log, parsed } = await checkFrame("frame_check", mode, opts.current.question, frame);
+      const { log, parsed } = await checkFrame("frame_check", policy.mode, opts.current.question, frame);
       if (done) return;
       cloud = log.ranOn === InferenceSource.IN_CLOUD;
       const check = parsed?.ok ? parsed.value : undefined;
@@ -96,6 +106,7 @@ export function useFrameChecker(o: Options): CheckerState {
         badOnDevice = check ? 0 : badOnDevice + 1;
         if (badOnDevice >= MAX_BAD_ON_DEVICE && !deviceDistrusted) {
           deviceDistrusted = true;
+          setDeviceDistrusted(true);
           console.warn(`On-device model gave ${badOnDevice} unusable answers in a row; frame checks move to the cloud.`);
         }
       }
@@ -104,9 +115,10 @@ export function useFrameChecker(o: Options): CheckerState {
 
       if (v.passed) {
         // Tie-break: final step or flip-flopping on-device votes get one cloud confirmation.
-        if (cfg("cloud_tiebreak_enabled") && vote.needsTieBreak(opts.current.isFinalStep) && !cloud) {
+        const tieBreak = choose("tie_break");
+        if (cfg("cloud_tiebreak_enabled") && vote.needsTieBreak(opts.current.isFinalStep) && !cloud && tieBreak.mode !== "skip" && tieBreak.mode !== "template") {
           setState((s) => ({ ...s, confirming: true }));
-          const tb = await checkFrame("tie_break", InferenceMode.ONLY_IN_CLOUD, opts.current.question, frame);
+          const tb = await checkFrame("tie_break", tieBreak.mode, opts.current.question, frame);
           if (done) return;
           const ok = tb.parsed?.ok && tb.parsed.value.done && tb.parsed.value.confidence >= opts.current.threshold;
           opts.current.onCheck?.({ stage: "tie_break", log: tb.log, check: tb.parsed?.ok ? tb.parsed.value : null });

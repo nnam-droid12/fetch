@@ -1,0 +1,86 @@
+import { describe, expect, it } from "vitest";
+import { InferenceMode } from "firebase/ai";
+import { cloudQuotaExhausted, decide, isQuotaError, noteQuotaExhausted, type DeviceModel, type Situation, type Stage } from "./policy";
+
+const base: Situation = { online: true, device: "available", deviceDistrusted: false, cloudQuotaExhausted: false };
+const s = (p: Partial<Situation>): Situation => ({ ...base, ...p });
+
+describe("hybrid policy — frame check", () => {
+  it("prefers the device when Gemini Nano is ready", () => {
+    expect(decide("frame_check", base).mode).toBe(InferenceMode.PREFER_ON_DEVICE);
+  });
+  it("uses the cloud while Nano downloads, when unavailable, or after unusable answers", () => {
+    for (const p of [{ device: "downloading" as DeviceModel }, { device: "unavailable" as DeviceModel }, { deviceDistrusted: true }]) {
+      expect(decide("frame_check", s(p)).mode).toBe(InferenceMode.ONLY_IN_CLOUD);
+    }
+  });
+  it("still checks on the device offline", () => {
+    expect(decide("frame_check", s({ online: false })).mode).toBe(InferenceMode.PREFER_ON_DEVICE);
+  });
+  it("skips (no wasted call) when neither side can answer", () => {
+    expect(decide("frame_check", s({ online: false, device: "unavailable" })).mode).toBe("skip");
+    expect(decide("frame_check", s({ cloudQuotaExhausted: true, device: "no-api" })).mode).toBe("skip");
+  });
+});
+
+describe("hybrid policy — other stages", () => {
+  it("tie-break needs the cloud, otherwise trusts the vote", () => {
+    expect(decide("tie_break", base).mode).toBe(InferenceMode.ONLY_IN_CLOUD);
+    expect(decide("tie_break", s({ online: false })).mode).toBe("skip");
+  });
+  it("feedback only runs where it's free (on the device)", () => {
+    expect(decide("feedback", base).mode).toBe(InferenceMode.ONLY_ON_DEVICE);
+    expect(decide("feedback", s({ device: "unavailable" })).mode).toBe("skip");
+  });
+  it("mission writing: cloud template online, Nano offline, safe mission otherwise", () => {
+    expect(decide("mission_write", base).mode).toBe("template");
+    expect(decide("mission_write", s({ online: false })).mode).toBe(InferenceMode.ONLY_ON_DEVICE);
+    expect(decide("mission_write", s({ cloudQuotaExhausted: true })).mode).toBe(InferenceMode.ONLY_ON_DEVICE);
+    expect(decide("mission_write", s({ online: false, device: "no-api" })).mode).toBe("skip");
+  });
+  it("speaking check: device, then cloud, then the word match alone", () => {
+    expect(decide("speak_check", base).mode).toBe(InferenceMode.PREFER_ON_DEVICE);
+    expect(decide("speak_check", s({ device: "unavailable" })).mode).toBe(InferenceMode.ONLY_IN_CLOUD);
+    expect(decide("speak_check", s({ device: "unavailable", online: false })).mode).toBe("skip");
+  });
+});
+
+describe("hybrid policy — properties over every situation", () => {
+  const stages: Stage[] = ["frame_check", "tie_break", "feedback", "speak_check", "mission_write"];
+  const devices: DeviceModel[] = ["available", "downloadable", "downloading", "unavailable", "no-api"];
+  const all: Situation[] = devices.flatMap((device) =>
+    [true, false].flatMap((online) => [true, false].flatMap((deviceDistrusted) => [true, false].map((cloudQuotaExhausted) => ({ online, device, deviceDistrusted, cloudQuotaExhausted })))),
+  );
+
+  it("never asks the cloud when offline or out of quota", () => {
+    for (const st of stages) for (const x of all.filter((a) => !a.online || a.cloudQuotaExhausted)) {
+      const m = decide(st, x).mode;
+      expect([InferenceMode.ONLY_IN_CLOUD, "template"]).not.toContain(m);
+    }
+  });
+  it("never relies on the device unless Nano is ready and trusted", () => {
+    for (const st of stages) for (const x of all.filter((a) => a.device !== "available" || a.deviceDistrusted)) {
+      const m = decide(st, x).mode;
+      expect([InferenceMode.ONLY_ON_DEVICE, InferenceMode.PREFER_ON_DEVICE]).not.toContain(m);
+    }
+  });
+  it("always gives a reason", () => {
+    for (const st of stages) for (const x of all) expect(decide(st, x).reason.length).toBeGreaterThan(5);
+  });
+  it("honours a Remote Config override, ignores junk", () => {
+    expect(decide("frame_check", base, "only_in_cloud")).toMatchObject({ mode: InferenceMode.ONLY_IN_CLOUD });
+    expect(decide("frame_check", base, "auto").mode).toBe(InferenceMode.PREFER_ON_DEVICE);
+    expect(decide("frame_check", base, "bogus").mode).toBe(InferenceMode.PREFER_ON_DEVICE);
+  });
+});
+
+describe("quota backoff", () => {
+  it("recognises quota errors and backs off for 10 minutes", () => {
+    expect(isQuotaError("[429 ] You exceeded your current quota")).toBe(true);
+    expect(isQuotaError("RESOURCE_EXHAUSTED")).toBe(true);
+    expect(isQuotaError("[500 ] high demand")).toBe(false);
+    noteQuotaExhausted(1000);
+    expect(cloudQuotaExhausted(1000 + 5 * 60_000)).toBe(true);
+    expect(cloudQuotaExhausted(1000 + 11 * 60_000)).toBe(false);
+  });
+});

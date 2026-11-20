@@ -23,6 +23,7 @@ object Config {
         "cloud_tiebreak_enabled" to true,
         "cloud_generation_enabled" to true,
         "daily_mission_cap" to 5L,
+        "policy_overrides" to "{}",
     )
 
     private val rc by lazy {

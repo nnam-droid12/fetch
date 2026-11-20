@@ -1,4 +1,5 @@
 import { InferenceSource, type InferenceMode } from "firebase/ai";
+import { isQuotaError, noteQuotaExhausted } from "./policy";
 
 /** Where a call actually ran. "unknown" when the SDK didn't say (e.g. the call failed). */
 export type RanOn = InferenceSource | "unknown";
@@ -51,6 +52,8 @@ export class Router {
       result = await fn();
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
+      // Out of cloud quota: the hybrid policy stops asking the cloud for a while.
+      if (isQuotaError(error)) noteQuotaExhausted();
     }
     const source = result?.response.inferenceSource;
     const cloudOnly = mode === "template" || mode === "tts" || mode === "only_in_cloud";

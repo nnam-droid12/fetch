@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("../ai/models", () => ({ ai: {} }));
+vi.mock("../ai/situation", () => ({ choose: () => ({ mode: "skip", reason: "test" }) }));
 vi.mock("../config", async () => {
   const { DEFAULTS } = await import("../configDefaults");
   return { cfg: (k: keyof typeof DEFAULTS) => DEFAULTS[k] };
