@@ -19,14 +19,20 @@ object Speech {
     suspend fun listenOnce(context: Context, language: String, onPartial: (String) -> Unit = {}): String =
         suspendCancellableCoroutine { cont ->
             val rec = SpeechRecognizer.createSpeechRecognizer(context)
+            // Recognizers often end at the first pause, or report nothing final after hearing words:
+            // keep the best partial transcript and use it if the final one is empty.
+            var lastPartial = ""
             fun finish(text: String) {
                 rec.destroy()
-                if (cont.isActive) cont.resume(text)
+                if (cont.isActive) cont.resume(text.ifBlank { lastPartial })
             }
             rec.setRecognitionListener(object : RecognitionListener {
                 override fun onResults(results: Bundle?) = finish(results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty())
                 override fun onPartialResults(partialResults: Bundle?) {
-                    partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.let(onPartial)
+                    partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.takeIf { it.isNotBlank() }?.let {
+                        lastPartial = it
+                        onPartial(it)
+                    }
                 }
                 override fun onError(error: Int) = finish("")
                 override fun onReadyForSpeech(params: Bundle?) = Unit
@@ -41,6 +47,10 @@ object Speech {
                     putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                     putExtra(RecognizerIntent.EXTRA_LANGUAGE, BCP47[language] ?: language)
                     putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+                    // Learners pause mid-sentence: wait longer before deciding they've finished.
+                    putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L)
+                    putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 2500L)
+                    putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_MINIMUM_LENGTH_MILLIS, 4000L)
                 },
             )
             cont.invokeOnCancellation { rec.destroy() }

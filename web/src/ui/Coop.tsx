@@ -225,7 +225,7 @@ function HandlerView({ room, mission, onExit }: { room: Room; mission: Mission; 
       stopRef.current = l.stop;
       const heard = await l.result;
       setListening(false);
-      if (!heard) return setError("I didn't hear anything. Tap and say the sentence out loud.");
+      if (!heard) return setError("I didn't catch that. Tap the mic, say the whole sentence, then tap again when you're done.");
       const { verdict, log } = await checkSpoken(step.line, heard, room.language);
       setResult({ heard, verdict, log });
       if (verdict.pass) await markSaid(room.code, heard);
@@ -259,7 +259,7 @@ function HandlerView({ room, mission, onExit }: { room: Room; mission: Mission; 
           <p className="note">✓ Said! Now your partner has to do it — watch their screen or listen for the cheer.</p>
         ) : canListen() ? (
           <button className={`cta mic ${listening ? "on" : ""}`} onClick={() => (listening ? stopRef.current() : void speak())}>
-            {listening ? "Listening… tap when done" : "🎙 Say it to your partner"}
+            {listening ? "Listening… tap when you've finished" : "🎙 Say it to your partner"}
           </button>
         ) : (
           <button className="cta" onClick={() => void markSaid(room.code, "(no speech recognition: self-reported)")}>

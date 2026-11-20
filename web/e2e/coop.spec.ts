@@ -21,6 +21,7 @@ async function player(context: BrowserContext): Promise<Page> {
     // Fake speech recognition: "hears" exactly the line shown on the Handler's card.
     class FakeRecognition {
       lang = "es-ES";
+      continuous = true;
       interimResults = true;
       maxAlternatives = 1;
       onresult: ((e: unknown) => void) | null = null;
@@ -29,7 +30,11 @@ async function player(context: BrowserContext): Promise<Page> {
       start() {
         const line = (document.querySelector(".brief-line")?.textContent ?? "").replace(/[“”]/g, "");
         setTimeout(() => {
-          this.onresult?.({ results: [{ 0: { transcript: line }, isFinal: true }] });
+          // Like Android Chrome: cumulative pieces, then the recognizer ends at a pause.
+          const words = line.split(" ");
+          words.forEach((_, i) =>
+            this.onresult?.({ resultIndex: 0, results: [{ 0: { transcript: words.slice(0, i + 1).join(" ") }, isFinal: true, length: 1 }] }),
+          );
           this.onend?.();
         }, 300);
       }
@@ -70,6 +75,8 @@ test("two players finish a co-op mission, taking turns to say and do", async ({ 
     await expect(mic(handler)).toBeVisible({ timeout: 60_000 });
     await expect(agent.getByText("Your turn to act")).toBeVisible();
     await mic(handler).click();
+    // The recognizer ended at a pause; the app keeps listening until the player taps when finished.
+    await handler.getByRole("button", { name: /Listening/ }).click({ timeout: 10_000 });
     await expect(handler.getByText(/Said!/)).toBeVisible({ timeout: 30_000 });
     if (round < 4) await expect(handler.locator(".progress li.done")).toHaveCount(round + 1, { timeout: 60_000 });
   }
