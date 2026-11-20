@@ -1,0 +1,35 @@
+package com.fetch.app.ai
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class FrameCheckTest {
+    @Test fun acceptsValidJson() {
+        assertEquals(
+            ParseResult.Ok(StepCheck(true, 0.9, "keys in a shoe", "")),
+            parseStepCheck("""{"done":true,"confidence":0.9,"seen":"keys in a shoe","problem":""}"""),
+        )
+    }
+
+    @Test fun stripsFencesClampsAndToleratesMissingProblem() {
+        assertEquals(
+            ParseResult.Ok(StepCheck(false, 1.0, "a sock", "")),
+            parseStepCheck("```json\n{\"done\":false,\"confidence\":4,\"seen\":\"a sock\"}\n```"),
+        )
+    }
+
+    @Test fun rejectsBadOutput() {
+        listOf(
+            "Yes, the keys are in the shoe",
+            "[true]",
+            """{"done":"yes","confidence":0.9}""",
+            """{"done":true,"seen":"x"}""",
+            """{"done":true,"confidence":"high"}""",
+        ).forEach { assertTrue(it, parseStepCheck(it) is ParseResult.Err) }
+    }
+
+    @Test fun promptEmbedsTheQuestion() {
+        assertTrue(checkPrompt("Are there keys inside a shoe?").contains("Question: Are there keys inside a shoe?"))
+    }
+}

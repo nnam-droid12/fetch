@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("org.jetbrains.kotlin.plugin.serialization")
     id("com.google.gms.google-services")
 }
 
@@ -35,6 +36,10 @@ android {
         buildConfig = true
     }
 
+    // One source of truth with the web app: missions, themes and safety rules from /shared,
+    // voice clips from /web/public/missions.
+    sourceSets["main"].assets.srcDirs("../../shared", "../../web/public")
+
     testOptions {
         unitTests.isReturnDefaultValues = true
     }
@@ -56,6 +61,8 @@ dependencies {
     implementation("com.google.firebase:firebase-appcheck-playintegrity:20.1.0")
     debugImplementation("com.google.firebase:firebase-appcheck-debug:20.1.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
+    implementation("com.google.firebase:firebase-config")
 
     // Compose
     implementation(platform("androidx.compose:compose-bom:2026.09.00"))
@@ -72,4 +79,5 @@ dependencies {
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20250517")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
 }
