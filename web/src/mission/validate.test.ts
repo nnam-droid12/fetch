@@ -115,13 +115,19 @@ describe("language purity", () => {
     const fr = { ...ctx, language: "fr" as const, lexicon: lex("fr"), inventory: [...inventory, { id: "pillow", name_en: "pillow", name_target: "coussin" }] };
     const d = draft();
     d.steps[1] = { ...d.steps[1]!, line: "Mets ce coussin next to la table.", objects: ["pillow", "table"], verb: "place_next_to", visual_check: "Is the pillow next to the table?" };
-    expect(validateMission(d, fr).errors.join(" | ")).toMatch(/Step 2: the line mixes in English \(next\)/);
+    expect(validateMission(d, fr).errors.join(" | ")).toMatch(/Step 2: the line mixes in English \(next, to\)/);
   });
 
   it("does not flag words that are also everyday target-language words", async () => {
     const { lexicon: lex } = await import("./level");
     expect(englishIntrusions("Winke mit der Hand.", lex("de"), [])).toEqual([]);
     expect(englishIntrusions("Pon la taza en la mesa.", lex("es"), [])).toEqual([]);
+  });
+
+  it("still flags English that film-subtitle frequency lists contain ('the' is common in the Spanish list)", async () => {
+    const { lexicon: lex } = await import("./level");
+    expect(englishIntrusions("Pon the taza en la mesa.", lex("es"), [])).toEqual(["the"]);
+    expect(englishIntrusions("Mets le livre sur la table.", lex("fr"), [])).toEqual([]);
   });
 });
 

@@ -61,9 +61,20 @@ const ENGLISH = new Set(
 );
 
 /** English words in a line that aren't also everyday words of the target language (e.g. German "Hand"). */
+/**
+ * English words that are also everyday words of a target language (French "table", "chair", "point").
+ * Only these may pass on the strength of the frequency list: the lists come from film subtitles, which
+ * contain English ("the" is rank 702 in Spanish), so a frequency rank alone can't prove a word isn't English.
+ */
+const ALSO_TARGET = new Set(["table", "chair", "point"]);
+
 export function englishIntrusions(line: string, lexicon: Lexicon, exempt: Iterable<string>): string[] {
   const ex = new Set([...exempt].flatMap((e) => tokens(e)).map(fold));
-  return tokens(line).filter((t) => ENGLISH.has(fold(t)) && !ex.has(fold(t)) && !((lexicon.get(t) ?? Infinity) <= 2000));
+  return tokens(line).filter((t) => {
+    const f = fold(t);
+    if (!ENGLISH.has(f) || ex.has(f)) return false;
+    return !(ALSO_TARGET.has(f) && (lexicon.get(t) ?? Infinity) <= 2000);
+  });
 }
 const word = (s: string) => new RegExp(`(^|[^\\p{L}])${s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^\\p{L}]|$)`, "iu");
 
