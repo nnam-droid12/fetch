@@ -1,0 +1,15 @@
+{
+  "name": "Fetch — learn a language by doing",
+  "short_name": "Fetch",
+  "description": "A character speaks; you do it; an AI model on your device checks the camera.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141126",
+  "theme_color": "#141126",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
