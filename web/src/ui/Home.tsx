@@ -15,6 +15,7 @@ export function Home({
   onCreate,
   onProgress,
   onSettings,
+  onCoop,
 }: {
   mission: Mission;
   device: DeviceStatus;
@@ -22,6 +23,7 @@ export function Home({
   onCreate: () => void;
   onProgress: () => void;
   onSettings: () => void;
+  onCoop: () => void;
 }) {
   const progress = useProgress();
   const days = streak(progress.playDays, localDay(new Date()));
@@ -87,6 +89,17 @@ export function Home({
         </div>
         <button className="cta alt" onClick={onCreate}>
           Create a mission
+        </button>
+      </section>
+
+      <section className="create-card coop-entry" aria-label="Play together">
+        <div>
+          <p className="eyebrow">Two players · two devices</p>
+          <h2>Relay: one says it, the other does it</h2>
+          <p className="need">Take turns giving orders out loud and acting them out. Works across phones and laptops.</p>
+        </div>
+        <button className="cta alt" onClick={onCoop}>
+          Play together
         </button>
       </section>
 

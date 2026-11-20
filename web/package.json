@@ -11,7 +11,8 @@
     "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
-    "test:rules:run": "vitest run --config vitest.rules.config.ts"
+    "test:rules:run": "vitest run --config vitest.rules.config.ts",
+    "e2e:coop:run": "cross-env FETCH_EMULATORS=1 playwright test e2e/coop.spec.ts"
   },
   "dependencies": {
     "firebase": "^13.4.0",

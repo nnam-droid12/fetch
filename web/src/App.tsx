@@ -10,6 +10,7 @@ import { Lab } from "./ui/Lab";
 import { Onboarding } from "./ui/Onboarding";
 import { ProgressScreen } from "./ui/ProgressScreen";
 import { Settings } from "./ui/Settings";
+import { Coop } from "./ui/Coop";
 import { useDevice } from "./ui/useDevice";
 import { initConfig } from "./config";
 import { recordMission, useProgress } from "./progress/store";
@@ -22,7 +23,8 @@ type Screen =
   | { name: "play"; mission: Mission; run: number }
   | { name: "complete"; mission: Mission; result: MissionResult }
   | { name: "progress" }
-  | { name: "settings" };
+  | { name: "settings" }
+  | { name: "coop" };
 
 export function App() {
   const [route, setRoute] = useState(location.hash);
@@ -67,6 +69,11 @@ export function App() {
           onCreate={() => create()}
           onProgress={() => setScreen({ name: "progress" })}
           onSettings={() => setScreen({ name: "settings" })}
+          onCoop={() => {
+            unlockAudio();
+            void device.prepare();
+            setScreen({ name: "coop" });
+          }}
         />
       );
     case "create":
@@ -104,5 +111,7 @@ export function App() {
       return <ProgressScreen onBack={home} onPractice={(w) => create(w)} />;
     case "settings":
       return <Settings onBack={home} />;
+    case "coop":
+      return <Coop device={device} onExit={home} />;
   }
 }

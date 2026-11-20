@@ -281,3 +281,23 @@ a.ghost { text-decoration: none; display: inline-flex; align-items: center; }
 .setting-row label { display: flex; gap: 10px; align-items: center; background: var(--ink-2); padding: 14px; border-radius: 14px; }
 .setting-row input { width: 20px; height: 20px; accent-color: var(--amber); }
 .pickers input[type="range"] { accent-color: var(--amber); min-width: 180px; }
+
+/* ---------- Co-op ---------- */
+.coop-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .coop-choice { grid-template-columns: 1fr; } }
+.coop-card { background: var(--ink-2); border-radius: var(--radius); padding: 18px; display: grid; gap: 10px; align-content: start; }
+.coop-card .cta { justify-self: start; }
+.code-input { font: inherit; font-family: var(--display); font-size: 1.8rem; letter-spacing: 0.3em; text-transform: uppercase; background: var(--ink-3); color: var(--paper); border: 2px solid var(--ink-3); border-radius: 14px; padding: 10px 14px; width: 100%; max-width: 260px; }
+.code-input:focus { outline: none; border-color: var(--amber); }
+.room-code { font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 12vw, 4.5rem); letter-spacing: 0.25em; margin: 0; color: var(--amber); }
+.players { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.players li { display: flex; gap: 12px; align-items: center; background: var(--ink-2); padding: 12px; border-radius: 14px; }
+.players li div { display: grid; }
+.players .waiting { color: var(--muted); justify-content: center; animation: feedpulse 1.6s ease-in-out infinite; }
+.brief-line { font-size: clamp(1.8rem, 6vw, 2.8rem); line-height: 1.15; }
+.cta.mic { font-size: 1.15rem; padding: 18px 28px; justify-self: start; }
+.cta.mic.on { background: var(--coral); box-shadow: 0 6px 0 #b4492f; animation: feedpulse 1s ease-in-out infinite; }
+.coop-round .progress { max-width: 420px; }
+.coop-round .progress li { background: var(--ink-3); }
+.coop-round .progress li.now { background: var(--amber); }
+.coop-round .progress li.done { background: var(--mint); }

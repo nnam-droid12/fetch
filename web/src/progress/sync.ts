@@ -2,6 +2,7 @@ import {
   collection,
   doc,
   getDocs,
+  connectFirestoreEmulator,
   initializeFirestore,
   persistentLocalCache,
   runTransaction,
@@ -10,7 +11,7 @@ import {
   Timestamp,
   type Firestore,
 } from "firebase/firestore";
-import { app, auth } from "../firebase";
+import { app, auth, useEmulators } from "../firebase";
 import { getProgress, mergeRemoteWords, onChange, wordId } from "./store";
 import type { WordState } from "./srs";
 
@@ -19,8 +20,11 @@ import type { WordState } from "./srs";
  * Offline persistence is on, so writes made in airplane mode sync later. Proof frames are never sent.
  */
 let db: Firestore | undefined;
-function firestore(): Firestore {
-  db ??= initializeFirestore(app, { localCache: persistentLocalCache() });
+export function firestore(): Firestore {
+  if (!db) {
+    db = initializeFirestore(app, { localCache: persistentLocalCache() });
+    if (useEmulators) connectFirestoreEmulator(db, "127.0.0.1", 8080);
+  }
   return db;
 }
 

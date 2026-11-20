@@ -12,12 +12,14 @@
     "lint": "npm run lint -w web",
     "typecheck": "npm run typecheck -w web",
     "test": "npm run test -w web",
-    "test:rules": "firebase emulators:exec --only firestore --project demo-fetch \"npm run test:rules:run -w web\""
+    "test:rules": "firebase emulators:exec --only firestore --project demo-fetch \"npm run test:rules:run -w web\"",
+    "e2e:coop": "firebase emulators:exec --only auth,firestore --project fetch-hybrid-2026 \"npm run e2e:coop:run -w web\""
   },
   "engines": {
     "node": ">=24"
   },
   "devDependencies": {
-    "@firebase/rules-unit-testing": "^6.0.0"
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "cross-env": "^10.1.0"
   }
 }

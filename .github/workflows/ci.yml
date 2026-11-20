@@ -31,7 +31,7 @@ jobs:
         run: npx playwright install --with-deps chromium && npm run e2e -w web
 
   rules:
-    name: Firestore rules — emulator tests
+    name: Firestore rules + co-op — emulator tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,6 +45,10 @@ jobs:
           java-version: 21
       - run: npm ci
       - run: npx -y firebase-tools@15.37.0 emulators:exec --only firestore --project demo-fetch "npm run test:rules:run -w web"
+      - name: Co-op end to end (two players, Auth + Firestore emulators)
+        run: |
+          npx playwright install --with-deps chromium
+          npx -y firebase-tools@15.37.0 emulators:exec --only auth,firestore --project fetch-hybrid-2026 "npm run e2e:coop:run -w web"
 
   android:
     name: Android — unit tests, assemble

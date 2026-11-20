@@ -1,6 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
-import { getAuth, signInAnonymously, type User } from "firebase/auth";
+import { connectAuthEmulator, getAuth, signInAnonymously, type User } from "firebase/auth";
 
 // Public Firebase web config for the "fetch-web" app in fetch-hybrid-2026 (Spark plan, no billing).
 // Safe to ship: access is protected by App Check + Auth, not by hiding this.
@@ -35,6 +35,13 @@ export const appCheck = initializeAppCheck(app, {
 });
 
 export const auth = getAuth(app);
+
+/**
+ * `?emulators` in the URL connects Auth and Firestore to the local Firebase Emulator Suite (used by the
+ * co-op end-to-end test and local dev). It only ever points at 127.0.0.1, so it can't touch real data.
+ */
+export const useEmulators = typeof location !== "undefined" && new URLSearchParams(location.search).has("emulators");
+if (useEmulators) connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
 
 /** Anonymous sign-in: zero friction for judges. Returns the reason if Auth isn't set up yet. */
 export async function ensureSignedIn(): Promise<{ user: User | null; error?: string }> {

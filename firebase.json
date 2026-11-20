@@ -11,6 +11,7 @@
   "firestore": { "rules": "firestore.rules", "indexes": "firestore.indexes.json" },
   "remoteconfig": { "template": "remoteconfig.template.json" },
   "emulators": {
+    "singleProjectMode": true,
     "auth": { "port": 9099 },
     "firestore": { "port": 8080 },
     "hosting": {
