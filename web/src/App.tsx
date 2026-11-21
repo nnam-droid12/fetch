@@ -19,6 +19,7 @@ import { startSync } from "./progress/sync";
 import { router, Router } from "./ai/router";
 import { PointLearn } from "./ui/PointLearn";
 import { Bench } from "./ui/Bench";
+import { SpeedLab } from "./ui/SpeedLab";
 
 type Screen =
   | { name: "home" }
@@ -58,6 +59,14 @@ export function App() {
   }, []);
 
   if (route === "#/lab") return <Lab />;
+  if (route === "#/speed")
+    return (
+      <SpeedLab
+        onExit={() => {
+          location.hash = "";
+        }}
+      />
+    );
   if (route === "#/bench")
     return (
       <Bench

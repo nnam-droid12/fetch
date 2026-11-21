@@ -371,3 +371,6 @@ button.link { background: none; border: 0; color: var(--amber); text-decoration:
 .bench-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 8px 0; font-size: 0.9rem; }
 .bench-table th, .bench-table td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--ink-3); }
 .bench-table th { color: var(--muted); font-weight: 600; }
+.speed-video { width: 100%; max-width: 360px; border-radius: 14px; background: #000; margin: 12px 0; }
+.speed-results { line-height: 1.6; padding-left: 18px; }
+.speed-results .small { display: block; color: var(--muted); word-break: break-all; }
