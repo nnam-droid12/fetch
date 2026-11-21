@@ -35,3 +35,11 @@ describe("checkPrompt", () => {
     expect(checkPrompt("Are there keys inside a shoe?")).toContain("Question: Are there keys inside a shoe?");
   });
 });
+
+describe("short answers for slow devices", () => {
+  it("the short prompt asks only for the verdict, and the parser accepts it", async () => {
+    const { checkPromptShort } = await import("./frameCheck");
+    expect(checkPromptShort("Is there a cup?")).toContain('{"done": boolean, "confidence": number from 0 to 1}');
+    expect(parseStepCheck('{"done": true, "confidence": 0.9}')).toEqual({ ok: true, value: { done: true, confidence: 0.9, seen: "", problem: "" } });
+  });
+});

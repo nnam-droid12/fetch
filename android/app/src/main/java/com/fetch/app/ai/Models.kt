@@ -39,11 +39,12 @@ object Models {
     /** One frame + one yes/no question through the router. Never throws. */
     suspend fun checkFrame(router: Router, stage: String, mode: InferenceMode, question: String, frame: Bitmap, jpegBytes: Int, reason: String? = null): Pair<ParseResult?, CallLog> {
         val model = frameCheck(mode)
+        val short = wantShortAnswer(mode == InferenceMode.ONLY_IN_CLOUD, Policy.nanoMedianMs(), Config.long("device_slow_ms"))
         val (text, log) = router.call(stage, mode.toString(), jpegBytes, reason) {
             val r = model.generateContent(
                 content {
                     image(frame)
-                    text(checkPrompt(question))
+                    text(if (short) checkPromptShort(question) else checkPrompt(question))
                 },
             )
             r.text to r.inferenceSource.toRanOn()

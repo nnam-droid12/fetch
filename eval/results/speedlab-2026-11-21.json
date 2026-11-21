@@ -1,0 +1,17 @@
+{
+  "source": "In-app speed lab (web/src/ui/SpeedLab.tsx, https://fetch-hybrid-2026.web.app/#/speed), run by the developer and pasted verbatim",
+  "at": "2026-11-21T20:57:26.475Z",
+  "browser": "Chrome/158.0.0.0",
+  "hardware": "HP EliteBook 820 G3: Intel i7-6500U (2 cores / 4 threads), 16 GB RAM, Intel HD 520, no discrete GPU",
+  "onDevice": "Gemini Nano via the 'Gemma 4 for Built-in AI' flag (CPU)",
+  "mode": "ONLY_ON_DEVICE",
+  "question": "Is the person showing their hand to the camera?",
+  "runs": [
+    { "id": "full512", "variant": "image 512 px, full answer (done, confidence, seen, problem)", "ms": 31604, "ranOn": "on_device", "output": "{\"done\": true, \"confidence\": 0.95, \"seen\": \"Person showing hand to camera\", \"problem\": \"\"}" },
+    { "id": "full256", "variant": "image 256 px, full answer", "ms": 30561, "ranOn": "on_device", "output": "{\"done\": true, \"confidence\": 0.95, \"seen\": \"Person showing hand to camera\", \"problem\": \"\"}" },
+    { "id": "min512", "variant": "image 512 px, short answer (done, confidence)", "ms": 22746, "ranOn": "on_device", "output": "{\"done\": true, \"confidence\": 0.9}" },
+    { "id": "min256", "variant": "image 256 px, short answer", "ms": 22645, "ranOn": "on_device", "output": "{\"done\": true, \"confidence\": 1.0}" },
+    { "id": "text", "variant": "text only (no image), full answer schema", "ms": 8915, "ranOn": "on_device", "output": "{\"done\": true, \"confidence\": 1.0, \"seen\": \"N/A\", \"problem\": \"Is 2 bigger than 1?\"}" }
+  ],
+  "notes": "n=1 per variant. Earlier in-game frame checks on the same laptop took 46,755 ms and 64,761 ms (read from the app's badge). Image size barely matters; the seen/problem text costs ~9 s; a text-only call costs ~9 s."
+}

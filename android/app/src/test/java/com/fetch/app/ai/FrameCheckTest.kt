@@ -5,6 +5,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FrameCheckTest {
+    @Test fun shortAnswersOnlyForDevicesMeasuredAsSlow() {
+        org.junit.Assert.assertTrue(wantShortAnswer(cloudOnly = false, medianMs = 31_604, slowMs = 8_000))
+        org.junit.Assert.assertFalse(wantShortAnswer(cloudOnly = true, medianMs = 31_604, slowMs = 8_000))
+        org.junit.Assert.assertFalse(wantShortAnswer(cloudOnly = false, medianMs = 1_200, slowMs = 8_000))
+        org.junit.Assert.assertFalse(wantShortAnswer(cloudOnly = false, medianMs = null, slowMs = 8_000))
+        org.junit.Assert.assertTrue(checkPromptShort("Is there a cup?").contains("{\"done\": boolean, \"confidence\": number from 0 to 1}"))
+    }
+
     @Test fun acceptsValidJson() {
         assertEquals(
             ParseResult.Ok(StepCheck(true, 0.9, "keys in a shoe", "")),

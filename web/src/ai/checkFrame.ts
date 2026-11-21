@@ -1,5 +1,7 @@
 import { frameCheckModel } from "./models";
-import { checkPrompt, parseStepCheck, type ParseResult } from "./frameCheck";
+import { checkPrompt, checkPromptShort, parseStepCheck, type ParseResult } from "./frameCheck";
+import { nanoMedianMs } from "./policy";
+import { cfg } from "../config";
 import { router, type CallLog } from "./router";
 import type { InferenceMode } from "firebase/ai";
 
@@ -7,6 +9,14 @@ export interface Frame {
   base64: string;
   bytes: number;
 }
+
+/**
+ * Short answers when the check may run on a device measured as slow (private mode, offline): the
+ * seen/problem text cost ~9 s per check on our CPU-only laptop. Fast devices and the cloud keep the full
+ * answer, which drives the hints.
+ */
+export const wantShortAnswer = (mode: InferenceMode, medianMs = nanoMedianMs(), slowMs = cfg("device_slow_ms")) =>
+  mode !== "only_in_cloud" && (medianMs ?? 0) > slowMs;
 
 /** One frame check through the router. Never throws: failures come back in the log. */
 export async function checkFrame(
@@ -16,10 +26,11 @@ export async function checkFrame(
   frame: Frame,
   reason?: string,
 ): Promise<{ log: CallLog; parsed?: ParseResult }> {
-  const model = frameCheckModel(mode);
+  const short = wantShortAnswer(mode);
+  const model = frameCheckModel(mode, short);
   const { result, log } = await router.call(stage, mode, frame.bytes, () =>
     model.generateContent([
-      checkPrompt(question),
+      short ? checkPromptShort(question) : checkPrompt(question),
       { type: "inlineData", inlineData: { data: frame.base64, mimeType: "image/jpeg" } },
     ]),
     reason,

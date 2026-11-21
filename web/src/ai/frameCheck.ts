@@ -23,6 +23,25 @@ export const STEP_CHECK_JSON_SCHEMA = {
   required: ["done", "confidence", "seen", "problem"],
 };
 
+/**
+ * The short form: just the verdict. Measured on a CPU-only laptop it cut an on-device check from 31.6 s to
+ * 22.7 s (eval/results/speedlab-2026-11-21.json), so devices measured as slow ask for this.
+ */
+export const STEP_CHECK_SHORT_SCHEMA = {
+  type: "object",
+  properties: { done: { type: "boolean" }, confidence: { type: "number" } },
+  required: ["done", "confidence"],
+};
+
+export function checkPromptShort(question: string): string {
+  return [
+    "You are checking one camera frame for a language-learning game.",
+    `Question: ${question}`,
+    'Answer "done": true only if the answer is clearly yes in this image.',
+    'Reply only with JSON: {"done": boolean, "confidence": number from 0 to 1}.',
+  ].join("\n");
+}
+
 export function checkPrompt(question: string): string {
   return [
     "You are checking one camera frame for a language-learning game.",
