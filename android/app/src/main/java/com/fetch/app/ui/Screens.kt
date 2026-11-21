@@ -20,6 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -49,7 +50,16 @@ fun Cta(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enable
 }
 
 @Composable
-fun HomeScreen(missions: List<Mission>, deviceText: String, onPlay: (Mission) -> Unit, hasCamera: Boolean, onAskCamera: () -> Unit, onCoop: () -> Unit) {
+fun HomeScreen(
+    missions: List<Mission>,
+    deviceText: String,
+    onPlay: (Mission) -> Unit,
+    hasCamera: Boolean,
+    onAskCamera: () -> Unit,
+    privateCamera: Boolean,
+    onPrivateCamera: (Boolean) -> Unit,
+    onCoop: () -> Unit,
+) {
     Column(
         Modifier.fillMaxSize().background(Palette.Ink).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -101,6 +111,17 @@ fun HomeScreen(missions: List<Mission>, deviceText: String, onPlay: (Mission) ->
             if (hasCamera) Cta("Play together", onCoop) else Cta("Allow camera", onAskCamera)
         }
         Text(deviceText, color = Palette.Paper, fontSize = 14.sp, modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(Palette.Ink2).padding(12.dp))
+        Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Palette.Ink2).padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("Private camera mode", color = Palette.Paper, fontWeight = FontWeight.Bold)
+                Text("Camera frames are checked only on this phone, never in the cloud. Without on-device AI you confirm each step yourself.", color = Palette.Muted, fontSize = 13.sp)
+            }
+            Switch(checked = privateCamera, onCheckedChange = onPrivateCamera)
+        }
         Text(
             "On supported phones the camera is checked by Gemini Nano on your device; frames don't leave it. Otherwise single frames go to Gemini in the cloud, and the badge says CLOUD.",
             color = Palette.Muted,

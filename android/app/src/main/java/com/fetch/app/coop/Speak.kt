@@ -3,14 +3,12 @@ package com.fetch.app.coop
 import com.fetch.app.Config
 import com.fetch.app.ai.CallLog
 import com.fetch.app.ai.Router
+import com.fetch.app.ai.Live
+import com.fetch.app.ai.Models
+import com.fetch.app.ai.Stage
+import com.fetch.app.ai.sdk
 import com.fetch.app.ai.toRanOn
 import com.fetch.app.mission.json
-import com.google.firebase.Firebase
-import com.google.firebase.ai.GenerativeModel
-import com.google.firebase.ai.InferenceMode
-import com.google.firebase.ai.OnDeviceConfig
-import com.google.firebase.ai.ai
-import com.google.firebase.ai.type.GenerativeBackend
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.doubleOrNull
@@ -56,17 +54,16 @@ fun speakPrompt(expected: String, heard: String) = listOf(
 ).joinToString("\n")
 
 object SpeakCheck {
-    private val model: GenerativeModel by lazy {
-        Firebase.ai(backend = GenerativeBackend.googleAI(), useLimitedUseAppCheckTokens = true)
-            .generativeModel(modelName = Config.string("model_cloud_check"), onDeviceConfig = OnDeviceConfig(mode = InferenceMode.PREFER_ON_DEVICE, maxOutputTokens = 120))
-    }
 
     suspend fun check(router: Router, expected: String, heard: String): Pair<SpeakVerdict, CallLog?> {
         val overlap = phraseOverlap(expected, heard)
         val threshold = Config.double("check_confidence_threshold")
         if (overlap >= 0.75 || overlap == 0.0) return verdict(overlap, null, threshold) to null
-        val (text, log) = router.call("speak_check", "PREFER_ON_DEVICE", 0) {
-            val r = model.generateContent(speakPrompt(expected, heard))
+        // Hybrid policy: on-device if ready, else cloud, else decide on the word match alone.
+        val decision = Live.choose(Stage.SPEAK_CHECK)
+        val mode = decision.mode.sdk() ?: return verdict(overlap, null, threshold) to null
+        val (text, log) = router.call("speak_check", mode.toString(), 0, decision.reason) {
+            val r = Models.text(mode, 120).generateContent(speakPrompt(expected, heard))
             r.text to r.inferenceSource.toRanOn()
         }
         val parsed = runCatching {

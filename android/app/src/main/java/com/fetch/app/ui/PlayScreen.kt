@@ -69,7 +69,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 data class WordResult(val lemma: String, val outcome: Outcome, val gloss: String)
-data class MissionResult(val words: List<WordResult>, val points: Int, val maxPoints: Int, val seconds: Int, val proof: List<Bitmap>)
+data class MissionResult(val words: List<WordResult>, val points: Int, val maxPoints: Int, val seconds: Int, val proof: List<Bitmap>, val startedAt: Long = 0)
 
 private enum class Phase { CAMERA, SPEAKING, ACTING, SUCCESS, FINALE }
 
@@ -116,11 +116,11 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
         actingSince = System.currentTimeMillis()
         phase = Phase.ACTING
         val frame = checker.runStep(step.visual_check, stepIndex == mission.steps.lastIndex) { previewView?.bitmap }
-        // Verified.
-        val outcome = stepOutcome(transcript, translation)
+        // Verified (or confirmed by the player when nothing could check: never counted as proven).
+        val outcome = stepOutcome(transcript, translation).let { if (frame == null && it == Outcome.PROVEN) Outcome.SHAKY else it }
         points += outcome.points
         words += step.new_words.map { WordResult(it, outcome, step.line_en) }
-        proof += frame
+        if (frame != null) proof += frame
         phase = Phase.SUCCESS
         ToneGenerator(AudioManager.STREAM_MUSIC, 80).startTone(ToneGenerator.TONE_PROP_ACK, 250)
         mission.praise.getOrNull(stepIndex % mission.praise.size)?.let { say(it.id, it.line) }
@@ -128,7 +128,7 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
         if (stepIndex == mission.steps.lastIndex) {
             phase = Phase.FINALE
             say(mission.finale.id, mission.finale.line)
-            onDone(MissionResult(words.toList(), points, mission.steps.size * Outcome.PROVEN.points, ((System.currentTimeMillis() - started) / 1000).toInt(), proof.toList()))
+            onDone(MissionResult(words.toList(), points, mission.steps.size * Outcome.PROVEN.points, ((System.currentTimeMillis() - started) / 1000).toInt(), proof.toList(), started))
         } else {
             plays = 1
             stepIndex++
@@ -241,6 +241,10 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
                 Text("Not yet — ${it.problem}", color = Palette.Amber, fontSize = 13.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
             }
             if (cs.deviceDistrusted) Text("On-device AI gave unusable answers — checking in the cloud instead.", color = Palette.Amber, fontSize = 12.sp)
+            if (cs.paused != null && phase == Phase.ACTING) {
+                Text("Paused: ${cs.paused}.", color = Palette.Amber, fontSize = 13.sp)
+                OutlinedButton(onClick = { checker.confirmManually() }) { Text("I did it (not checked)", color = Palette.Amber) }
+            }
         }
     }
 }

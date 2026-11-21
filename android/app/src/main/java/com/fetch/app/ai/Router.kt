@@ -19,6 +19,9 @@ data class CallLog(
     val ok: Boolean,
     val error: String?,
     val imageBytes: Int,
+    /** Why the call ran where it did (from the hybrid policy), shown on the privacy receipt. */
+    val reason: String? = null,
+    val atMs: Long = System.currentTimeMillis(),
 )
 
 data class Summary(
@@ -41,6 +44,7 @@ class Router(private val clock: () -> Long = { System.nanoTime() / 1_000_000 }) 
         stage: String,
         mode: String,
         imageBytes: Int,
+        reason: String? = null,
         block: suspend () -> Pair<T, RanOn?>,
     ): Pair<T?, CallLog> {
         val start = clock()
@@ -53,6 +57,8 @@ class Router(private val clock: () -> Long = { System.nanoTime() / 1_000_000 }) 
             ranOn = src
         } catch (e: Exception) {
             error = e.message ?: e::class.simpleName
+            // Out of cloud quota: the hybrid policy stops asking the cloud for a while.
+            if (Policy.isQuotaError(error)) Policy.noteQuotaExhausted()
         }
         val log = CallLog(
             id = nextId++,
@@ -64,6 +70,7 @@ class Router(private val clock: () -> Long = { System.nanoTime() / 1_000_000 }) 
             ok = error == null,
             error = error,
             imageBytes = imageBytes,
+            reason = reason,
         )
         _logs.update { (listOf(log) + it).take(200) }
         return result to log

@@ -4,6 +4,10 @@ import android.graphics.Bitmap
 import android.graphics.Color
 import com.fetch.app.Config
 import com.fetch.app.ai.CallLog
+import com.fetch.app.ai.Live
+import com.fetch.app.ai.Mode
+import com.fetch.app.ai.Stage
+import com.fetch.app.ai.sdk
 import com.fetch.app.ai.Models
 import com.fetch.app.ai.ParseResult
 import com.fetch.app.ai.RanOn
@@ -23,6 +27,8 @@ data class CheckerState(
     val vote: StepVote.State = StepVote.State(false, 0, emptyList(), 0),
     val confirming: Boolean = false,
     val deviceDistrusted: Boolean = false,
+    /** Why no check runs right now (the hybrid policy found no usable engine), if so. */
+    val paused: String? = null,
 )
 
 class FrameChecker(private val router: Router) {
@@ -30,13 +36,20 @@ class FrameChecker(private val router: Router) {
     val state: StateFlow<CheckerState> = _state
 
     private var badOnDevice = 0
-    private var deviceDistrusted = false
+    private val deviceDistrusted get() = Live.distrusted
+    @Volatile private var confirmed = false
+
+    /** The player says they did it (shown only when nothing can check the camera). */
+    fun confirmManually() {
+        confirmed = true
+    }
 
     /**
      * Runs checks until the step passes, then returns the proof frame. `grab` returns the current
      * camera frame (on the main thread) or null if the camera isn't ready.
      */
-    suspend fun runStep(question: String, isFinalStep: Boolean, grab: suspend () -> Bitmap?): Bitmap {
+    /** Returns the proof frame, or null if the player confirmed the step themselves (nothing could check it). */
+    suspend fun runStep(question: String, isFinalStep: Boolean, grab: suspend () -> Bitmap?): Bitmap? {
         val vote = StepVote(Config.double("check_confidence_threshold"))
         val cadence = Cadence(Config.long("check_interval_ms_device"), Config.long("check_interval_ms_cloud"))
         var lastStart = 0L
@@ -44,9 +57,22 @@ class FrameChecker(private val router: Router) {
         var lastDiff = 255.0
         var cloud = false
         _state.value = CheckerState(deviceDistrusted = deviceDistrusted)
+        confirmed = false
 
         while (true) {
             delay(250)
+            if (confirmed) {
+                _state.value = _state.value.copy(paused = null)
+                return null
+            }
+            // Hybrid policy: which engine (if any) checks this frame.
+            val decision = Live.choose(Stage.FRAME_CHECK)
+            val mode = decision.mode.sdk()
+            if (mode == null) {
+                if (_state.value.paused != decision.reason) _state.value = _state.value.copy(paused = decision.reason)
+                continue
+            }
+            if (_state.value.paused != null) _state.value = _state.value.copy(paused = null)
             val frame = grab() ?: continue
             val thumb = grayThumb(frame)
             lastDiff = maxOf(lastDiff, frameDiff(thumb, lastThumb))
@@ -57,21 +83,22 @@ class FrameChecker(private val router: Router) {
 
             val small = scale(frame, 512)
             _state.value = _state.value.copy(inFlight = true)
-            val mode = if (deviceDistrusted) InferenceMode.ONLY_IN_CLOUD else InferenceMode.PREFER_ON_DEVICE
-            val (parsed, log) = Models.checkFrame(router, "frame_check", mode, question, small, jpegBytes(small))
+            val (parsed, log) = Models.checkFrame(router, "frame_check", mode, question, small, jpegBytes(small), decision.reason)
             cloud = log.ranOn == RanOn.IN_CLOUD
             val check = (parsed as? ParseResult.Ok)?.value
             if (log.ranOn == RanOn.ON_DEVICE) {
                 badOnDevice = if (check != null) 0 else badOnDevice + 1
-                if (badOnDevice >= 3) deviceDistrusted = true
+                if (badOnDevice >= 3) Live.distrusted = true
             }
             var v = vote.push(check?.done, check?.confidence ?: 0.0)
             _state.value = _state.value.copy(inFlight = false, lastLog = log, lastCheck = check ?: _state.value.lastCheck, vote = v, deviceDistrusted = deviceDistrusted)
 
             if (v.passed) {
-                if (Config.bool("cloud_tiebreak_enabled") && vote.needsTieBreak(isFinalStep) && !cloud) {
+                val tieBreak = Live.choose(Stage.TIE_BREAK)
+                if (Config.bool("cloud_tiebreak_enabled") && vote.needsTieBreak(isFinalStep) && !cloud && tieBreak.mode == Mode.ONLY_IN_CLOUD) {
                     _state.value = _state.value.copy(confirming = true)
-                    val (tb, tbLog) = Models.checkFrame(router, "tie_break", InferenceMode.ONLY_IN_CLOUD, question, small, jpegBytes(small))
+                    val reason = if (isFinalStep) "final step: one frame double-checked in the cloud" else "on-device votes flip-flopped: one frame double-checked in the cloud"
+                    val (tb, tbLog) = Models.checkFrame(router, "tie_break", InferenceMode.ONLY_IN_CLOUD, question, small, jpegBytes(small), reason)
                     val ok = (tb as? ParseResult.Ok)?.value?.let { it.done && it.confidence >= Config.double("check_confidence_threshold") } == true
                     // Cloud unreachable (offline/quota) → trust the on-device majority.
                     if (!ok && tbLog.ok) {

@@ -18,6 +18,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
+import com.fetch.app.ai.DeviceModel
+import com.fetch.app.ai.Live
 import com.fetch.app.ai.OnDevice
 import com.fetch.app.ai.Router
 import com.fetch.app.mission.Mission
@@ -41,6 +43,7 @@ class MainActivity : ComponentActivity() {
         // Draw edge to edge on every Android version; screens pad themselves for the system bars.
         enableEdgeToEdge()
         Config.init()
+        Live.init(this)
         setContent {
             MaterialTheme(colorScheme = darkColorScheme(primary = Palette.Amber, background = Palette.Ink)) { FetchRoot() }
         }
@@ -62,6 +65,7 @@ private fun FetchRoot() {
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
     var deviceText by remember { mutableStateOf("Checking this phone's on-device AI…") }
     var onDeviceReady by remember { mutableStateOf(false) }
+    var privateCamera by remember { mutableStateOf(Live.privateCamera) }
     var hasCamera by remember {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
     }
@@ -70,15 +74,34 @@ private fun FetchRoot() {
     LaunchedEffect(Unit) {
         runCatching { Firebase.auth.currentUser ?: Firebase.auth.signInAnonymously().await() }
         // The "Karrot problem": start the on-device model download as early as possible and show it.
-        when (OnDevice.status()) {
+        val status = OnDevice.status()
+        Live.device = when (status) {
+            OnDevice.Status.AVAILABLE -> DeviceModel.AVAILABLE
+            OnDevice.Status.DOWNLOADABLE -> DeviceModel.DOWNLOADABLE
+            OnDevice.Status.DOWNLOADING -> DeviceModel.DOWNLOADING
+            OnDevice.Status.UNAVAILABLE -> DeviceModel.UNAVAILABLE
+            OnDevice.Status.UNKNOWN -> DeviceModel.NO_API
+        }
+        when (status) {
             OnDevice.Status.AVAILABLE -> { deviceText = "On-device AI ready (Gemini Nano)"; onDeviceReady = true }
             OnDevice.Status.UNAVAILABLE, OnDevice.Status.UNKNOWN -> deviceText = "This phone can't run on-device AI — checks run in the cloud"
-            else -> OnDevice.download()?.collect { deviceText = it } ?: run { deviceText = "On-device AI unavailable — cloud mode" }
+            else -> OnDevice.download()?.collect {
+                deviceText = it
+                if (it == "On-device AI ready") { Live.device = DeviceModel.AVAILABLE; onDeviceReady = true }
+            } ?: run { deviceText = "On-device AI unavailable — cloud mode" }
         }
     }
 
     when (val s = screen) {
-        Screen.Home -> HomeScreen(missions, deviceText, { screen = Screen.Play(it) }, hasCamera, { askCamera.launch(Manifest.permission.CAMERA) }) { screen = Screen.Coop }
+        Screen.Home -> HomeScreen(
+            missions,
+            deviceText,
+            { screen = Screen.Play(it) },
+            hasCamera,
+            { askCamera.launch(Manifest.permission.CAMERA) },
+            privateCamera = privateCamera,
+            onPrivateCamera = { privateCamera = it; Live.privateCamera = it },
+        ) { screen = Screen.Coop }
         Screen.Coop -> CoopScreen(missions, onDeviceReady, router) { screen = Screen.Home }
         is Screen.Play -> PlayScreen(
             mission = s.mission,

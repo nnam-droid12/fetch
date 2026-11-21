@@ -28,10 +28,18 @@ object Models {
         }
     }
 
+    /** Text model for one inference mode (separate instance per configuration, as Firebase AI Logic requires). */
+    fun text(mode: InferenceMode, maxOutputTokens: Int = 200): GenerativeModel {
+        val cloud = Config.string("model_cloud_check")
+        return cache.getOrPut("text|$mode|$maxOutputTokens|$cloud") {
+            ai.generativeModel(modelName = cloud, onDeviceConfig = OnDeviceConfig(mode = mode, maxOutputTokens = maxOutputTokens))
+        }
+    }
+
     /** One frame + one yes/no question through the router. Never throws. */
-    suspend fun checkFrame(router: Router, stage: String, mode: InferenceMode, question: String, frame: Bitmap, jpegBytes: Int): Pair<ParseResult?, CallLog> {
+    suspend fun checkFrame(router: Router, stage: String, mode: InferenceMode, question: String, frame: Bitmap, jpegBytes: Int, reason: String? = null): Pair<ParseResult?, CallLog> {
         val model = frameCheck(mode)
-        val (text, log) = router.call(stage, mode.toString(), jpegBytes) {
+        val (text, log) = router.call(stage, mode.toString(), jpegBytes, reason) {
             val r = model.generateContent(
                 content {
                     image(frame)
