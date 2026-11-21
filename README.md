@@ -117,8 +117,9 @@ download during onboarding and mission creation (when you're busy anyway), shows
 mode until the model is ready.
 
 **The speed problem.** Running on the device doesn't make a model fast. On our CPU-only laptop Gemini Nano took
-47–65 s per frame check. Fetch keeps the median of its recent on-device calls; above a Remote Config limit (8 s)
-the stages you wait for move to the cloud, while hints stay on the device and private mode stays private.
+23–65 s per frame check ([speed lab](eval/results/speedlab-2026-11-21.json)). Fetch keeps the median of its recent
+on-device calls; above a Remote Config limit (8 s) the stages you wait for move to the cloud, hints stay on the
+device, private mode stays private, and on-device checks ask for a short answer (31.6 s → 22.7 s on that laptop).
 
 ### Where Firebase AI Logic is called
 
