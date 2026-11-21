@@ -8,7 +8,7 @@
 
 | Time | Narration | On screen |
 |---|---|---|
-| 0:00–0:08 | "Millions of adults move to a new country and have to understand people on day one. Language apps test listening with multiple choice. Real life doesn't give you options." | A four-option quiz fades into a real room. |
+| 0:00–0:08 | "When you move to a new country, you have to understand people from day one. Language apps test listening with multiple choice. Real life doesn't give you options." | A four-option quiz fades into a real room. |
 | 0:08–0:18 | "Fetch: a character speaks, you do what they said, and your camera proves you understood." | Lola: *"Muestra tu mano a la cámara."* (subtitle) → hand up → ✓ *¡Perfecto!* |
 | 0:18–0:30 | "Firebase AI Logic makes it hybrid. The cloud writes and voices each mission once. Gemini Nano on your device watches the camera and coaches you. Fetch picks the engine for every feature." | How Fetch works → "Every AI feature and where it runs" (all four inference modes) → ON-DEVICE coach hint. |
 | 0:30–0:55 | "Snap your room. Gemini lists your objects, writes a story around them, voices the cast, and code checks every line for safety and level." | Web: photos → objects (untick one) → theme + Seated mode → "Writing… checks passed… voices saved for offline". |
