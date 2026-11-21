@@ -367,3 +367,7 @@ button.link { background: none; border: 0; color: var(--amber); text-decoration:
 .learn-word { font-family: var(--display, inherit); font-size: 2.2rem; margin: 0 0 6px; color: var(--paper); }
 .learn-word.ok { color: var(--mint); }
 .learn-command { font-size: 1.2rem; margin: 0 0 6px; }
+.bench-link { color: var(--amber); font-size: 0.88rem; padding: 10px 0; min-height: 44px; display: inline-flex; align-items: center; }
+.bench-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 8px 0; font-size: 0.9rem; }
+.bench-table th, .bench-table td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--ink-3); }
+.bench-table th { color: var(--muted); font-weight: 600; }

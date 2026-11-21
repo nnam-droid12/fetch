@@ -182,6 +182,11 @@ export function Home({
             </button>
           </details>
         )}
+        {a === "available" && (
+          <a className="bench-link" href="#/bench">
+            Measure on-device accuracy on this computer (2 minutes)
+          </a>
+        )}
       </section>
 
       <ol className="steps-how">

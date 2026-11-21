@@ -18,6 +18,7 @@ import { recordMission, updateSettings, useProgress } from "./progress/store";
 import { startSync } from "./progress/sync";
 import { router, Router } from "./ai/router";
 import { PointLearn } from "./ui/PointLearn";
+import { Bench } from "./ui/Bench";
 
 type Screen =
   | { name: "home" }
@@ -57,6 +58,14 @@ export function App() {
   }, []);
 
   if (route === "#/lab") return <Lab />;
+  if (route === "#/bench")
+    return (
+      <Bench
+        onExit={() => {
+          location.hash = "";
+        }}
+      />
+    );
   if (!progress.settings.onboarded) return <Onboarding onDone={() => setScreen({ name: "home" })} />;
 
   const home = () => setScreen({ name: "home" });

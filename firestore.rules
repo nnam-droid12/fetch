@@ -106,6 +106,28 @@ service cloud.firestore {
       allow delete: if signedIn() && request.auth.uid == resource.data.host;
     }
 
+    // benchmarks/{id}: anonymous, aggregated results of the on-device benchmark page. Numbers only:
+    // no images, no individual answers. Create-only; nobody reads them from the app.
+    match /benchmarks/{id} {
+      function engine(m) {
+        return m is map && m.keys().hasOnly(['n', 'correct', 'falseDone', 'failed', 'medianMs'])
+          && m.n is int && m.n >= 0 && m.n <= 32
+          && m.correct is int && m.correct >= 0 && m.correct <= m.n
+          && m.falseDone is int && m.falseDone >= 0 && m.falseDone <= m.n
+          && m.failed is int && m.failed >= 0 && m.failed <= m.n
+          && m.medianMs is int && m.medianMs >= 0 && m.medianMs <= 120000;
+      }
+      allow create: if signedIn()
+        && onlyKeys(['uid', 'createdAt', 'app', 'chrome', 'availability', 'device', 'cloud'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && str(request.resource.data.app, 20)
+        && request.resource.data.chrome is int && request.resource.data.chrome >= 0 && request.resource.data.chrome <= 999
+        && request.resource.data.availability in ['available', 'downloadable', 'downloading', 'unavailable', 'no-api']
+        && engine(request.resource.data.device) && engine(request.resource.data.cloud);
+      allow read, update, delete: if false;
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

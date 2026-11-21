@@ -167,3 +167,36 @@ describe("rooms/{code} (co-op)", () => {
     await assertSucceeds(deleteDoc(doc(alice(), "rooms/AB12C")));
   });
 });
+
+describe("benchmarks/{id} (anonymous on-device benchmark results)", () => {
+  const eng = (o: Record<string, unknown> = {}) => ({ n: 8, correct: 7, falseDone: 1, failed: 0, medianMs: 900, ...o });
+  const bench = (o: Record<string, unknown> = {}) => ({
+    uid: "alice",
+    createdAt: serverTimestamp(),
+    app: "web",
+    chrome: 157,
+    availability: "available",
+    device: eng(),
+    cloud: eng({ medianMs: 2600 }),
+    ...o,
+  });
+
+  it("a signed-in user can share well-formed numbers, once, as themselves", async () => {
+    await assertSucceeds(setDoc(doc(alice(), "benchmarks/b1"), bench()));
+    await assertFails(setDoc(doc(bob(), "benchmarks/b2"), bench())); // uid isn't bob
+    await assertFails(setDoc(doc(anon(), "benchmarks/b3"), bench()));
+  });
+  it("nobody can read, change or delete results from the app", async () => {
+    await assertSucceeds(setDoc(doc(alice(), "benchmarks/b1"), bench()));
+    await assertFails(getDoc(doc(alice(), "benchmarks/b1")));
+    await assertFails(updateDoc(doc(alice(), "benchmarks/b1"), { app: "x" }));
+    await assertFails(deleteDoc(doc(alice(), "benchmarks/b1")));
+  });
+  it("rejects images, extra fields and impossible numbers", async () => {
+    await assertFails(setDoc(doc(alice(), "benchmarks/b1"), bench({ frame: "data:image/jpeg;base64,..." })));
+    await assertFails(setDoc(doc(alice(), "benchmarks/b2"), bench({ device: eng({ correct: 9 }) })));
+    await assertFails(setDoc(doc(alice(), "benchmarks/b3"), bench({ device: eng({ answers: [true] }) })));
+    await assertFails(setDoc(doc(alice(), "benchmarks/b4"), bench({ availability: "fast" })));
+  });
+});
+
