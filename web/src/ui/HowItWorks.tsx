@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { InferenceSource } from "firebase/ai";
 import { router, Router, type CallLog } from "../ai/router";
 import { latestDecisions, onDecisions } from "../ai/situation";
+import { FEATURES, MODE_SHORT } from "../ai/features";
 
 const MODE_LABEL: Record<string, string> = {
   prefer_on_device: "on-device first",
@@ -54,6 +55,22 @@ export function HowItWorks({ onClose }: { onClose: () => void }) {
           <dd>{(s.imageBytesToCloud / 1024).toFixed(1)} KB</dd>
         </div>
       </dl>
+      <details className="how-features">
+        <summary>Every AI feature and where it runs</summary>
+        <table>
+          <tbody>
+            {FEATURES.map((f) => (
+              <tr key={f.name}>
+                <td>
+                  {f.name}
+                  <span className="why">{f.why}</span>
+                </td>
+                <td className={`mode ${f.mode}`}>{MODE_SHORT[f.mode]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
       <h3>Hybrid policy (live)</h3>
       <ul className="how-policy">
         {decisions.map(([stage, d]) => (
