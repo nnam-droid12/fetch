@@ -151,6 +151,25 @@ export function Home({
             {device.progress !== undefined ? `Downloading ${Math.round(device.progress * 100)}%` : "Download"}
           </button>
         )}
+        {(a === "no-api" || a === "unavailable") && (
+          <details className="device-help">
+            <summary>Turn on on-device AI (Gemini Nano 4)</summary>
+            <ol>
+              <li>Use Chrome on a desktop or laptop computer.</li>
+              <li>
+                Open <code>chrome://flags</code>, search for <b>Gemma 4 for Built-in AI</b>, set it to <b>Enabled</b>, and relaunch Chrome.
+              </li>
+              <li>
+                Your computer needs either a graphics card with more than 4 GB of memory, or 16 GB of RAM and at least 4 CPU cores. Chrome downloads
+                the model once.
+              </li>
+            </ol>
+            <p className="small">Everything still works without it: camera checks run in the cloud (slower, and each checked frame leaves this device).</p>
+            <button className="ghost" onClick={() => void device.recheck()}>
+              Check again
+            </button>
+          </details>
+        )}
       </section>
 
       <ol className="steps-how">

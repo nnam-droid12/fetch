@@ -9,6 +9,8 @@ export interface DeviceStatus {
   progress?: number;
   /** Must be called from a click (Chrome needs user activation to download). */
   prepare: () => Promise<void>;
+  /** Ask Chrome again (after the player changed a flag or the download finished elsewhere). */
+  recheck: () => Promise<void>;
 }
 
 export const deviceLabel: Record<DeviceAvailability, string> = {
@@ -43,5 +45,10 @@ export function useDevice(): DeviceStatus {
     setAvailability(await deviceModelAvailability());
   }, []);
 
-  return { availability, progress, prepare };
+  const recheck = useCallback(async () => {
+    setAvailability(undefined);
+    setAvailability(await deviceModelAvailability());
+  }, []);
+
+  return { availability, progress, prepare, recheck };
 }
