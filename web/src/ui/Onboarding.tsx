@@ -19,10 +19,11 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   const [page, setPage] = useState(0);
   const [language, setLanguage] = useState<Language>("es");
   const [understood, setUnderstood] = useState<Record<Level, boolean>>({ A1: false, A2: false, B1: false });
+  const [privateCamera, setPrivateCamera] = useState(false);
   const level: Level = understood.B1 && understood.A2 ? "B1" : understood.A2 ? "A2" : "A1";
 
   const finish = () => {
-    updateSettings({ onboarded: true, language, level });
+    updateSettings({ onboarded: true, language, level, privateCamera });
     onDone();
   };
 
@@ -105,6 +106,12 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
               <b>Proof frames</b> on your scorecard stay on this device. Turn them off in Settings.
             </li>
           </ul>
+          <label className="private-choice">
+            <input type="checkbox" checked={privateCamera} onChange={(e) => setPrivateCamera(e.target.checked)} />
+            <span>
+              <b>Never send camera frames to the cloud.</b> Checks run only on this device. Without on-device AI, you confirm each step yourself.
+            </span>
+          </label>
           <button className="cta" onClick={finish}>
             Allow camera when asked — let's play
           </button>

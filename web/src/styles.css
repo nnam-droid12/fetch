@@ -341,7 +341,7 @@ a.ghost { text-decoration: none; display: inline-flex; align-items: center; }
 .speakback .verdict.no { color: var(--amber); font-weight: 700; }
 .speakback .better b { color: var(--paper); font-size: 1.1rem; }
 .speakback .speech-where { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.speakback button.link { background: none; border: 0; color: var(--amber); text-decoration: underline; font: inherit; cursor: pointer; padding: 8px 0; min-height: 44px; }
+button.link { background: none; border: 0; color: var(--amber); text-decoration: underline; font: inherit; cursor: pointer; padding: 8px 0; min-height: 44px; }
 .spoken-line { font-size: 1.05rem; }
 @keyframes rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .speakback { animation: none; } }
@@ -349,3 +349,5 @@ a.ghost { text-decoration: none; display: inline-flex; align-items: center; }
 .device-help summary { cursor: pointer; color: var(--amber); padding: 8px 0; min-height: 44px; display: flex; align-items: center; }
 .device-help ol { margin: 6px 0 8px 18px; padding: 0; line-height: 1.5; color: var(--paper); }
 .device-help code { background: var(--ink-3); padding: 1px 6px; border-radius: 6px; }
+.private-choice { display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 18px; padding: 14px; border-radius: 14px; background: var(--ink-2); cursor: pointer; line-height: 1.45; }
+.private-choice input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--mint); flex: none; }

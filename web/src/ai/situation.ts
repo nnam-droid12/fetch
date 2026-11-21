@@ -1,5 +1,6 @@
 import { cloudQuotaExhausted, decide, type Decision, type DeviceModel, type Situation, type Stage } from "./policy";
 import { cfg } from "../config";
+import { getProgress } from "../progress/store";
 
 /**
  * The live situation the hybrid policy decides from, and the latest decision per stage (shown in the
@@ -24,6 +25,7 @@ export function situation(): Situation {
     device,
     deviceDistrusted: distrusted,
     cloudQuotaExhausted: cloudQuotaExhausted(),
+    privateCamera: !!getProgress().settings.privateCamera,
   };
 }
 

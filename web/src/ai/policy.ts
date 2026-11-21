@@ -14,6 +14,7 @@ export type Stage =
   | "feedback" // a short "not yet" nudge in the target language
   | "speak_check" // co-op: did the player say the right thing?
   | "speak_back" // solo: the player says what they just did; judge meaning, suggest a natural version
+  | "debrief" // scorecard: a short personal debrief after the mission (quality first: cloud, Nano offline)
   | "mission_write"; // write a mission (cloud template online; on-device offline)
 
 export type DeviceModel = "available" | "downloadable" | "downloading" | "unavailable" | "no-api";
@@ -25,7 +26,12 @@ export interface Situation {
   deviceDistrusted: boolean;
   /** The cloud reported quota exhaustion recently (429 / RESOURCE_EXHAUSTED). */
   cloudQuotaExhausted: boolean;
+  /** Private camera mode: camera frames never leave the device (ONLY_ON_DEVICE or no check at all). */
+  privateCamera?: boolean;
 }
+
+/** Stages that send a camera frame. */
+export const CAMERA_STAGES: readonly Stage[] = ["frame_check", "tie_break"];
 
 /** "template" = the cloud server prompt template; "skip" = don't call any model, use the code path. */
 export type Decision = { mode: InferenceMode | "template" | "skip"; reason: string };
@@ -34,6 +40,15 @@ const deviceReady = (s: Situation) => s.device === "available" && !s.deviceDistr
 const cloudReady = (s: Situation) => s.online && !s.cloudQuotaExhausted;
 
 export function decide(stage: Stage, s: Situation, override?: string): Decision {
+  // The player's privacy choice beats everything, including Remote Config overrides.
+  if (s.privateCamera && CAMERA_STAGES.includes(stage)) {
+    if (stage === "frame_check" && deviceReady(s))
+      return { mode: InferenceMode.ONLY_ON_DEVICE, reason: "private camera mode: frames are checked on this device and never leave it" };
+    return {
+      mode: "skip",
+      reason: stage === "tie_break" ? "private camera mode: no cloud double-check" : "private camera mode is on and this device has no on-device AI, so nothing checks the camera",
+    };
+  }
   if (override && override !== "auto") {
     const m = Object.values(InferenceMode).find((x) => x === override);
     if (m) return { mode: m, reason: `Remote Config override (${override})` };
@@ -63,6 +78,13 @@ export function decide(stage: Stage, s: Situation, override?: string): Decision 
       if (deviceReady(s)) return { mode: InferenceMode.PREFER_ON_DEVICE, reason: "text-only check on the device" };
       if (cloudReady(s)) return { mode: InferenceMode.ONLY_IN_CLOUD, reason: "no on-device model: cloud" };
       return { mode: "skip", reason: "no model available: decide on the word match alone" };
+
+    case "debrief":
+      // Quality matters more than speed here, and it's text about words, not camera or voice: prefer the
+      // cloud, and let Gemini Nano write it offline.
+      if (cloudReady(s)) return { mode: InferenceMode.PREFER_IN_CLOUD, reason: "a better-written debrief from the cloud; Gemini Nano if the network drops" };
+      if (deviceReady(s)) return { mode: InferenceMode.ONLY_ON_DEVICE, reason: `${s.online ? "cloud quota used up" : "offline"}: Gemini Nano writes the debrief` };
+      return { mode: "skip", reason: "no model available: the scorecard shows your words without a debrief" };
 
     case "mission_write":
       if (cloudReady(s)) return { mode: "template", reason: "online: the cloud prompt template writes the best missions" };

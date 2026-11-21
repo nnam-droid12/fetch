@@ -38,6 +38,17 @@ describe("hybrid policy — other stages", () => {
     expect(decide("mission_write", s({ cloudQuotaExhausted: true })).mode).toBe(InferenceMode.ONLY_ON_DEVICE);
     expect(decide("mission_write", s({ online: false, device: "no-api" })).mode).toBe("skip");
   });
+  it("debrief prefers the cloud for quality, Nano offline, nothing otherwise", () => {
+    expect(decide("debrief", base).mode).toBe(InferenceMode.PREFER_IN_CLOUD);
+    expect(decide("debrief", s({ online: false })).mode).toBe(InferenceMode.ONLY_ON_DEVICE);
+    expect(decide("debrief", s({ online: false, device: "no-api" })).mode).toBe("skip");
+  });
+  it("private camera mode: on-device only, no cloud double-check", () => {
+    expect(decide("frame_check", s({ privateCamera: true })).mode).toBe(InferenceMode.ONLY_ON_DEVICE);
+    expect(decide("frame_check", s({ privateCamera: true, device: "unavailable" })).mode).toBe("skip");
+    expect(decide("tie_break", s({ privateCamera: true })).mode).toBe("skip");
+    expect(decide("speak_check", s({ privateCamera: true })).mode).toBe(InferenceMode.PREFER_ON_DEVICE); // not a camera stage
+  });
   it("speaking check: device, then cloud, then the word match alone", () => {
     expect(decide("speak_check", base).mode).toBe(InferenceMode.PREFER_ON_DEVICE);
     expect(decide("speak_check", s({ device: "unavailable" })).mode).toBe(InferenceMode.ONLY_IN_CLOUD);
@@ -46,16 +57,28 @@ describe("hybrid policy — other stages", () => {
 });
 
 describe("hybrid policy — properties over every situation", () => {
-  const stages: Stage[] = ["frame_check", "tie_break", "feedback", "speak_check", "speak_back", "mission_write"];
+  const stages: Stage[] = ["frame_check", "tie_break", "feedback", "speak_check", "speak_back", "debrief", "mission_write"];
   const devices: DeviceModel[] = ["available", "downloadable", "downloading", "unavailable", "no-api"];
   const all: Situation[] = devices.flatMap((device) =>
-    [true, false].flatMap((online) => [true, false].flatMap((deviceDistrusted) => [true, false].map((cloudQuotaExhausted) => ({ online, device, deviceDistrusted, cloudQuotaExhausted })))),
+    [true, false].flatMap((online) =>
+      [true, false].flatMap((deviceDistrusted) =>
+        [true, false].flatMap((cloudQuotaExhausted) => [true, false].map((privateCamera) => ({ online, device, deviceDistrusted, cloudQuotaExhausted, privateCamera }))),
+      ),
+    ),
   );
+
+  it("private camera mode never sends a frame to the cloud, whatever the situation or override", () => {
+    for (const st of ["frame_check", "tie_break"] as Stage[])
+      for (const x of all.filter((a) => a.privateCamera))
+        for (const o of [undefined, "only_in_cloud", "prefer_in_cloud", "prefer_on_device"]) {
+          expect([InferenceMode.ONLY_ON_DEVICE, "skip"]).toContain(decide(st, x, o).mode);
+        }
+  });
 
   it("never asks the cloud when offline or out of quota", () => {
     for (const st of stages) for (const x of all.filter((a) => !a.online || a.cloudQuotaExhausted)) {
       const m = decide(st, x).mode;
-      expect([InferenceMode.ONLY_IN_CLOUD, "template"]).not.toContain(m);
+      expect([InferenceMode.ONLY_IN_CLOUD, InferenceMode.PREFER_IN_CLOUD, "template"]).not.toContain(m);
     }
   });
   it("never relies on the device unless Nano is ready and trusted", () => {

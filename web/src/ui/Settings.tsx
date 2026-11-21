@@ -44,6 +44,14 @@ export function Settings({ onBack }: { onBack: () => void }) {
 
       <section className="setting-row">
         <label>
+          <input type="checkbox" checked={!!settings.privateCamera} onChange={(e) => updateSettings({ privateCamera: e.target.checked })} />
+          Private camera mode: camera frames are checked only on this device and never sent to the cloud (needs on-device AI; without it you
+          confirm each step yourself)
+        </label>
+      </section>
+
+      <section className="setting-row">
+        <label>
           <input type="checkbox" checked={settings.speakBack !== false} onChange={(e) => updateSettings({ speakBack: e.target.checked })} />
           Speaking practice: after some steps, say what you did (your voice is turned into text on this device where Chrome supports it)
         </label>

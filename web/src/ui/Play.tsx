@@ -219,10 +219,11 @@ export function Play({
   }, [mission.id]);
 
   const onPass = useCallback(
-    (jpeg: string) => {
+    (jpeg: string, selfReported = false) => {
       if (!step) return;
-      if (proofFrames) proof.current.push({ stepId: step.id, jpeg });
-      const outcome = stepOutcome(help);
+      if (proofFrames && jpeg) proof.current.push({ stepId: step.id, jpeg });
+      // A step nobody could check counts as "shaky" at best: it was never proven by the camera.
+      const outcome = selfReported ? (stepOutcome(help) === "missed" ? "missed" : "shaky") : stepOutcome(help);
       points.current += POINTS[outcome];
       words.current.push(...step.new_words.map((lemma) => ({ lemma, outcome, gloss: step.line_en })));
       setPhase("success");
@@ -453,7 +454,14 @@ export function Play({
           </span>
         )}
         {checker.deviceDistrusted && <span className="nudge">On-device AI gave unusable answers — checking in the cloud instead.</span>}
-        {checker.paused && <span className="nudge">Paused: {checker.paused}.</span>}
+        {checker.paused && phase === "acting" && (
+          <span className="nudge">
+            Paused: {checker.paused}.{" "}
+            <button className="link" onClick={() => onPass("", true)}>
+              I did it (not checked)
+            </button>
+          </span>
+        )}
         {checker.lastLog?.error && /app.?check/i.test(checker.lastLog.error) && (
           <span className="nudge">
             This browser couldn't be verified (App Check), so cloud checks are paused. Try reloading, or another browser.

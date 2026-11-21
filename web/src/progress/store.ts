@@ -17,6 +17,8 @@ export interface Settings {
   proofFrames: boolean;
   /** Ask "what did you do?" after some steps (speaking practice). On unless turned off. */
   speakBack?: boolean;
+  /** Private camera mode: camera frames are only ever checked on this device (never in the cloud). */
+  privateCamera?: boolean;
   /** Seated mode: missions only use things within arm's reach and seated gestures. */
   seated?: boolean;
   /** Record the next mission (camera video + model decisions) as a Replay-mode session. */
