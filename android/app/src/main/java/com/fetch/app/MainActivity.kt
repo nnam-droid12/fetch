@@ -31,6 +31,7 @@ import com.fetch.app.ui.HomeScreen
 import com.fetch.app.ui.MissionResult
 import com.fetch.app.ui.Palette
 import com.fetch.app.ui.PlayScreen
+import com.fetch.app.ui.PointLearnScreen
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import kotlinx.coroutines.tasks.await
@@ -55,6 +56,7 @@ private sealed interface Screen {
     data class Play(val mission: Mission, val run: Long = System.nanoTime()) : Screen
     data class Complete(val mission: Mission, val result: MissionResult) : Screen
     data object Coop : Screen
+    data object Learn : Screen
 }
 
 @Composable
@@ -101,8 +103,10 @@ private fun FetchRoot() {
             { askCamera.launch(Manifest.permission.CAMERA) },
             privateCamera = privateCamera,
             onPrivateCamera = { privateCamera = it; Live.privateCamera = it },
+            onLearn = { screen = Screen.Learn },
         ) { screen = Screen.Coop }
         Screen.Coop -> CoopScreen(missions, onDeviceReady, router) { screen = Screen.Home }
+        Screen.Learn -> PointLearnScreen(router) { screen = Screen.Home }
         is Screen.Play -> PlayScreen(
             mission = s.mission,
             router = router,

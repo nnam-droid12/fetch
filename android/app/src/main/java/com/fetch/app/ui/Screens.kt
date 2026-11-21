@@ -75,6 +75,7 @@ fun HomeScreen(
     onAskCamera: () -> Unit,
     privateCamera: Boolean,
     onPrivateCamera: (Boolean) -> Unit,
+    onLearn: () -> Unit,
     onCoop: () -> Unit,
 ) {
     Column(
@@ -117,6 +118,14 @@ fun HomeScreen(
                 )
                 if (hasCamera) Cta(if (i == 0) "Play the demo mission" else "Play", { onPlay(m) }) else Cta("Allow camera", onAskCamera)
             }
+        }
+        Column(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Palette.Ink2).padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text("ANY OBJECT · ONE MINUTE", color = Palette.Amber, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text("Point and learn: hold it up, hear its name, then use it", color = Palette.Paper, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            if (hasCamera) Cta("Point and learn", onLearn) else Cta("Allow camera", onAskCamera)
         }
         Column(
             Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Palette.Ink2).padding(18.dp),
