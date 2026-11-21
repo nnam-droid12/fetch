@@ -40,6 +40,7 @@ export const STAGE_LABEL: Record<string, string> = {
   voice_normal: "Voices",
   voice_simple: "Slow voices",
   speech: "Your voice (speech to text)",
+  debrief: "Coach's debrief",
 };
 
 const CAMERA_STAGES = new Set(["frame_check", "tie_break", "name_object"]);

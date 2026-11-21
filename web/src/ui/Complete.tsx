@@ -3,6 +3,9 @@ import { router, type CallLog } from "../ai/router";
 import { buildReceipt, formatBytes, STAGE_LABEL } from "../ai/receipt";
 import { cfg } from "../config";
 import { speechUsesSince } from "../coop/speech";
+import { writeDebrief, type Debrief } from "../ai/debrief";
+import { InferenceSource } from "firebase/ai";
+import type { Language, Level } from "../mission/level";
 import type { Mission } from "../mission/types";
 import type { MissionResult } from "./Play";
 import { useProgress } from "../progress/store";
@@ -31,6 +34,16 @@ export function Complete({
   const shaky = by("shaky");
   const missed = by("missed");
   const days = streak(progress.playDays, localDay(new Date()));
+  const [debrief, setDebrief] = useState<{ d?: Debrief; where?: string; loading: boolean }>({ loading: true });
+  useEffect(() => {
+    let live = true;
+    void writeDebrief({ title: mission.title, language: mission.language as Language, level: (mission.level as Level) ?? "A1", words: result.words }).then((r) => {
+      if (live) setDebrief({ d: r.debrief, where: r.log?.ranOn, loading: false });
+    });
+    return () => {
+      live = false;
+    };
+  }, [mission, result.words]);
 
   return (
     <main className="complete">
@@ -47,6 +60,31 @@ export function Complete({
         <p className="spoken-line">
           🎤 You said what you did <b>{result.spoken.understood}</b> of {result.spoken.asked} time{result.spoken.asked > 1 ? "s" : ""} (+{result.spoken.understood} points)
         </p>
+      )}
+
+      {(debrief.loading || debrief.d) && (
+        <section className="debrief" aria-label="Coach's debrief" aria-busy={debrief.loading}>
+          <h2>
+            Coach&apos;s debrief{" "}
+            {debrief.where && (
+              <span className={`badge ${debrief.where === InferenceSource.ON_DEVICE ? "device" : "cloud"}`}>
+                {debrief.where === InferenceSource.ON_DEVICE ? "ON-DEVICE" : "CLOUD"}
+              </span>
+            )}
+          </h2>
+          {debrief.loading && <p className="small">Writing your debrief…</p>}
+          {debrief.d && (
+            <>
+              <p>{debrief.d.summary}</p>
+              {debrief.d.practice && (
+                <p className="practice">
+                  <b lang={mission.language}>{debrief.d.practice.line}</b>
+                  <span className="small"> — {debrief.d.practice.en}</span>
+                </p>
+              )}
+            </>
+          )}
+        </section>
       )}
 
       <section aria-label="Words" className="word-groups">

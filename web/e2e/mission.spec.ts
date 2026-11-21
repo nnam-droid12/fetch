@@ -8,10 +8,19 @@ import mission from "../../shared/missions/demo-heist-es.json" with { type: "jso
  */
 const DONE = JSON.stringify({ done: true, confidence: 0.95, seen: "test frame", problem: "" });
 
+const DEBRIEF = JSON.stringify({
+  summary: "You understood almost every instruction straight away.",
+  practice: "Pon las llaves en la mesa.",
+  practice_en: "Put the keys on the table.",
+  focus: ["llaves"],
+});
+
 async function fakeModel(route: Route) {
+  // The debrief prompt gets a debrief; everything else is a camera check that says "done".
+  const text = /finished a listening mission/.test(route.request().postData() ?? "") ? DEBRIEF : DONE;
   await route.fulfill({
     contentType: "application/json",
-    body: JSON.stringify({ candidates: [{ content: { role: "model", parts: [{ text: DONE }] }, finishReason: "STOP" }] }),
+    body: JSON.stringify({ candidates: [{ content: { role: "model", parts: [{ text }] }, finishReason: "STOP" }] }),
   });
 }
 
@@ -41,6 +50,10 @@ test("a player completes the demo mission", async ({ page }) => {
   // Five steps, each needs 2 agreeing checks; cloud cadence is 3 s, voice lines are ~3 s each.
   await expect(page.getByRole("heading", { name: "Misión cumplida." })).toBeVisible({ timeout: 150_000 });
   await expect(page.locator(".proof img")).toHaveCount(mission.steps.length);
+  // Coach's debrief (PREFER_IN_CLOUD), verified in code before it is shown.
+  const debrief = page.getByRole("region", { name: "Coach's debrief" });
+  await expect(debrief.getByText("Pon las llaves en la mesa.")).toBeVisible({ timeout: 30_000 });
+  await expect(debrief.getByText("CLOUD")).toBeVisible();
   // The privacy receipt lists where every model call ran during this mission.
   const receipt = page.getByRole("region", { name: "What left your device" });
   await expect(receipt).toBeVisible();
