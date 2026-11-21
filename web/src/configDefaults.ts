@@ -19,4 +19,5 @@ export const DEFAULTS = {
   daily_mission_cap: 5,
   policy_overrides: "{}",
   speak_back_every: 3,
+  device_slow_ms: 8000,
 } as const;

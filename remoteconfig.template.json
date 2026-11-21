@@ -104,6 +104,13 @@
       },
       "description": "Ask 'what did you do?' after every Nth step and the last step (0 = off)",
       "valueType": "NUMBER"
+    },
+    "device_slow_ms": {
+      "defaultValue": {
+        "value": "8000"
+      },
+      "description": "If Gemini Nano's measured median latency on a device is above this, interactive stages use the cloud",
+      "valueType": "NUMBER"
     }
   }
 }

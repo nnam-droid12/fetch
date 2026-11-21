@@ -43,7 +43,14 @@ object Live {
         return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
-    fun situation() = Situation(online(), device, distrusted, Policy.cloudQuotaExhausted(), privateCamera)
+    fun situation() = Situation(
+        online(),
+        device,
+        distrusted,
+        Policy.cloudQuotaExhausted(),
+        privateCamera,
+        deviceSlow = (Policy.nanoMedianMs() ?: 0) > Config.long("device_slow_ms"),
+    )
 
     private fun override(stage: Stage): String? = runCatching {
         Json.parseToJsonElement(Config.string("policy_overrides")).jsonObject[stage.id]?.jsonPrimitive?.content

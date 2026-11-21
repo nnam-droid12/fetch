@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { InferenceMode } from "firebase/ai";
-import { cloudQuotaExhausted, decide, isQuotaError, noteQuotaExhausted, type DeviceModel, type Situation, type Stage } from "./policy";
+import { cloudQuotaExhausted, decide, isQuotaError, nanoMedianMs, noteOnDeviceLatency, noteQuotaExhausted, type DeviceModel, type Situation, type Stage } from "./policy";
 
 const base: Situation = { online: true, device: "available", deviceDistrusted: false, cloudQuotaExhausted: false };
 const s = (p: Partial<Situation>): Situation => ({ ...base, ...p });
@@ -42,6 +42,13 @@ describe("hybrid policy — other stages", () => {
     expect(decide("debrief", base).mode).toBe(InferenceMode.PREFER_IN_CLOUD);
     expect(decide("debrief", s({ online: false })).mode).toBe(InferenceMode.ONLY_ON_DEVICE);
     expect(decide("debrief", s({ online: false, device: "no-api" })).mode).toBe("skip");
+  });
+  it("a device measured too slow hands interactive stages to the cloud, keeps background hints on the device", () => {
+    const slow = s({ deviceSlow: true });
+    for (const st of ["frame_check", "name_object", "speak_check", "speak_back"] as Stage[]) expect(decide(st, slow).mode).toBe(InferenceMode.ONLY_IN_CLOUD);
+    expect(decide("feedback", slow).mode).toBe(InferenceMode.ONLY_ON_DEVICE);
+    expect(decide("frame_check", s({ deviceSlow: true, online: false })).mode).toBe(InferenceMode.PREFER_ON_DEVICE); // slow beats nothing
+    expect(decide("frame_check", s({ deviceSlow: true, privateCamera: true })).mode).toBe(InferenceMode.ONLY_ON_DEVICE); // privacy wins
   });
   it("private camera mode: on-device only, no cloud double-check", () => {
     expect(decide("frame_check", s({ privateCamera: true })).mode).toBe(InferenceMode.ONLY_ON_DEVICE);
@@ -94,6 +101,13 @@ describe("hybrid policy — properties over every situation", () => {
     expect(decide("frame_check", base, "only_in_cloud")).toMatchObject({ mode: InferenceMode.ONLY_IN_CLOUD });
     expect(decide("frame_check", base, "auto").mode).toBe(InferenceMode.PREFER_ON_DEVICE);
     expect(decide("frame_check", base, "bogus").mode).toBe(InferenceMode.PREFER_ON_DEVICE);
+  });
+});
+
+describe("measured on-device speed", () => {
+  it("keeps the median of the last five on-device calls", () => {
+    for (const ms of [46755, 64761, 900, 50000, 52000, 48000]) noteOnDeviceLatency(ms);
+    expect(nanoMedianMs()).toBe(50000);
   });
 });
 

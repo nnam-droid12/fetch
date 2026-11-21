@@ -5,6 +5,8 @@ import { useProgress } from "../progress/store";
 import { dueWords, localDay, streak } from "../progress/srs";
 import { Portrait } from "./Portrait";
 import { deviceLabel, type DeviceStatus } from "./useDevice";
+import { nanoMedianMs } from "../ai/policy";
+import { cfg } from "../config";
 
 const PROPS: Record<string, string> = { cup: "a cup", book: "a book", table: "a table", keys: "keys", shoe: "a shoe" };
 
@@ -181,6 +183,12 @@ export function Home({
               Check again
             </button>
           </details>
+        )}
+        {a === "available" && (nanoMedianMs() ?? 0) > cfg("device_slow_ms") && (
+          <span className="small">
+            Measured here: about {Math.round((nanoMedianMs() ?? 0) / 1000)} s per check, so live camera checks use the cloud; hints and private mode stay on
+            the device.
+          </span>
         )}
         {a === "available" && (
           <a className="bench-link" href="#/bench">

@@ -1,5 +1,5 @@
 import { InferenceSource, type InferenceMode } from "firebase/ai";
-import { isQuotaError, noteQuotaExhausted } from "./policy";
+import { isQuotaError, noteOnDeviceLatency, noteQuotaExhausted } from "./policy";
 
 /** Where a call actually ran. "unknown" when the SDK didn't say (e.g. the call failed). */
 export type RanOn = InferenceSource | "unknown";
@@ -74,6 +74,7 @@ export class Router {
       at: Date.now(),
       ...(reason ? { reason } : {}),
     };
+    if (log.ok && log.ranOn === InferenceSource.ON_DEVICE) noteOnDeviceLatency(log.latencyMs);
     this.logs = [log, ...this.logs].slice(0, 200);
     this.listeners.forEach((l) => l(this.logs));
     return { result, log };

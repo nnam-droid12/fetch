@@ -335,6 +335,8 @@ export function Play({
         ? "Your move"
         : "";
   const canShowWords = phase === "acting" && !help.transcript && (plays >= 3 || rung >= 2);
+  // A step that needs an object the player doesn't own can be skipped (counted as not checked).
+  const canSkip = phase === "acting" && rung >= 1 && (step?.objects.length ?? 0) > 0 && !replay;
   const canTranslate = phase === "acting" && !help.translation && rung >= 3;
 
   return (
@@ -411,7 +413,7 @@ export function Play({
                 {help.slowPlayed ? "That was the slow version. Listen again with ↻." : "Listening game — no subtitles yet."}
               </p>
             )}
-            {(canShowWords || canTranslate) && (
+            {(canShowWords || canTranslate || canSkip) && (
               <div className="help-buttons">
                 {canShowWords && (
                   <button className="ghost" onClick={() => setHelp((h) => ({ ...h, transcript: true }))}>
@@ -421,6 +423,11 @@ export function Play({
                 {canTranslate && (
                   <button className="ghost" onClick={() => setHelp((h) => ({ ...h, transcript: true, translation: true }))}>
                     Show English <span className="cost">word marked missed</span>
+                  </button>
+                )}
+                {canSkip && (
+                  <button className="ghost" onClick={() => onPass("", true)}>
+                    I don&apos;t have this — skip <span className="cost">not checked</span>
                   </button>
                 )}
               </div>

@@ -36,11 +36,15 @@ data class Situation(
     val deviceDistrusted: Boolean,
     val cloudQuotaExhausted: Boolean,
     val privateCamera: Boolean = false,
+    /** Gemini Nano works here but was measured too slow for interactive use (Remote Config device_slow_ms). */
+    val deviceSlow: Boolean = false,
 )
 
 data class Decision(val mode: Mode, val reason: String)
 
 private val CAMERA_STAGES = setOf(Stage.FRAME_CHECK, Stage.TIE_BREAK, Stage.NAME_OBJECT)
+/** Stages where the player waits for the answer; a measured-slow device hands these to the cloud. */
+private val INTERACTIVE = setOf(Stage.FRAME_CHECK, Stage.NAME_OBJECT, Stage.SPEAK_CHECK, Stage.SPEAK_BACK)
 
 object Policy {
     private fun deviceReady(s: Situation) = s.device == DeviceModel.AVAILABLE && !s.deviceDistrusted
@@ -57,6 +61,9 @@ object Policy {
         }
         if (override != null && override != "auto") {
             Mode.entries.firstOrNull { it.id == override && it != Mode.TEMPLATE && it != Mode.SKIP }?.let { return Decision(it, "Remote Config override ($override)") }
+        }
+        if (s.deviceSlow && deviceReady(s) && cloudReady(s) && stage in INTERACTIVE) {
+            return Decision(Mode.ONLY_IN_CLOUD, "Gemini Nano was measured too slow on this device for live play: the cloud answers while you wait")
         }
         return when (stage) {
             Stage.FRAME_CHECK, Stage.NAME_OBJECT -> when {
@@ -107,5 +114,13 @@ object Policy {
     fun resetQuotaBackoff() {
         quotaUntil = 0
     }
+    /** Measured speed of Gemini Nano here: median of the last five on-device calls. */
+    private val recent = ArrayDeque<Long>()
+    @Synchronized fun noteOnDeviceLatency(ms: Long) {
+        recent.addLast(ms)
+        while (recent.size > 5) recent.removeFirst()
+    }
+    @Synchronized fun nanoMedianMs(): Long? = recent.sorted().let { if (it.isEmpty()) null else it[it.size / 2] }
+
     fun isQuotaError(error: String?) = error != null && Regex("""\b429\b|RESOURCE_EXHAUSTED|quota""", RegexOption.IGNORE_CASE).containsMatchIn(error)
 }

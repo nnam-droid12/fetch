@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { InferenceSource } from "firebase/ai";
 import { router, Router, type CallLog } from "../ai/router";
 import { latestDecisions, onDecisions } from "../ai/situation";
+import { nanoMedianMs } from "../ai/policy";
+import { cfg } from "../config";
 import { FEATURES, MODE_SHORT } from "../ai/features";
 
 const MODE_LABEL: Record<string, string> = {
@@ -29,6 +31,12 @@ export function HowItWorks({ onClose }: { onClose: () => void }) {
           ✕
         </button>
       </div>
+      {nanoMedianMs() !== undefined && (
+        <p className="how-speed">
+          Gemini Nano on this device: about {((nanoMedianMs() ?? 0) / 1000).toFixed(1)} s per call
+          {(nanoMedianMs() ?? 0) > cfg("device_slow_ms") ? " — too slow for live play, so the cloud answers while you wait; hints stay on the device." : "."}
+        </p>
+      )}
       <p className="how-lede">
         The mission was written and voiced once, in the cloud. Watching you happens frame by frame — on this device
         when it can.

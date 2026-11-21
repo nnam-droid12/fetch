@@ -30,7 +30,12 @@ export interface Situation {
   cloudQuotaExhausted: boolean;
   /** Private camera mode: camera frames never leave the device (ONLY_ON_DEVICE or no check at all). */
   privateCamera?: boolean;
+  /** Gemini Nano works here but was measured too slow for interactive use (Remote Config device_slow_ms). */
+  deviceSlow?: boolean;
 }
+
+/** Stages where the player waits for the answer; a measured-slow device hands these to the cloud. */
+const INTERACTIVE: readonly Stage[] = ["frame_check", "name_object", "speak_check", "speak_back"];
 
 /** Stages that send a camera frame. */
 export const CAMERA_STAGES: readonly Stage[] = ["frame_check", "tie_break", "name_object"];
@@ -54,6 +59,9 @@ export function decide(stage: Stage, s: Situation, override?: string): Decision 
   if (override && override !== "auto") {
     const m = Object.values(InferenceMode).find((x) => x === override);
     if (m) return { mode: m, reason: `Remote Config override (${override})` };
+  }
+  if (s.deviceSlow && deviceReady(s) && cloudReady(s) && INTERACTIVE.includes(stage)) {
+    return { mode: InferenceMode.ONLY_IN_CLOUD, reason: "Gemini Nano was measured too slow on this device for live play: the cloud answers while you wait" };
   }
   switch (stage) {
     case "frame_check":
@@ -113,3 +121,29 @@ export const resetQuotaBackoff = () => {
   quotaUntil = 0;
 };
 export const isQuotaError = (error = "") => /\b429\b|RESOURCE_EXHAUSTED|quota/i.test(error);
+
+/**
+ * Measured speed of Gemini Nano on this device: the median of the last on-device calls, remembered
+ * between visits (localStorage), so a slow CPU-only machine hands interactive stages to the cloud.
+ */
+const SPEED_KEY = "fetch.nanoSpeed.v1";
+let recent: number[] = (() => {
+  try {
+    return (JSON.parse(localStorage.getItem(SPEED_KEY) ?? "{}") as { recent?: number[] }).recent ?? [];
+  } catch {
+    return [];
+  }
+})();
+export function noteOnDeviceLatency(ms: number) {
+  recent = [...recent, ms].slice(-5);
+  try {
+    localStorage.setItem(SPEED_KEY, JSON.stringify({ recent, at: Date.now() }));
+  } catch {
+    /* private window: keep it in memory */
+  }
+}
+export function nanoMedianMs(): number | undefined {
+  if (!recent.length) return undefined;
+  const s = [...recent].sort((a, b) => a - b);
+  return s[Math.floor(s.length / 2)];
+}

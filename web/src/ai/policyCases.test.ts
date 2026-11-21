@@ -18,10 +18,11 @@ function cases() {
       for (const online of [true, false])
         for (const deviceDistrusted of [true, false])
           for (const cloudQuotaExhausted of [true, false])
-            for (const privateCamera of [true, false]) {
-              const situation = { online, device, deviceDistrusted, cloudQuotaExhausted, privateCamera };
-              out.push({ stage, situation, mode: decide(stage, situation).mode });
-            }
+            for (const privateCamera of [true, false])
+              for (const deviceSlow of [true, false]) {
+                const situation = { online, device, deviceDistrusted, cloudQuotaExhausted, privateCamera, deviceSlow };
+                out.push({ stage, situation, mode: decide(stage, situation).mode });
+              }
   return out;
 }
 

@@ -15,7 +15,7 @@ class PolicyTest {
     /** Same decisions as the web policy, for every stage × situation (shared/policy-cases.json). */
     @Test fun matchesTheWebPolicyCaseForCase() {
         val cases = Json.parseToJsonElement(File("../../shared/policy-cases.json").readText()).jsonArray
-        assertEquals(720, cases.size)
+        assertEquals(1440, cases.size)
         for (c in cases) {
             val o = c.jsonObject
             val s = o["situation"]!!.jsonObject
@@ -25,6 +25,7 @@ class PolicyTest {
                 deviceDistrusted = s["deviceDistrusted"]!!.jsonPrimitive.boolean,
                 cloudQuotaExhausted = s["cloudQuotaExhausted"]!!.jsonPrimitive.boolean,
                 privateCamera = s["privateCamera"]!!.jsonPrimitive.boolean,
+                deviceSlow = s["deviceSlow"]!!.jsonPrimitive.boolean,
             )
             val stage = Stage.entries.first { it.id == o["stage"]!!.jsonPrimitive.content }
             assertEquals("$stage $situation", o["mode"]!!.jsonPrimitive.content, Policy.decide(stage, situation).mode.id)
@@ -37,6 +38,11 @@ class PolicyTest {
             assertEquals(Mode.SKIP, Policy.decide(stage, s, override = "only_in_cloud").mode)
         }
         assertEquals(Mode.ONLY_ON_DEVICE, Policy.decide(Stage.FRAME_CHECK, s.copy(device = DeviceModel.AVAILABLE), override = "only_in_cloud").mode)
+    }
+
+    @Test fun measuredSpeedIsTheMedianOfTheLastFive() {
+        listOf(46755L, 64761L, 900L, 50000L, 52000L, 48000L).forEach(Policy::noteOnDeviceLatency)
+        assertEquals(50000L, Policy.nanoMedianMs())
     }
 
     @Test fun overridesAndQuotaBackoff() {

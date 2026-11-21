@@ -1,4 +1,4 @@
-import { cloudQuotaExhausted, decide, type Decision, type DeviceModel, type Situation, type Stage } from "./policy";
+import { cloudQuotaExhausted, nanoMedianMs, decide, type Decision, type DeviceModel, type Situation, type Stage } from "./policy";
 import { cfg } from "../config";
 import { getProgress } from "../progress/store";
 
@@ -8,6 +8,7 @@ import { getProgress } from "../progress/store";
  */
 let device: DeviceModel = "no-api";
 let distrusted = false;
+
 const latest = new Map<Stage, Decision & { at: number }>();
 const listeners = new Set<() => void>();
 
@@ -26,6 +27,7 @@ export function situation(): Situation {
     deviceDistrusted: distrusted,
     cloudQuotaExhausted: cloudQuotaExhausted(),
     privateCamera: !!getProgress().settings.privateCamera,
+    deviceSlow: (nanoMedianMs() ?? 0) > cfg("device_slow_ms"),
   };
 }
 

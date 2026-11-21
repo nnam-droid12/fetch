@@ -72,6 +72,7 @@ class Router(private val clock: () -> Long = { System.nanoTime() / 1_000_000 }) 
             imageBytes = imageBytes,
             reason = reason,
         )
+        if (log.ok && log.ranOn == RanOn.ON_DEVICE) Policy.noteOnDeviceLatency(log.latencyMs)
         _logs.update { (listOf(log) + it).take(200) }
         return result to log
     }

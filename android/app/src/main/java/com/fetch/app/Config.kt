@@ -25,6 +25,7 @@ object Config {
         "daily_mission_cap" to 5L,
         "policy_overrides" to "{}",
         "speak_back_every" to 3L,
+        "device_slow_ms" to 8000L,
     )
 
     private val rc by lazy {
