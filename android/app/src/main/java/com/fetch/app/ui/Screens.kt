@@ -34,7 +34,24 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.fetch.app.ai.Summary
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import com.fetch.app.Config
+import com.fetch.app.ai.CallLog
+import com.fetch.app.ai.Debrief
+import com.fetch.app.ai.DebriefWord
+import com.fetch.app.ai.DebriefWriter
+import com.fetch.app.ai.Pricing
+import com.fetch.app.ai.RanOn
+import com.fetch.app.ai.Receipt
+import com.fetch.app.ai.Router
+import com.fetch.app.ai.STAGE_LABEL
+import com.fetch.app.ai.buildReceipt
 import com.fetch.app.game.Outcome
 import com.fetch.app.mission.Mission
 
@@ -138,7 +155,15 @@ fun langName(code: String) = when (code) {
 }
 
 @Composable
-fun CompleteScreen(mission: Mission, result: MissionResult, stats: Summary, onAgain: () -> Unit, onHome: () -> Unit) {
+fun CompleteScreen(mission: Mission, result: MissionResult, router: Router, onAgain: () -> Unit, onHome: () -> Unit) {
+    val context = LocalContext.current
+    val logs by router.logs.collectAsState()
+    val pricing = remember { Pricing.parse(context.assets.open("pricing.json").bufferedReader().readText()) }
+    val receipt = buildReceipt(logs, result.startedAt, result.seconds, Config.long("check_interval_ms_device"), pricing)
+    var debrief by remember { mutableStateOf<Pair<Debrief?, CallLog?>?>(null) }
+    LaunchedEffect(Unit) {
+        debrief = DebriefWriter.write(router, mission.title, mission.language, mission.level, result.words.map { DebriefWord(it.lemma, it.outcome.name.lowercase()) })
+    }
     Column(
         Modifier.fillMaxSize().background(Palette.Ink).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -150,6 +175,20 @@ fun CompleteScreen(mission: Mission, result: MissionResult, stats: Summary, onAg
             fontWeight = FontWeight.ExtraBold,
         )
         Text("${mission.title} · ${result.seconds} s · ${result.points}/${result.maxPoints} points", color = Palette.Muted)
+        val d = debrief
+        if (d == null || d.first != null) {
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Palette.Ink2).padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Coach's debrief", color = Palette.Paper, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                    d?.second?.let { Badge(it.ranOn) }
+                }
+                if (d == null) Text("Writing your debrief…", color = Palette.Muted, fontSize = 13.sp)
+                d?.first?.let {
+                    Text(it.summary, color = Palette.Paper)
+                    if (it.practice != null) Text("${it.practice} — ${it.practiceEn}", color = Palette.Amber, fontWeight = FontWeight.SemiBold)
+                }
+            }
+        }
         WordGroup("Proved by doing", result.words.filter { it.outcome == Outcome.PROVEN }, Palette.Mint)
         WordGroup("Needed the words", result.words.filter { it.outcome == Outcome.SHAKY }, Palette.Amber)
         WordGroup("Missed — coming back next time", result.words.filter { it.outcome == Outcome.MISSED }, Palette.Coral)
@@ -159,11 +198,7 @@ fun CompleteScreen(mission: Mission, result: MissionResult, stats: Summary, onAg
                 result.proof.forEach { Image(it.asImageBitmap(), null, Modifier.size(96.dp, 72.dp).clip(RoundedCornerShape(10.dp))) }
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Stat("On-device checks", stats.onDevice.toString(), Modifier.weight(1f))
-            Stat("Cloud calls", stats.cloud.toString(), Modifier.weight(1f))
-        }
-        Stat("Camera images sent to the cloud", "${stats.imageBytesToCloud / 1024} KB", Modifier.fillMaxWidth())
+        ReceiptCard(receipt, pricing)
         Spacer(Modifier.height(4.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Cta("Play again", onAgain)
@@ -181,6 +216,49 @@ private fun WordGroup(title: String, words: List<WordResult>, color: Color) {
         unique.forEach {
             Text(it.lemma, color = color, fontWeight = FontWeight.SemiBold, modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(Palette.Ink3).padding(horizontal = 12.dp, vertical = 6.dp))
         }
+    }
+}
+
+@Composable
+private fun Badge(ranOn: RanOn) {
+    val (label, color) = when (ranOn) {
+        RanOn.ON_DEVICE -> "ON-DEVICE" to Palette.Mint
+        RanOn.IN_CLOUD -> "CLOUD" to Palette.Sky
+        RanOn.UNKNOWN -> "FAILED" to Palette.Coral
+    }
+    Text(label, color = Palette.Ink, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(color).padding(horizontal = 8.dp, vertical = 3.dp))
+}
+
+/** "What left your device": camera bytes, every stage on-device vs cloud and why, and the cloud-only estimate. */
+@Composable
+private fun ReceiptCard(r: Receipt, pricing: Pricing) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Palette.Ink2).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("What left your device", color = Palette.Paper, fontWeight = FontWeight.Bold, fontSize = 18.sp)
+        Text(
+            buildAnnotatedString {
+                withStyle(SpanStyle(color = if (r.cameraBytesToCloud == 0L) Palette.Mint else Palette.Amber, fontWeight = FontWeight.ExtraBold, fontSize = 24.sp)) {
+                    append("%.1f KB".format(r.cameraBytesToCloud / 1024.0))
+                }
+                append(" of camera images sent to the cloud · ${r.cameraChecksOnDevice} camera checks ran on this phone")
+            },
+            color = Palette.Paper,
+        )
+        r.lines.forEach { l ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(Modifier.weight(1f)) {
+                    Text(STAGE_LABEL[l.stage] ?: l.stage.replace('_', ' '), color = Palette.Paper, fontSize = 14.sp)
+                    l.reasons.forEach { Text(it, color = Palette.Muted, fontSize = 12.sp) }
+                    if (l.failed > 0) Text("${l.failed} failed (counted as \"not yet\")", color = Palette.Muted, fontSize = 12.sp)
+                }
+                Text("${l.onDevice} on device · ${l.cloud} cloud", color = Palette.Paper, fontSize = 13.sp)
+            }
+        }
+        Text(
+            "A cloud-only design would have sent about ${r.cloudOnlyFrames} camera frames (${r.cloudOnlyBytes / 1024} KB) of your room to a server for this mission, " +
+                "about $%.4f at paid-tier prices; this session's camera checks cost about $%.4f. Estimates from published prices (${pricing.retrieved}).".format(r.cloudOnlyUsd, r.usdThisSession),
+            color = Palette.Muted,
+            fontSize = 12.sp,
+        )
     }
 }
 

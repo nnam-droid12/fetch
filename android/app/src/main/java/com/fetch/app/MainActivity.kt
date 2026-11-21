@@ -112,6 +112,6 @@ private fun FetchRoot() {
             },
             onExit = { screen = Screen.Home },
         )
-        is Screen.Complete -> CompleteScreen(s.mission, s.result, Router.summarize(router.logs.value), { screen = Screen.Play(s.mission) }) { screen = Screen.Home }
+        is Screen.Complete -> CompleteScreen(s.mission, s.result, router, { screen = Screen.Play(s.mission) }) { screen = Screen.Home }
     }
 }
