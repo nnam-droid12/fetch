@@ -4,72 +4,87 @@
 Learn a language by doing what the voices tell you.
 
 ## Inspiration
-Most language apps check listening with written options. You can pass by guessing or by reading, and real life
-never gives you options: someone says something once and you have to act on it. Teachers have long used Total
-Physical Response for this — say a command, the learner does it — but it needs a teacher to give the commands and
-check the actions. We wanted a phone or laptop to do both.
+When you move to a new country you have to understand people from day one: at the doctor's, at the shop, at
+work. Most language apps check listening with written options; you can pass by guessing or reading, and real
+life never gives you options. Teachers have long used Total Physical Response for this — say a command, the
+learner does it — but it needs a teacher to give the commands and check the actions. We wanted a phone or laptop
+to do both, without streaming anyone's home to a server.
 
 ## What it does
 A character speaks to you in Spanish, French or German. You do what they said with real things in your room: put
-the keys in the shoe, lift the cup. Your camera, checked by an AI model on your own device, confirms you
-understood, and the story moves on.
+the keys in the shoe, lift the cup. Your camera, checked by an AI model on your own device when it can be,
+confirms you understood, and the story moves on.
 
 - **Missions from your own room:** take a few photos; Gemini lists the safe, everyday objects; you untick
-  anything you don't want used; Gemini writes a short story-driven mission at your level and voices it with two
-  characters.
-- **A listening game:** no subtitles at first. Stuck? A slower version plays, then you can show the words, then
-  the English — and the words you needed help with come back in your next mission (spaced repetition).
-- **Relay (co-op):** two people on any mix of phones and laptops take turns saying an order out loud and acting
-  it out, so it trains speaking too.
-- **Replay:** a recorded real session played through the real game logic, for anyone without a camera — always
-  labelled REPLAY.
+  anything you don't want used; Gemini writes a short story at your level and voices it with two characters.
+  Stories include **First Visit**, a newcomer's first appointment at a doctor's practice. **Seated mode** keeps
+  every step within arm's reach.
+- **A listening game:** no subtitles at first. Stuck? A slower version plays, Gemini Nano writes a short hint in
+  the target language, then you can show the words, then the English, and the words you needed help with come back
+  in your next mission (spaced repetition).
+- **Say what you did:** after some steps the character asks what you did; you answer out loud and get a more
+  natural sentence back. Speaking, not just listening.
+- **Point and learn:** hold up any everyday object, hear its name, then do a one-line command with it.
+- **Private camera mode:** camera frames are checked only on the device, never in the cloud.
+- **What left your device:** every scorecard ends with a receipt of each AI call, where it ran and why, plus a
+  coach's debrief.
+- **Relay (co-op):** two people on any mix of phones and laptops take turns giving an order out loud and acting it out.
 - Works offline once a mission is prepared (installable web app; voices bundled on Android).
 
 ## How we built it with Firebase AI Logic
-Fetch splits the work by what each side is good at.
+Every AI call in Fetch goes through Firebase AI Logic, and every feature uses the inference mode that fits it.
+All four modes are used:
 
-**Once, in the cloud:** room inventory from photos (`ONLY_IN_CLOUD`), mission writing through a **server prompt
-template** (tuned without app releases), and voices with **Gemini TTS** — one multi-speaker take per mission, cut
-into clips and verified in code, then cached for offline play.
+| Feature | Mode |
+|---|---|
+| Watching you act (a frame and a yes/no question, every ~1.5 s) | `PREFER_ON_DEVICE` |
+| Private camera mode, hints | `ONLY_ON_DEVICE` |
+| Coach's debrief | `PREFER_IN_CLOUD` (Gemini Nano offline) |
+| Room photos, final-step double-check, voice transcription when there's no on-device recognizer | `ONLY_IN_CLOUD` |
+| Mission writing | Server prompt template (Gemini Nano offline, same prompt) |
+| Voices | Gemini TTS, one multi-speaker take per mission, cut and verified in code |
 
-**Continuously, on the device:** the frame check. Every ~1.5 s the camera frame and a yes/no question ("Are
-there keys inside a shoe?") go to Gemini Nano with `PREFER_ON_DEVICE`, on web (Chrome) and Android (AICore).
-The SDK's `inferenceSource` is shown on screen as an ON-DEVICE or CLOUD badge, and a live panel counts on-device
-checks, cloud calls, latency and the kilobytes of camera images sent to the cloud. The cloud is used for the
-last step's confirmation, for devices without Nano, and — as a text-only `PREFER_ON_DEVICE` check — to judge
-what a co-op player said.
+**A hybrid policy decides per call**, on web and Android alike (tested to agree in all 1,440 situations): is
+Gemini Nano ready, trusted, and fast enough here; are we online; is the cloud quota used up; did the player choose
+private mode? The app shows each decision and its reason. When we first ran Gemini Nano 4 in Chrome on our
+CPU-only laptop, a frame check took 47–65 seconds, too slow to watch someone act. So Fetch now measures Nano's
+speed on each device and, above a Remote Config limit, moves the stages you wait for to the cloud, keeps hints on
+the device, and never moves anything in private mode.
 
 **Model proposes, code verifies.** A validator rejects missions that use objects you didn't approve, unsafe
-objects, lifting furniture, climbing or leaving the room, off-level vocabulary, English mixed into the target
-language, or regionally vulgar words; it sends its errors back for up to two rewrites, then falls back to a safe
-mission. A step only passes when 2 of the last 3 checks agree. Invalid model output never counts as "done".
+objects, lifting furniture, climbing or leaving the room, standing up in seated mode, off-level vocabulary, English
+mixed into the target language, or regionally vulgar words. It sends its errors back for up to two rewrites, then
+falls back to a safe mission. A step only passes when 2 of the last 3 checks agree; invalid model output never
+counts as "done". Hints, debriefs and suggested sentences are checked for language and level; point and learn
+refuses anything on the deny list.
 
-Also: App Check (reCAPTCHA Enterprise on web, reCAPTCHA on Android so sideloaded APKs work, limited-use
-tokens), anonymous Auth, Firestore (progress sync, co-op rooms, a daily generation cap enforced by security
-rules), Remote Config (models, timings, thresholds, kill switch), and Hosting.
+Also: App Check (reCAPTCHA Enterprise on web, reCAPTCHA on Android so sideloaded APKs work, limited-use tokens),
+anonymous Auth, Firestore (progress sync, co-op rooms, a daily generation cap and anonymous benchmark results,
+all enforced by security rules), Remote Config (models, timings, thresholds, per-stage policy overrides, the
+on-device speed limit, a kill switch), and Hosting.
 
 ## Results so far
-- 27 real missions generated across 3 rooms, 3 stories and 3 languages: 70% passed every check on the first try,
-  100% within three attempts. The most common rejection was the model asking the player to move furniture.
+- 27 real missions across 3 rooms, 3 stories and 3 languages: 70% passed every check on the first try, 100%
+  within three attempts.
 - Per 15-minute session, a cloud-only design would send ~600 frames (~21 MB) of a person's home; Fetch's
   on-device design sends one.
-- A cloud frame check took ~10 s (median) on our connection — too slow to watch someone act, which is why the
-  checks belong on the device.
-- On-device latency and accuracy on real Nano hardware: not yet measured (see limits).
+- A cloud frame check took ~10 s (median) on our connection; Gemini Nano on our CPU-only laptop took 47–65 s.
+  On-device accuracy: being measured with the in-app benchmark.
+- Tests: 217 web and 35 Android unit tests (property-based and golden tests included), 18 security-rule tests and
+  11 end-to-end tests, in CI.
 
 ## Challenges
-- Our own laptop and phone can't run Gemini Nano, and Firebase Test Lab's phones report it unavailable. We built
-  the on-device path to the SDK docs, tested it with stubs, and made every fallback visible instead of hidden.
-- Free-tier TTS allows about 10 requests per model per day, so we voice a whole mission in one call and split it
-  in code.
+- Gemini Nano was unavailable on our phone and on Firebase Test Lab's phones, and very slow on our laptop. Instead
+  of hiding that, Fetch measures it and adapts, and every fallback is visible.
+- Free-tier TTS allows about 10 requests per model per day, so a whole mission is voiced in one call and split in code.
 - Validating a model's mission turned out to matter: our own hand-written demo failed the validator (a word that
-  is vulgar in much of Latin America).
+  is vulgar in much of Latin America), and our property-based tests caught English slipping into Spanish lines.
 
 ## What's next
-Measure on-device accuracy on real Nano hardware; a native-speaker review of French and German; an honest small
-learner trial (protocol in `docs/TRIAL.md`).
+On-device accuracy across more hardware (the benchmark page lets anyone contribute numbers); a native-speaker
+review of French and German; an honest small learner trial (protocol in `docs/TRIAL.md`).
 
 ## Built with
 Firebase AI Logic (hybrid inference, server prompt templates, Gemini TTS), Gemini Nano, Gemini 3.5 Flash-Lite,
 App Check, Firebase Auth, Cloud Firestore, Remote Config, Firebase Hosting, React, TypeScript, Vite, Kotlin,
-Jetpack Compose, CameraX, Playwright, GitHub Actions.
+Jetpack Compose, CameraX, Playwright, fast-check, GitHub Actions.
