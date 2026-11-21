@@ -197,7 +197,8 @@ on the device and through Gemini, point and learn, the benchmark, and two-player
 | Solo missions, help ladder, scorecard | ✓ | ✓ |
 | Hybrid policy (identical decisions) | ✓ | ✓ |
 | Private camera mode, receipt, debrief, point and learn | ✓ | ✓ |
-| Say what you did, hints, speed lab, benchmark | ✓ | — |
+| Say what you did, on-device hints | ✓ | ✓ |
+| Speed lab, benchmark | ✓ | — |
 | Create a mission from your room | ✓ | — (play web-created missions on web) |
 | Co-op Relay (web ↔ Android) | ✓ | ✓ |
 | Frame checks on-device | Gemini Nano in Chrome | Gemini Nano via AICore |
