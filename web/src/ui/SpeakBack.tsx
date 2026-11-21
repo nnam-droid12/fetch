@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ASK, judgeSpeakBack, type SpeakBackVerdict } from "../ai/speakBack";
-import { installOnDeviceSpeech, listen, speechWhere, type Listening, type SpeechWhere } from "../coop/speech";
+import { hear, installOnDeviceSpeech, speechWhere, type Listening, type SpeechWhere } from "../coop/speech";
 import { speakWithDevice } from "../audio/voice";
 import { tokens, type Language, type Level } from "../mission/level";
 import type { Step as MissionStep } from "../mission/types";
@@ -49,7 +49,7 @@ export function SpeakBack({
   async function start() {
     setHeard("");
     setStage("listening");
-    const l = listen(language, setHeard, undefined, { local: where === "on-device" });
+    const l = hear(language, where, setHeard);
     listening.current = l;
     const text = await l.result.catch(() => "");
     listening.current = null;
@@ -78,7 +78,7 @@ export function SpeakBack({
       {where && where !== "none" && (
         <p className="speech-where">
           <span className={`badge ${where === "on-device" ? "device" : "cloud"}`}>
-            {where === "on-device" ? "SPEECH: ON THIS DEVICE" : "SPEECH: GOOGLE'S SPEECH SERVICE"}
+            {where === "on-device" ? "SPEECH: ON THIS DEVICE" : "SPEECH: GEMINI, CLOUD"}
           </span>
           {where === "downloadable" && (
             <button className="link" disabled={installing} onClick={() => void keepSpeechOnDevice()}>
@@ -102,7 +102,7 @@ export function SpeakBack({
       {stage === "listening" && (
         <>
           <p className="heard" lang={language} aria-live="polite">
-            {heard || "Listening…"}
+            {heard || (where === "on-device" ? "Listening…" : "Recording… tap Done when you've finished")}
           </p>
           <button className="cta" onClick={() => listening.current?.stop()}>
             Done
@@ -110,7 +110,7 @@ export function SpeakBack({
         </>
       )}
 
-      {stage === "judging" && <p className="heard">Checking what you said…</p>}
+      {stage === "judging" && <p className="heard">{where === "on-device" ? "Checking what you said…" : "Gemini is listening to your recording…"}</p>}
 
       {stage === "verdict" && verdict && (
         <>

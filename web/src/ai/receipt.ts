@@ -39,16 +39,16 @@ export const STAGE_LABEL: Record<string, string> = {
   room_inventory: "Reading your room photos",
   voice_normal: "Voices",
   voice_simple: "Slow voices",
-  speech: "Your voice (speech to text)",
+  speech: "Your voice, recognised on this device",
   debrief: "Coach's debrief",
+  transcribe: "Your voice, transcribed by Gemini",
 };
 
 const CAMERA_STAGES = new Set(["frame_check", "tie_break", "name_object"]);
 const perCheckUsd = ((pricing.imageTokens + pricing.checkPromptTokens) * pricing.flashLiteInPerM + pricing.checkOutputTokens * pricing.flashLiteOutPerM) / 1e6;
 
 /**
- * @param speech speech-recognition sessions this mission (not model calls, so not in the router log):
- * on the device, or through the browser's cloud speech service.
+ * @param speech speech-recognition sessions this mission; only on-device ones are counted here.
  */
 export function buildReceipt(logs: readonly CallLog[], since: number, seconds: number, checkIntervalMs: number, speech: { local: boolean }[] = []): Receipt {
   const mine = logs.filter((l) => l.at >= since);
@@ -67,16 +67,10 @@ export function buildReceipt(logs: readonly CallLog[], since: number, seconds: n
   const camCloud = cam.filter((l) => l.ranOn === InferenceSource.IN_CLOUD);
   const avgFrame = cam.length ? cam.reduce((s, l) => s + l.imageBytes, 0) / cam.length : pricing.frameBytesMeasured;
   const frames = Math.max(1, Math.round((seconds * 1000) / checkIntervalMs));
-  if (speech.length) {
-    const cloudSpeech = speech.filter((u) => !u.local).length;
-    byStage.set("speech", {
-      stage: "speech",
-      onDevice: speech.length - cloudSpeech,
-      cloud: cloudSpeech,
-      failed: 0,
-      reasons: cloudSpeech ? ["no on-device speech pack for this language: Chrome used Google's speech service"] : [],
-    });
-  }
+  // On-device recognition isn't a model call, so it isn't in the router log; cloud transcriptions are
+  // (stage "transcribe", through Firebase AI Logic).
+  const local = speech.filter((u) => u.local).length;
+  if (local) byStage.set("speech", { stage: "speech", onDevice: local, cloud: 0, failed: 0, reasons: [] });
   const lines = [...byStage.values()].sort((a, b) => b.onDevice + b.cloud - (a.onDevice + a.cloud));
   return {
     lines,

@@ -48,11 +48,11 @@ describe("on-device speech recognition", () => {
   it("reports where recognition would run", async () => {
     install(async (o) => (o.processLocally && o.langs[0] === "es-ES" ? "available" : "unavailable"));
     expect(await speechWhere("es")).toBe("on-device");
-    expect(await speechWhere("fr")).toBe("cloud");
+    expect(await speechWhere("fr")).toBe("none"); // no microphone recording in this test environment
     install(async () => "downloadable");
     expect(await speechWhere("de")).toBe("downloadable");
     install(undefined);
-    expect(await speechWhere("es")).toBe("cloud");
+    expect(await speechWhere("es")).toBe("none");
     delete (globalThis as Record<string, unknown>).SpeechRecognition;
     expect(await speechWhere("es")).toBe("none");
   });

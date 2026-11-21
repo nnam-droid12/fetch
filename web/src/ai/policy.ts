@@ -14,6 +14,7 @@ export type Stage =
   | "feedback" // a short "not yet" nudge in the target language
   | "speak_check" // co-op: did the player say the right thing?
   | "speak_back" // solo: the player says what they just did; judge meaning, suggest a natural version
+  | "transcribe" // voice → text when there's no on-device recognizer (audio isn't supported on-device)
   | "debrief" // scorecard: a short personal debrief after the mission (quality first: cloud, Nano offline)
   | "mission_write"; // write a mission (cloud template online; on-device offline)
 
@@ -78,6 +79,11 @@ export function decide(stage: Stage, s: Situation, override?: string): Decision 
       if (deviceReady(s)) return { mode: InferenceMode.PREFER_ON_DEVICE, reason: "text-only check on the device" };
       if (cloudReady(s)) return { mode: InferenceMode.ONLY_IN_CLOUD, reason: "no on-device model: cloud" };
       return { mode: "skip", reason: "no model available: decide on the word match alone" };
+
+    case "transcribe":
+      // Audio can't run on the on-device model, so this is cloud-only by necessity.
+      if (cloudReady(s)) return { mode: InferenceMode.ONLY_IN_CLOUD, reason: "no on-device speech pack here: Gemini transcribes your short recording through Firebase AI Logic" };
+      return { mode: "skip", reason: `${s.online ? "cloud quota used up" : "offline"} and no on-device speech pack: speaking practice is skipped` };
 
     case "debrief":
       // Quality matters more than speed here, and it's text about words, not camera or voice: prefer the

@@ -20,6 +20,8 @@ async function player(context: BrowserContext): Promise<Page> {
     );
     // Fake speech recognition: "hears" exactly the line shown on the Handler's card.
     class FakeRecognition {
+      // Reports an installed on-device speech pack, so Fetch uses this recognizer (not a recording for Gemini).
+      static available = async () => "available";
       lang = "es-ES";
       continuous = true;
       interimResults = true;

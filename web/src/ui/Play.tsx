@@ -12,7 +12,7 @@ import { getProgress } from "../progress/store";
 import { useReplayChecker } from "../replay/useReplayChecker";
 import { coach } from "../ai/coach";
 import { asksAfter } from "../ai/speakBack";
-import { canListen } from "../coop/speech";
+import { canHear } from "../coop/speech";
 import { SpeakBack, type SpeakBackResult } from "./SpeakBack";
 import { tokens, type Language, type Level } from "../mission/level";
 import type { ReplayBundle, ReplayEvent } from "../replay/replay";
@@ -232,7 +232,7 @@ export function Play({
       void (async () => {
         if (praise) await speak(praise.id, praise.line);
         await new Promise((r) => setTimeout(r, 500));
-        if (!replay && speakBackOn && canListen() && asksAfter(stepIndex, mission.steps.length, cfg("speak_back_every"))) {
+        if (!replay && speakBackOn && canHear() && asksAfter(stepIndex, mission.steps.length, cfg("speak_back_every"))) {
           setPhase("speakback");
           const r = await new Promise<SpeakBackResult>((resolve) => (speakBackDone.current = resolve));
           if (!r.skipped) {

@@ -1,7 +1,8 @@
 /**
  * Speech to text for the co-op Handler, via the browser's Web Speech API (Chrome desktop and Android).
  * Where Chrome supports it, recognition runs on the device (processLocally, after a one-time language
- * pack install); otherwise Chrome's recognizer uses Google's speech service. Only the transcript is used.
+ * pack install). Otherwise the answer is recorded and Gemini transcribes it through Firebase AI Logic
+ * (hear() below), never a third-party speech service. Only the transcript is used.
  *
  * Android Chrome quirks handled here: it stops at the first short pause (we keep listening until the
  * player taps "done", restarting the recognizer when it ends early), and its results can be cumulative
@@ -49,16 +50,20 @@ function ctor(): RecognitionCtor | undefined {
 
 export const canListen = () => ctor() !== undefined;
 
-/** Where speech recognition would run for this language. */
-export type SpeechWhere = "on-device" | "downloadable" | "cloud" | "none";
+/** Where speech would be turned into text: Chrome's on-device recognizer, or Gemini via Firebase AI Logic. */
+export type SpeechWhere = "on-device" | "downloadable" | "gemini" | "none";
+
+const canRecord = () => typeof MediaRecorder !== "undefined" && typeof navigator !== "undefined" && !!navigator.mediaDevices?.getUserMedia;
+/** Can this browser take a spoken answer at all? */
+export const canHear = () => canListen() || canRecord();
 
 export async function speechWhere(lang: string): Promise<SpeechWhere> {
   const C = ctor();
-  if (!C) return "none";
-  if (!C.available) return "cloud";
+  const fallback: SpeechWhere = canRecord() ? "gemini" : "none";
+  if (!C?.available) return fallback;
   // Under automation, Playwright's Chromium crashes the tab on the native on-device check (no speech
   // component); real Chrome answers normally. Automated browsers report "cloud" instead of probing.
-  if (navigator.webdriver && /\[native code\]/.test(Function.prototype.toString.call(C.available))) return "cloud";
+  if (navigator.webdriver && /\[native code\]/.test(Function.prototype.toString.call(C.available))) return fallback;
   try {
     const a = await C.available({ langs: [BCP47[lang] ?? lang], processLocally: true });
     if (a === "available") return "on-device";
@@ -66,7 +71,7 @@ export async function speechWhere(lang: string): Promise<SpeechWhere> {
   } catch {
     /* older Chrome: no on-device recognition */
   }
-  return "cloud";
+  return fallback;
 }
 
 /** Download the on-device language pack (call from a user gesture). Resolves true when installed. */
@@ -176,4 +181,45 @@ export function listen(lang: string, onPartial?: (text: string) => void, now: ()
 
   begin();
   return { result, stop };
+}
+
+/**
+ * Record from the microphone until stop() (or MAX_LISTEN_MS), then have Gemini transcribe it through
+ * Firebase AI Logic. Used when Chrome has no on-device speech pack for the language.
+ */
+export function recordAndTranscribe(lang: string): Listening {
+  let stopRequested = false;
+  let stopRec = () => {};
+  const result = (async () => {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const rec = new MediaRecorder(stream);
+    const chunks: Blob[] = [];
+    rec.ondataavailable = (e) => chunks.push(e.data);
+    const ended = new Promise<void>((r) => (rec.onstop = () => r()));
+    stopRec = () => {
+      if (rec.state === "recording") rec.stop();
+    };
+    rec.start();
+    const timer = setTimeout(stopRec, MAX_LISTEN_MS);
+    if (stopRequested) stopRec();
+    await ended;
+    clearTimeout(timer);
+    stream.getTracks().forEach((t) => t.stop());
+    const { recordingToWav, toBase64 } = await import("../audio/wav");
+    const wav = await recordingToWav(new Blob(chunks, { type: rec.mimeType }));
+    const { transcribe } = await import("../ai/transcribe");
+    return (await transcribe(toBase64(wav), wav.length, lang)).text;
+  })();
+  return {
+    result,
+    stop: () => {
+      stopRequested = true;
+      stopRec();
+    },
+  };
+}
+
+/** Chrome's on-device recognizer where it has the language pack; otherwise a recording Gemini transcribes. */
+export function hear(lang: string, where: SpeechWhere | undefined, onPartial?: (text: string) => void): Listening {
+  return where === "on-device" ? listen(lang, onPartial, undefined, { local: true }) : recordAndTranscribe(lang);
 }

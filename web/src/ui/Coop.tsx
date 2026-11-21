@@ -9,7 +9,7 @@ import { openCamera } from "../camera";
 import { useFrameChecker } from "../game/useFrameChecker";
 import { cfg } from "../config";
 import { createRoom, handlerOf, joinRoom, leaveRoom, markDone, markSaid, startGame, watchRoom, type Device, type Room } from "../coop/room";
-import { canListen, listen } from "../coop/speech";
+import { canHear, hear, speechWhere, type SpeechWhere } from "../coop/speech";
 import { checkSpoken, type SpeakVerdict } from "../coop/speakCheck";
 import type { CallLog } from "../ai/router";
 import { Portrait } from "./Portrait";
@@ -209,6 +209,10 @@ function HandlerView({ room, mission, onExit }: { room: Room; mission: Mission; 
   const step = mission.steps[room.step] ?? mission.steps[0];
   const [listening, setListening] = useState(false);
   const [partial, setPartial] = useState("");
+  const [where, setWhere] = useState<SpeechWhere>();
+  useEffect(() => {
+    void speechWhere(room.language).then(setWhere);
+  }, [room.language]);
   const [result, setResult] = useState<{ heard: string; verdict: SpeakVerdict; log?: CallLog }>();
   const [error, setError] = useState<string>();
   const stopRef = useRef<() => void>(() => {});
@@ -221,7 +225,7 @@ function HandlerView({ room, mission, onExit }: { room: Room; mission: Mission; 
     setPartial("");
     setListening(true);
     try {
-      const l = listen(room.language, setPartial);
+      const l = hear(room.language, where, setPartial);
       stopRef.current = l.stop;
       const heard = await l.result;
       setListening(false);
@@ -257,9 +261,9 @@ function HandlerView({ room, mission, onExit }: { room: Room; mission: Mission; 
         </div>
         {said ? (
           <p className="note">✓ Said! Now your partner has to do it — watch their screen or listen for the cheer.</p>
-        ) : canListen() ? (
+        ) : canHear() ? (
           <button className={`cta mic ${listening ? "on" : ""}`} onClick={() => (listening ? stopRef.current() : void speak())}>
-            {listening ? "Listening… tap when you've finished" : "🎙 Say it to your partner"}
+            {listening ? (where === "on-device" ? "Listening… tap when you've finished" : "Recording… tap when you've finished") : "🎙 Say it to your partner"}
           </button>
         ) : (
           <button className="cta" onClick={() => void markSaid(room.code, "(no speech recognition: self-reported)")}>

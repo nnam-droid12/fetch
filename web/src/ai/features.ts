@@ -18,6 +18,7 @@ export const FEATURES: Feature[] = [
   { name: "Private camera mode", stage: "frame_check", mode: InferenceMode.ONLY_ON_DEVICE, why: "your choice: camera frames never leave this device" },
   { name: "Hints when you're stuck", stage: "feedback", mode: InferenceMode.ONLY_ON_DEVICE, why: "frequent and optional: never worth a cloud call" },
   { name: "Speaking checks", stage: "speak_back", mode: InferenceMode.PREFER_ON_DEVICE, why: "short text, so even text-only on-device models can judge it" },
+  { name: "Turning your voice into text", stage: "transcribe", mode: InferenceMode.ONLY_IN_CLOUD, why: "only when Chrome has no on-device speech pack: on-device models don't take audio yet" },
   { name: "Co-op: did your partner say it?", stage: "speak_check", mode: InferenceMode.PREFER_ON_DEVICE, why: "text only, works offline" },
   { name: "Final-step double-check", stage: "tie_break", mode: InferenceMode.ONLY_IN_CLOUD, why: "one frame, a second opinion from a bigger model" },
   { name: "Coach's debrief", stage: "debrief", mode: InferenceMode.PREFER_IN_CLOUD, why: "writing quality first; Gemini Nano writes it offline" },
