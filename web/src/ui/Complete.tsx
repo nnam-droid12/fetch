@@ -34,8 +34,10 @@ export function Complete({
   const shaky = by("shaky");
   const missed = by("missed");
   const days = streak(progress.playDays, localDay(new Date()));
-  const [debrief, setDebrief] = useState<{ d?: Debrief; where?: string; loading: boolean }>({ loading: true });
+  const [debrief, setDebrief] = useState<{ d?: Debrief; where?: string; loading: boolean }>({ loading: !result.replay });
   useEffect(() => {
+    // Replay mode never calls a model, so a replayed session gets no debrief.
+    if (result.replay) return;
     let live = true;
     void writeDebrief({ title: mission.title, language: mission.language as Language, level: (mission.level as Level) ?? "A1", words: result.words }).then((r) => {
       if (live) setDebrief({ d: r.debrief, where: r.log?.ranOn, loading: false });
@@ -43,7 +45,7 @@ export function Complete({
     return () => {
       live = false;
     };
-  }, [mission, result.words]);
+  }, [mission, result.words, result.replay]);
 
   return (
     <main className="complete">

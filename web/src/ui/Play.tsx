@@ -34,6 +34,8 @@ export interface MissionResult {
   seconds: number;
   /** "Say what you did": how many times it was asked, and how many answers described the action. */
   spoken: { asked: number; understood: number };
+  /** A recorded session played back: the scorecard makes no model calls either. */
+  replay?: boolean;
   /** Wall-clock start (Date.now()), so the receipt counts only this mission's model calls. */
   startedAt: number;
   /** Present when this session was recorded for Replay mode. */
@@ -254,6 +256,7 @@ export function Play({
             seconds: Math.round((performance.now() - started.current) / 1000),
             startedAt: startedAt.current,
             spoken: spoken.current,
+            replay: !!replay,
             recording: await finishRecording(),
           });
         } else {
