@@ -361,3 +361,9 @@ button.link { background: none; border: 0; color: var(--amber); text-decoration:
 .how-features td.mode { text-align: right; font-weight: 700; white-space: nowrap; padding-left: 8px; }
 .how-features td.mode.prefer_on_device, .how-features td.mode.only_on_device { color: var(--mint); }
 .how-features .why { display: block; color: var(--muted); font-size: 0.74rem; }
+/* Point and learn */
+.learn-card { display: block; padding: 18px; }
+.learn-card h2 { margin: 0 0 6px; }
+.learn-word { font-family: var(--display, inherit); font-size: 2.2rem; margin: 0 0 6px; color: var(--paper); }
+.learn-word.ok { color: var(--mint); }
+.learn-command { font-size: 1.2rem; margin: 0 0 6px; }

@@ -18,7 +18,7 @@ test("without an on-device recognizer, Gemini transcribes the recording via Fire
       "fetch.progress.v1",
       JSON.stringify({ settings: { onboarded: true, language: "es", level: "A1", voiceRate: 1, proofFrames: true }, vocab: {}, playDays: [], history: [] }),
     );
-    for (const name of ["SpeechRecognition", "webkitSpeechRecognition"]) delete (window as unknown as Record<string, unknown>)[name];
+    for (const name of ["SpeechRecognition", "webkitSpeechRecognition"]) Object.defineProperty(window, name, { value: undefined, configurable: true });
   });
   await page.route(/firebaseappcheck\.googleapis\.com/, (r) => r.fulfill(json({ token: "e2e", ttl: "3600s" })));
   await page.route("https://firebasevertexai.googleapis.com/**", (r) => {

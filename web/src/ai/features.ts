@@ -16,6 +16,7 @@ export interface Feature {
 export const FEATURES: Feature[] = [
   { name: "Watching you do it", stage: "frame_check", mode: InferenceMode.PREFER_ON_DEVICE, why: "every 1.5 s: free, private, works offline; the cloud only when Nano can't" },
   { name: "Private camera mode", stage: "frame_check", mode: InferenceMode.ONLY_ON_DEVICE, why: "your choice: camera frames never leave this device" },
+  { name: "Point and learn: naming what you hold up", stage: "name_object", mode: InferenceMode.PREFER_ON_DEVICE, why: "a camera frame: on the device when it can be; private mode keeps it there" },
   { name: "Hints when you're stuck", stage: "feedback", mode: InferenceMode.ONLY_ON_DEVICE, why: "frequent and optional: never worth a cloud call" },
   { name: "Speaking checks", stage: "speak_back", mode: InferenceMode.PREFER_ON_DEVICE, why: "short text, so even text-only on-device models can judge it" },
   { name: "Turning your voice into text", stage: "transcribe", mode: InferenceMode.ONLY_IN_CLOUD, why: "only when Chrome has no on-device speech pack: on-device models don't take audio yet" },

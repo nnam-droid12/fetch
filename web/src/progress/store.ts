@@ -127,6 +127,14 @@ export function recordMission(
   return summary;
 }
 
+/** Record one word learned outside a mission (point and learn): a Leitner review and a play day. */
+export function recordWord(language: string, lemma: string, outcome: Outcome, gloss?: string, now = Date.now()) {
+  const id = wordId(language, lemma);
+  const next = review(state.vocab[id], lemma.toLowerCase(), language, outcome, now, gloss);
+  const playDays = [...new Set([...state.playDays, localDay(new Date(now))])].sort().slice(-60);
+  commit({ ...state, vocab: { ...state.vocab, [id]: next }, playDays }, [next]);
+}
+
 /** Merge words pulled from the cloud: the most recently reviewed version wins. */
 export function mergeRemoteWords(remote: WordState[]) {
   const vocab = { ...state.vocab };

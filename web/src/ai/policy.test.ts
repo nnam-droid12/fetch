@@ -57,7 +57,7 @@ describe("hybrid policy — other stages", () => {
 });
 
 describe("hybrid policy — properties over every situation", () => {
-  const stages: Stage[] = ["frame_check", "tie_break", "feedback", "speak_check", "speak_back", "transcribe", "debrief", "mission_write"];
+  const stages: Stage[] = ["frame_check", "tie_break", "name_object", "feedback", "speak_check", "speak_back", "transcribe", "debrief", "mission_write"];
   const devices: DeviceModel[] = ["available", "downloadable", "downloading", "unavailable", "no-api"];
   const all: Situation[] = devices.flatMap((device) =>
     [true, false].flatMap((online) =>
@@ -68,7 +68,7 @@ describe("hybrid policy — properties over every situation", () => {
   );
 
   it("private camera mode never sends a frame to the cloud, whatever the situation or override", () => {
-    for (const st of ["frame_check", "tie_break"] as Stage[])
+    for (const st of ["frame_check", "tie_break", "name_object"] as Stage[])
       for (const x of all.filter((a) => a.privateCamera))
         for (const o of [undefined, "only_in_cloud", "prefer_in_cloud", "prefer_on_device"]) {
           expect([InferenceMode.ONLY_ON_DEVICE, "skip"]).toContain(decide(st, x, o).mode);

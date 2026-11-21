@@ -84,7 +84,7 @@ export function isDeniedObject(name: string): boolean {
   return SAFETY.denied_objects.some((d) => word(d).test(name));
 }
 
-function forbiddenActions(text: string): string[] {
+export function forbiddenActions(text: string): string[] {
   return SAFETY.forbidden_actions.filter((a) => word(a).test(text));
 }
 

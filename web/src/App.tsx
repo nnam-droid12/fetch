@@ -17,6 +17,7 @@ import { initConfig } from "./config";
 import { recordMission, updateSettings, useProgress } from "./progress/store";
 import { startSync } from "./progress/sync";
 import { router, Router } from "./ai/router";
+import { PointLearn } from "./ui/PointLearn";
 
 type Screen =
   | { name: "home" }
@@ -25,7 +26,8 @@ type Screen =
   | { name: "complete"; mission: Mission; result: MissionResult }
   | { name: "progress" }
   | { name: "settings" }
-  | { name: "coop" };
+  | { name: "coop" }
+  | { name: "learn" };
 
 export function App() {
   const [route, setRoute] = useState(location.hash);
@@ -89,6 +91,11 @@ export function App() {
                 }
               : undefined
           }
+          onLearn={() => {
+            unlockAudio();
+            void device.prepare();
+            setScreen({ name: "learn" });
+          }}
           onCoop={() => {
             unlockAudio();
             void device.prepare();
@@ -135,5 +142,7 @@ export function App() {
       return <Settings onBack={home} />;
     case "coop":
       return <Coop device={device} onExit={home} />;
+    case "learn":
+      return <PointLearn onExit={home} />;
   }
 }

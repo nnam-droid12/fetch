@@ -16,6 +16,7 @@ export function Home({
   onProgress,
   onSettings,
   onCoop,
+  onLearn,
   onReplay,
 }: {
   mission: Mission;
@@ -25,6 +26,7 @@ export function Home({
   onProgress: () => void;
   onSettings: () => void;
   onCoop: () => void;
+  onLearn: () => void;
   onReplay?: () => void;
 }) {
   const progress = useProgress();
@@ -106,6 +108,16 @@ export function Home({
           </button>
         </section>
       )}
+
+      <section className="create-card coop-entry" aria-label="Point and learn">
+        <div>
+          <p className="eyebrow">Any object · one minute</p>
+          <h2>Point and learn: hold it up, hear its name, then use it</h2>
+        </div>
+        <button className="cta alt" onClick={onLearn}>
+          Point and learn
+        </button>
+      </section>
 
       <section className="create-card coop-entry" aria-label="Play together">
         <div>

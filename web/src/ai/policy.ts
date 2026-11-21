@@ -11,6 +11,7 @@ import { InferenceMode } from "firebase/ai";
 export type Stage =
   | "frame_check" // camera frame + yes/no question, every ~1.5 s
   | "tie_break" // one cloud confirmation of the final step
+  | "name_object" // point and learn: name the object the player holds up
   | "feedback" // a short "not yet" nudge in the target language
   | "speak_check" // co-op: did the player say the right thing?
   | "speak_back" // solo: the player says what they just did; judge meaning, suggest a natural version
@@ -32,7 +33,7 @@ export interface Situation {
 }
 
 /** Stages that send a camera frame. */
-export const CAMERA_STAGES: readonly Stage[] = ["frame_check", "tie_break"];
+export const CAMERA_STAGES: readonly Stage[] = ["frame_check", "tie_break", "name_object"];
 
 /** "template" = the cloud server prompt template; "skip" = don't call any model, use the code path. */
 export type Decision = { mode: InferenceMode | "template" | "skip"; reason: string };
@@ -43,7 +44,7 @@ const cloudReady = (s: Situation) => s.online && !s.cloudQuotaExhausted;
 export function decide(stage: Stage, s: Situation, override?: string): Decision {
   // The player's privacy choice beats everything, including Remote Config overrides.
   if (s.privateCamera && CAMERA_STAGES.includes(stage)) {
-    if (stage === "frame_check" && deviceReady(s))
+    if ((stage === "frame_check" || stage === "name_object") && deviceReady(s))
       return { mode: InferenceMode.ONLY_ON_DEVICE, reason: "private camera mode: frames are checked on this device and never leave it" };
     return {
       mode: "skip",
@@ -56,6 +57,7 @@ export function decide(stage: Stage, s: Situation, override?: string): Decision 
   }
   switch (stage) {
     case "frame_check":
+    case "name_object":
       if (deviceReady(s)) return { mode: InferenceMode.PREFER_ON_DEVICE, reason: "Gemini Nano ready: check on the device, cloud only if it fails" };
       if (cloudReady(s)) {
         return {

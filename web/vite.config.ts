@@ -16,7 +16,7 @@ export default defineConfig({
       // The code that decides what a model may do ("model proposes, code verifies") and where it runs
       // must stay tested. Firebase/browser glue (camera, firebase.ts, UI hooks) is covered by the e2e suites.
       thresholds: {
-        "src/{ai/policy,ai/frameCheck,ai/router,ai/coach,ai/debrief,ai/speakBack,ai/receipt,coop/speakCheck,game/vote,game/cadence,game/helpLadder,mission/validate,mission/level,progress/srs,gen/dotprompt,gen/mission,gen/templateVars,replay/replay,replay/metrics,audio/split}.ts": {
+        "src/{ai/policy,ai/frameCheck,ai/router,ai/coach,ai/debrief,ai/speakBack,ai/receipt,ai/nameObject,ai/transcribe,ai/features,audio/wav,coop/speakCheck,game/vote,game/cadence,game/helpLadder,mission/validate,mission/level,progress/srs,gen/dotprompt,gen/mission,gen/templateVars,replay/replay,replay/metrics,audio/split}.ts": {
           statements: 90,
           branches: 80,
           functions: 90,
