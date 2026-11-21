@@ -11,17 +11,21 @@ Built for #BuildHybridAI 2026 with Firebase AI Logic hybrid inference, on **web 
 ## Try it in 2 minutes
 
 - **Web:** https://fetch-hybrid-2026.web.app — open in Chrome, answer three onboarding screens, tap
-  **Play the demo mission** (Spanish, about 3 minutes; have a cup, a book, a table, keys and a shoe nearby).
+  **Play the demo mission** (Spanish, about 3 minutes; have a cup, a book, a table, keys and a shoe nearby — or
+  skip a step you have no object for). Then try **Point and learn**: hold up anything and hear its name.
 - **Android:** download the APK from [Releases](https://github.com/nnam-droid12/fetch/releases), open it, allow
   "Install unknown apps", then the camera. Android 8.0+.
+- **No login.** Anonymous sign-in; App Check runs in the background.
 
 | Mode | Where | What happens |
 |---|---|---|
-| **Live (on-device)** | Chrome desktop 139+ with Gemini Nano available, or an Android phone with AICore | Frame checks run on the device. Badge: ON-DEVICE. |
-| **Cloud** | Any other modern browser or phone | Same game; single still frames are checked by Gemini in the cloud, one at a time. Badge: CLOUD. |
+| **On-device** | Chrome desktop with the **"Gemma 4 for Built-in AI"** flag on (`chrome://flags`, then relaunch) on a capable computer, or an Android phone with Gemini Nano | Gemini Nano checks the camera, writes hints and judges speech on the device. Badge: ON-DEVICE. |
+| **Cloud** | Any other modern browser or phone | Same game; single still frames are checked by Gemini in the cloud. Badge: CLOUD. |
+| **Private camera** | Your choice (onboarding or Settings) | Camera frames are checked only on the device (`ONLY_ON_DEVICE`) and never sent anywhere. |
 | **Replay** | Any browser, no camera | A recorded real session played through the real game logic. Badge and banner: REPLAY. *(Recording: TBD)* |
 
-The home screen says which mode your device gets, and starts the on-device model download when you begin.
+The home screen says which mode your device gets, shows how to turn on Gemini Nano if Chrome doesn't have it,
+and starts the model download when you begin.
 More detail: [docs/JUDGES.md](docs/JUDGES.md).
 
 ## The problem
@@ -49,25 +53,45 @@ a new country or are preparing for a language certificate. Sources and caveats: 
 4. **Do it.** Put the keys in the shoe. Lift the cup. The camera is checked until two of the last three checks agree.
 5. **Proven.** "¡Perfecto!", the next character comes in, and every word you acted out goes into spaced repetition.
 
-Stuck? After about 12 s you hear a slower version, after 25 s you can show the words, after 40 s the English.
-**Relay** (co-op) lets two people on any mix of phones and laptops take turns saying an order out loud and acting it out.
+Stuck? After about 12 s you hear a slower version (and can skip a step whose object you don't have), after 25 s
+you can show the words, after 40 s the English. Gemini Nano writes a short hint in the target language while you try.
+
+Also in the app:
+- **Say what you did.** After some steps the character asks *"¿Qué has hecho?"*; you answer out loud and get a
+  more natural sentence back. Speaking, not just listening.
+- **Point and learn.** Hold up any everyday object; hear its name in Spanish, French or German, then do a
+  one-line command with it, verified by the camera.
+- **Seated mode** keeps every step within arm's reach (wheelchair users, older learners, small rooms), and the
+  **First Visit** story practises a newcomer's first appointment at a doctor's practice.
+- **What left your device:** every scorecard ends with a receipt of each AI call, where it ran and why, and what
+  a cloud-only design would have sent. A **coach's debrief** follows each mission.
+- **Relay** (co-op): two people on any mix of phones and laptops take turns saying an order out loud and acting it out.
 
 <img src="docs/images/android-home-galaxy-s24.png" alt="Fetch on a Galaxy S24 (Firebase Test Lab)" width="260">
 
 ## Hybrid architecture
 
 Everything creative and expensive happens **once, in the cloud**: listing your objects, writing the mission,
-voicing it. Everything continuous and private happens **on the device**: watching the camera, check after check,
-for the whole mission. Then the cloud is only a fallback and a tie-breaker.
+voicing it. Everything continuous and private happens **on the device** when it can: watching the camera, hints,
+judging what you said. A **hybrid policy** ([`policy.ts`](web/src/ai/policy.ts), [`Policy.kt`](android/app/src/main/java/com/fetch/app/ai/Policy.kt))
+chooses the engine for every call from the live situation — connectivity, whether Gemini Nano is ready, its
+**measured speed on this device**, unusable answers, cloud quota, and your privacy choice — and the app shows the
+choice and the reason. Web and Android decide identically in all 1,440 situations
+([shared test cases](shared/policy-cases.json)).
 
-| Stage | Where | Inference mode | Why |
-|---|---|---|---|
-| Room inventory from photos | Cloud | `ONLY_IN_CLOUD` | Multi-image understanding; runs once per room. |
-| Mission writing (structured JSON) | Cloud, **server prompt template** | template | Long, creative output; prompt tuned without app releases. |
-| Voicing every line (normal + slow) | Cloud, Gemini TTS | TTS | Directed, two-character voices; cached so play works offline. |
-| **Frame check** ("Are there keys inside a shoe?") | **On-device**, cloud fallback | `PREFER_ON_DEVICE` | Every 1.5 s for minutes: free, private, offline, fast. |
-| Final-step confirmation | Cloud | `ONLY_IN_CLOUD` | One frame confirms the last step when the on-device vote passed. |
-| Co-op speaking check | On-device, cloud fallback | `PREFER_ON_DEVICE` (text only) | Short text judgement; fits text-only on-device models. |
+| Feature | Default inference mode | Why |
+|---|---|---|
+| Watching you do it (frame check) | `PREFER_ON_DEVICE` | Every 1.5 s: free, private, offline. Cloud only when Nano can't — or is measured too slow for live play here. |
+| Private camera mode | `ONLY_ON_DEVICE` | Your choice: camera frames never leave the device, whatever Remote Config says. |
+| Point and learn: naming what you hold up | `PREFER_ON_DEVICE` | A camera frame; one cloud retry if Nano's answer is unusable, never in private mode. |
+| Hints when you're stuck | `ONLY_ON_DEVICE` | Frequent and optional: never worth a cloud call. |
+| Speaking checks (say what you did, co-op) | `PREFER_ON_DEVICE` | Short text, so even text-only on-device models can judge it. |
+| Turning your voice into text | Chrome's on-device recognizer, else `ONLY_IN_CLOUD` | On-device models don't take audio yet; then Gemini transcribes the recording through Firebase AI Logic. |
+| Final-step double-check | `ONLY_IN_CLOUD` | One frame, a second opinion from a bigger model. |
+| Coach's debrief | `PREFER_IN_CLOUD` | Writing quality first; Gemini Nano writes it offline. |
+| Reading your room photos | `ONLY_IN_CLOUD` | Several photos at once; on-device models take one image. |
+| Writing your mission | Server prompt template | Creative and long; the prompt lives on the server. Offline: Gemini Nano, same prompt and validator. |
+| Character voices | Gemini TTS (cloud) | No on-device text-to-speech; made once, then kept for offline play. |
 
 ```mermaid
 flowchart LR
@@ -92,17 +116,25 @@ room or voice it. Fetch uses each side for what it's good at.
 download during onboarding and mission creation (when you're busy anyway), shows progress, and plays in cloud
 mode until the model is ready.
 
+**The speed problem.** Running on the device doesn't make a model fast. On our CPU-only laptop Gemini Nano took
+47–65 s per frame check. Fetch keeps the median of its recent on-device calls; above a Remote Config limit (8 s)
+the stages you wait for move to the cloud, while hints stay on the device and private mode stays private.
+
 ### Where Firebase AI Logic is called
 
 | Call site | Stage | Mode |
 |---|---|---|
-| [`web/src/ai/models.ts`](web/src/ai/models.ts), [`game/useFrameChecker.ts`](web/src/game/useFrameChecker.ts) | Frame check, tie-break | `PREFER_ON_DEVICE`, `ONLY_IN_CLOUD` |
+| [`web/src/ai/models.ts`](web/src/ai/models.ts), [`game/useFrameChecker.ts`](web/src/game/useFrameChecker.ts) | Frame check, tie-break | from the policy: `PREFER_ON_DEVICE` / `ONLY_ON_DEVICE` / `ONLY_IN_CLOUD` |
+| [`web/src/ai/nameObject.ts`](web/src/ai/nameObject.ts) | Point and learn | `PREFER_ON_DEVICE` / `ONLY_ON_DEVICE` |
+| [`web/src/ai/coach.ts`](web/src/ai/coach.ts) | Hints | `ONLY_ON_DEVICE` |
+| [`web/src/ai/speakBack.ts`](web/src/ai/speakBack.ts), [`coop/speakCheck.ts`](web/src/coop/speakCheck.ts) | Speaking checks | `PREFER_ON_DEVICE` / `ONLY_IN_CLOUD` |
+| [`web/src/ai/transcribe.ts`](web/src/ai/transcribe.ts) | Voice to text (no on-device recognizer) | `ONLY_IN_CLOUD`, audio |
+| [`web/src/ai/debrief.ts`](web/src/ai/debrief.ts) | Coach's debrief | `PREFER_IN_CLOUD` |
 | [`web/src/gen/inventory.ts`](web/src/gen/inventory.ts) | Room inventory | `ONLY_IN_CLOUD` |
-| [`web/src/gen/mission.ts`](web/src/gen/mission.ts) | Mission writing | Server prompt template [`fetch-mission-v1-1-0`](prompts/fetch-mission-v1-1-0.prompt) |
+| [`web/src/gen/mission.ts`](web/src/gen/mission.ts), [`onDeviceWriter.ts`](web/src/gen/onDeviceWriter.ts) | Mission writing | Server prompt template [`fetch-mission-v1-2-0`](prompts/fetch-mission-v1-2-0.prompt); offline `ONLY_ON_DEVICE` |
 | [`web/src/gen/voice.ts`](web/src/gen/voice.ts) | Voices | Gemini TTS, multi-speaker |
-| [`web/src/coop/speakCheck.ts`](web/src/coop/speakCheck.ts) | Co-op speaking check | `PREFER_ON_DEVICE` |
-| [`android/.../ai/Models.kt`](android/app/src/main/java/com/fetch/app/ai/Models.kt), [`game/FrameChecker.kt`](android/app/src/main/java/com/fetch/app/game/FrameChecker.kt) | Frame check, tie-break, model download | `OnDeviceConfig(PREFER_ON_DEVICE)`, `ONLY_IN_CLOUD` |
-| [`android/.../coop/Speak.kt`](android/app/src/main/java/com/fetch/app/coop/Speak.kt) | Co-op speaking check | `PREFER_ON_DEVICE` |
+| [`android/.../ai/Models.kt`](android/app/src/main/java/com/fetch/app/ai/Models.kt), [`game/FrameChecker.kt`](android/app/src/main/java/com/fetch/app/game/FrameChecker.kt) | Frame check, tie-break, model download | from the policy (`OnDeviceConfig(mode)`) |
+| [`android/.../ai/NameObject.kt`](android/app/src/main/java/com/fetch/app/ai/NameObject.kt), [`Debrief.kt`](android/app/src/main/java/com/fetch/app/ai/Debrief.kt), [`coop/Speak.kt`](android/app/src/main/java/com/fetch/app/coop/Speak.kt) | Point and learn, debrief, co-op speaking | from the policy |
 
 Every call goes through one router per platform ([`router.ts`](web/src/ai/router.ts), [`Router.kt`](android/app/src/main/java/com/fetch/app/ai/Router.kt))
 that records the stage, where it actually ran (the SDK's `inferenceSource`), latency and bytes. That feeds the
@@ -111,7 +143,8 @@ in-game **How it works** panel and the evals.
 Also used: **App Check** (reCAPTCHA Enterprise on web, reCAPTCHA on Android so sideloaded APKs work, limited-use
 tokens), **Anonymous Auth**, **Firestore** (progress sync with offline persistence, co-op rooms, a daily
 generation cap enforced by [security rules](firestore.rules)), **Remote Config** (models, cadence, thresholds,
-help timings, kill switch, cap — [template](remoteconfig.template.json)), **Hosting**.
+help timings, kill switch, cap, per-stage policy overrides, the on-device speed limit —
+[template](remoteconfig.template.json)), **Hosting**.
 
 ## Model proposes, code verifies
 
@@ -127,6 +160,9 @@ help timings, kill switch, cap — [template](remoteconfig.template.json)), **Ho
 - **Voices** are generated in one take per mission and cut into clips in code; each clip's length is checked
   against its text, and anything that fails falls back to the device's own voice.
 - **Co-op speech** passes only with enough of the right words, even if the model says "close enough".
+- **Hints, debriefs and suggested sentences** must be in the target language, at your level, and must not give the
+  answer away. **Point and learn** refuses anything on the deny list and checks the word, the command and the
+  camera question.
 
 ## Results
 
@@ -140,21 +176,28 @@ All numbers come from scripts in [`/eval`](eval); each links to its raw output.
 | Per 15-min session, cloud-only design | 600 frames, ~21 MB of camera data off the device, ~$0.126 | [`session-cost.mjs`](eval/session-cost.mjs) → [results](eval/results/session-cost-2026-11-20.json) |
 | Per 15-min session, Fetch on-device | 1 frame (~36 KB), ~$0.005 | same (prices: Gemini API pricing page, 2026-11-20) |
 | Cloud frame-check latency (laptop, Lagos) | median ~10 s (2.1–20 s, n=10) | [`web-latency.mjs`](eval/web-latency.mjs) → [results](eval/results/web-latency-2026-11-19T13-48-21-344Z.json) |
-| On-device frame-check latency and accuracy | **TBD** — see limits | [`eval:accuracy`](eval/frame-accuracy.eval.ts), [Test Lab probe](eval/results/testlab-2026-11-20) |
+| On-device frame check, CPU-only laptop (Chrome, Gemini Nano 4 flag, 2-core i7-6500U, 16 GB) | **47 s and 65 s** (n=2, read from the app's badge) — too slow for live play, hence the speed-aware policy | in-app; per-variant timings: [speed lab](web/src/ui/SpeedLab.tsx) (TBD) |
+| On-device vs cloud accuracy on labelled frames | **TBD** (shared runs from the in-app benchmark) | [`#/bench`](web/src/ui/Bench.tsx) → [`bench-report.mjs`](eval/bench-report.mjs) |
 | Small learner trial (n≈5) | **TBD** | [`docs/TRIAL.md`](docs/TRIAL.md), [`trial-analysis.mjs`](eval/trial-analysis.mjs) |
 
 The 10-second cloud check is the strongest argument for on-device: watching someone act out a sentence needs a
 check every second or two, not every ten.
 
-Tests: 90 web unit tests, 23 Android unit tests, 15 Firestore security-rule tests (emulator), and 6 Playwright
-end-to-end tests — the demo mission, creating a mission, the help ladder, offline play, record-then-replay, and a
-two-player co-op game on the Firestore emulator — all in [CI](.github/workflows/ci.yml).
+Tests ([`tests/`](tests/README.md); one command: `npm run test:all`): 217 web unit tests, including property-based
+fuzzing and golden tests on real model replies; 35 Android unit tests (the Kotlin policy is checked against the same
+1,440 cases); 18 Firestore security-rule tests; and 11 Playwright end-to-end tests (demo mission, creating a
+mission, help ladder, offline, record-then-replay, private camera mode with no frame reaching the cloud, speaking
+on the device and through Gemini, point and learn, the benchmark, and two-player co-op on the emulator), all in
+[CI](.github/workflows/ci.yml). The decision code has a 90% coverage floor.
 
 ## Platforms
 
 | | Web (Chrome) | Android |
 |---|---|---|
 | Solo missions, help ladder, scorecard | ✓ | ✓ |
+| Hybrid policy (identical decisions) | ✓ | ✓ |
+| Private camera mode, receipt, debrief, point and learn | ✓ | ✓ |
+| Say what you did, hints, speed lab, benchmark | ✓ | — |
 | Create a mission from your room | ✓ | — (play web-created missions on web) |
 | Co-op Relay (web ↔ Android) | ✓ | ✓ |
 | Frame checks on-device | Gemini Nano in Chrome | Gemini Nano via AICore |
@@ -178,16 +221,19 @@ Android: open `android/` in Android Studio, or `./gradlew :app:assembleDebug` (J
 
 ## Honest limits
 
-- **On-device AI hasn't run on real hardware yet.** The developer's laptop and phone can't run Gemini Nano, and
-  Firebase Test Lab's Pixel 9 Pro and Galaxy S24 report it unavailable (lab phones have account sync off, so
-  AICore is never configured — [details](eval/results/testlab-2026-11-20)). The on-device path is built and
-  tested with stubs; real on-device latency and accuracy are TBD.
+- **On-device AI is slow on our hardware.** Gemini Nano 4 ran for real in Chrome on the developer's CPU-only
+  laptop (frame checks and hints), but took 47–65 s per frame check, so live checks there go to the cloud. The
+  developer's phone can't run Nano, and Firebase Test Lab phones report it unavailable
+  ([details](eval/results/testlab-2026-11-20)). On-device accuracy is TBD.
 - **Frame checks can be fooled** — by a photo of keys in a shoe, for example. The 2-of-3 vote stops single
   lucky frames, not determined cheating.
 - **Cloud mode is slow** (~10 s per check) and the free tier limits voices to about 10 requests per model per
   day; when they run out, the device's own voice is used.
 - **French and German** missions are generated and validated but haven't been reviewed by native speakers.
-- **Speech recognition in Chrome** may send audio to Google's speech service; Fetch only uses the text.
+- **Speech:** on-device recognition needs Chrome's language pack; without it, a short recording goes to Gemini
+  through Firebase AI Logic. On Android, co-op speech uses the phone's own recognizer.
+- **Developer tooling:** [`split_takes.py`](web/scripts/split_takes.py) uses the open-source Whisper model on the
+  developer's machine to check the pre-made demo voice clips. It is not part of the app.
 - **Missions are 5–8 steps**, not longer, to keep a first game under 3 minutes and within free quotas.
 - **Small trial** (n≈5, when run) can describe, not prove.
 
