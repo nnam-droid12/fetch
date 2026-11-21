@@ -332,3 +332,16 @@ a.ghost { text-decoration: none; display: inline-flex; align-items: center; }
 .receipt th:not(:first-child), .receipt td:not(:first-child) { text-align: right; width: 22%; }
 .receipt td { padding: 8px 0; border-bottom: 1px solid #2c2552; vertical-align: top; }
 .receipt .why { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+
+/* "Say what you did" */
+.speakback { position: absolute; inset: auto 16px 16px 16px; z-index: 6; max-width: 560px; margin: 0 auto; padding: 22px; border-radius: 20px; background: var(--ink-2); border: 2px solid var(--amber); box-shadow: 0 20px 60px #0008; animation: rise 0.35s ease-out; }
+.speakback h2 { font-size: 1.9rem; margin: 4px 0 6px; }
+.speakback .heard { font-size: 1.25rem; min-height: 1.6em; color: var(--paper); }
+.speakback .verdict.ok { color: var(--mint); font-weight: 700; }
+.speakback .verdict.no { color: var(--amber); font-weight: 700; }
+.speakback .better b { color: var(--paper); font-size: 1.1rem; }
+.speakback .speech-where { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.speakback button.link { background: none; border: 0; color: var(--amber); text-decoration: underline; font: inherit; cursor: pointer; padding: 8px 0; min-height: 44px; }
+.spoken-line { font-size: 1.05rem; }
+@keyframes rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .speakback { animation: none; } }

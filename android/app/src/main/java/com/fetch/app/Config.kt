@@ -24,6 +24,7 @@ object Config {
         "cloud_generation_enabled" to true,
         "daily_mission_cap" to 5L,
         "policy_overrides" to "{}",
+        "speak_back_every" to 3L,
     )
 
     private val rc by lazy {

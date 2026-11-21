@@ -26,6 +26,8 @@ test("a recorded session replays through the real game logic, labelled REPLAY, w
   );
 
   // 1. Record.
+  // Speaking practice ("Say what you did") is tested in speak-back.spec.ts; skip it here.
+  await page.addLocatorHandler(page.getByRole("dialog", { name: "Say what you did" }), (d) => d.getByRole("button", { name: "Skip" }).click());
   await page.goto("/");
   await page.getByRole("button", { name: "Play the demo mission" }).click();
   await expect(page.getByText("● REC")).toBeVisible();

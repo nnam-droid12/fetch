@@ -46,7 +46,7 @@ describe("hybrid policy — other stages", () => {
 });
 
 describe("hybrid policy — properties over every situation", () => {
-  const stages: Stage[] = ["frame_check", "tie_break", "feedback", "speak_check", "mission_write"];
+  const stages: Stage[] = ["frame_check", "tie_break", "feedback", "speak_check", "speak_back", "mission_write"];
   const devices: DeviceModel[] = ["available", "downloadable", "downloading", "unavailable", "no-api"];
   const all: Situation[] = devices.flatMap((device) =>
     [true, false].flatMap((online) => [true, false].flatMap((deviceDistrusted) => [true, false].map((cloudQuotaExhausted) => ({ online, device, deviceDistrusted, cloudQuotaExhausted })))),

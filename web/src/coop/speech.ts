@@ -1,6 +1,7 @@
 /**
  * Speech to text for the co-op Handler, via the browser's Web Speech API (Chrome desktop and Android).
- * Note: Chrome's recognizer may use Google's speech service; only the transcript is used, never audio.
+ * Where Chrome supports it, recognition runs on the device (processLocally, after a one-time language
+ * pack install); otherwise Chrome's recognizer uses Google's speech service. Only the transcript is used.
  *
  * Android Chrome quirks handled here: it stops at the first short pause (we keep listening until the
  * player taps "done", restarting the recognizer when it ends early), and its results can be cumulative
@@ -20,6 +21,8 @@ interface RecognitionEvent {
 }
 interface Recognition {
   lang: string;
+  /** Chrome on-device recognition (language pack installed via SpeechRecognition.install). */
+  processLocally?: boolean;
   continuous: boolean;
   interimResults: boolean;
   maxAlternatives: number;
@@ -29,7 +32,11 @@ interface Recognition {
   start(): void;
   stop(): void;
 }
-type RecognitionCtor = new () => Recognition;
+type LocalOptions = { langs: string[]; processLocally: boolean };
+type RecognitionCtor = (new () => Recognition) & {
+  available?: (o: LocalOptions) => Promise<string>;
+  install?: (o: LocalOptions) => Promise<boolean>;
+};
 
 const BCP47: Record<string, string> = { es: "es-ES", fr: "fr-FR", de: "de-DE" };
 /** Stop listening on our own after this long, even if the player never taps "done". */
@@ -41,6 +48,41 @@ function ctor(): RecognitionCtor | undefined {
 }
 
 export const canListen = () => ctor() !== undefined;
+
+/** Where speech recognition would run for this language. */
+export type SpeechWhere = "on-device" | "downloadable" | "cloud" | "none";
+
+export async function speechWhere(lang: string): Promise<SpeechWhere> {
+  const C = ctor();
+  if (!C) return "none";
+  if (!C.available) return "cloud";
+  // Under automation, Playwright's Chromium crashes the tab on the native on-device check (no speech
+  // component); real Chrome answers normally. Automated browsers report "cloud" instead of probing.
+  if (navigator.webdriver && /\[native code\]/.test(Function.prototype.toString.call(C.available))) return "cloud";
+  try {
+    const a = await C.available({ langs: [BCP47[lang] ?? lang], processLocally: true });
+    if (a === "available") return "on-device";
+    if (a === "downloadable" || a === "downloading") return "downloadable";
+  } catch {
+    /* older Chrome: no on-device recognition */
+  }
+  return "cloud";
+}
+
+/** Download the on-device language pack (call from a user gesture). Resolves true when installed. */
+export async function installOnDeviceSpeech(lang: string): Promise<boolean> {
+  const C = ctor();
+  if (!C?.install) return false;
+  try {
+    return await C.install({ langs: [BCP47[lang] ?? lang], processLocally: true });
+  } catch {
+    return false;
+  }
+}
+
+/** Every recognition session, for the privacy receipt (speech isn't a model call, so not in the router). */
+const uses: { at: number; local: boolean }[] = [];
+export const speechUsesSince = (t: number) => uses.filter((u) => u.at >= t);
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 
@@ -65,9 +107,10 @@ export interface Listening {
   stop: () => void;
 }
 
-export function listen(lang: string, onPartial?: (text: string) => void, now: () => number = () => Date.now()): Listening {
+export function listen(lang: string, onPartial?: (text: string) => void, now: () => number = () => Date.now(), opts: { local?: boolean } = {}): Listening {
   const Ctor = ctor();
   if (!Ctor) return { result: Promise.reject(new Error("Speech recognition isn't available in this browser")), stop: () => {} };
+  uses.push({ at: Date.now(), local: !!opts.local });
   const started = now();
   let finalText = "";
   let interim = "";
@@ -81,6 +124,7 @@ export function listen(lang: string, onPartial?: (text: string) => void, now: ()
   const begin = () => {
     rec = new Ctor();
     rec.lang = BCP47[lang] ?? lang;
+    if (opts.local) rec.processLocally = true;
     rec.continuous = true;
     rec.interimResults = true;
     rec.maxAlternatives = 1;

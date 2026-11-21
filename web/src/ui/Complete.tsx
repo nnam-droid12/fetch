@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { router, type CallLog } from "../ai/router";
 import { buildReceipt, formatBytes, STAGE_LABEL } from "../ai/receipt";
 import { cfg } from "../config";
+import { speechUsesSince } from "../coop/speech";
 import type { Mission } from "../mission/types";
 import type { MissionResult } from "./Play";
 import { useProgress } from "../progress/store";
@@ -23,7 +24,7 @@ export function Complete({
   const [logs, setLogs] = useState<readonly CallLog[]>([]);
   useEffect(() => router.subscribe(setLogs), []);
   const progress = useProgress();
-  const r = buildReceipt(logs, result.startedAt, result.seconds, cfg("check_interval_ms_device"));
+  const r = buildReceipt(logs, result.startedAt, result.seconds, cfg("check_interval_ms_device"), speechUsesSince(result.startedAt));
   const m = Math.floor(result.seconds / 60);
   const by = (o: string) => [...new Map(result.words.filter((w) => w.outcome === o).map((w) => [w.lemma, w])).values()];
   const proven = by("proven");
@@ -41,6 +42,12 @@ export function Complete({
         {mission.title} · {m > 0 ? `${m} min ` : ""}
         {result.seconds % 60} s · {result.points}/{result.maxPoints} points · {days}-day streak
       </p>
+
+      {result.spoken.asked > 0 && (
+        <p className="spoken-line">
+          🎤 You said what you did <b>{result.spoken.understood}</b> of {result.spoken.asked} time{result.spoken.asked > 1 ? "s" : ""} (+{result.spoken.understood} points)
+        </p>
+      )}
 
       <section aria-label="Words" className="word-groups">
         {proven.length > 0 && (

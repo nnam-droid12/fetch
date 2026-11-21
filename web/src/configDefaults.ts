@@ -18,4 +18,5 @@ export const DEFAULTS = {
   cloud_generation_enabled: true,
   daily_mission_cap: 5,
   policy_overrides: "{}",
+  speak_back_every: 3,
 } as const;

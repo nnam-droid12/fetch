@@ -11,6 +11,9 @@ import { cfg } from "../config";
 import { getProgress } from "../progress/store";
 import { useReplayChecker } from "../replay/useReplayChecker";
 import { coach } from "../ai/coach";
+import { asksAfter } from "../ai/speakBack";
+import { canListen } from "../coop/speech";
+import { SpeakBack, type SpeakBackResult } from "./SpeakBack";
 import { tokens, type Language, type Level } from "../mission/level";
 import type { ReplayBundle, ReplayEvent } from "../replay/replay";
 import themes from "../../../shared/themes.json";
@@ -29,6 +32,8 @@ export interface MissionResult {
   points: number;
   maxPoints: number;
   seconds: number;
+  /** "Say what you did": how many times it was asked, and how many answers described the action. */
+  spoken: { asked: number; understood: number };
   /** Wall-clock start (Date.now()), so the receipt counts only this mission's model calls. */
   startedAt: number;
   /** Present when this session was recorded for Replay mode. */
@@ -41,7 +46,7 @@ export interface ReplaySource {
   videoUrl: string;
 }
 
-type Phase = "camera" | "speaking" | "acting" | "success" | "finale";
+type Phase = "camera" | "speaking" | "acting" | "success" | "speakback" | "finale";
 interface Help {
   slowPlayed: boolean;
   transcript: boolean;
@@ -78,11 +83,14 @@ export function Play({
   const points = useRef(0);
   const started = useRef(0);
   const startedAt = useRef(0);
+  const spoken = useRef({ asked: 0, understood: 0 });
+  const speakBackDone = useRef<(r: SpeakBackResult) => void>(null);
   const recorder = useRef<MediaRecorder | null>(null);
   const chunks = useRef<Blob[]>([]);
   const recordStart = useRef(0);
   const recorded = useRef<ReplayEvent[]>([]);
-  const { voiceRate, proofFrames } = getProgress().settings;
+  const { voiceRate, proofFrames, speakBack: speakBackSetting } = getProgress().settings;
+  const speakBackOn = speakBackSetting !== false;
 
   const step = mission.steps[stepIndex];
   const speaker = step ? castById(mission, step.speaker) : mission.cast[0];
@@ -223,6 +231,17 @@ export function Play({
       void (async () => {
         if (praise) await speak(praise.id, praise.line);
         await new Promise((r) => setTimeout(r, 500));
+        if (!replay && speakBackOn && canListen() && asksAfter(stepIndex, mission.steps.length, cfg("speak_back_every"))) {
+          setPhase("speakback");
+          const r = await new Promise<SpeakBackResult>((resolve) => (speakBackDone.current = resolve));
+          if (!r.skipped) {
+            spoken.current.asked++;
+            if (r.understood) {
+              spoken.current.understood++;
+              points.current += 1;
+            }
+          }
+        }
         if (isFinal) {
           setPhase("finale");
           await speak(mission.finale.id, mission.finale.line);
@@ -233,6 +252,7 @@ export function Play({
             maxPoints: mission.steps.length * POINTS.proven,
             seconds: Math.round((performance.now() - started.current) / 1000),
             startedAt: startedAt.current,
+            spoken: spoken.current,
             recording: await finishRecording(),
           });
         } else {
@@ -244,7 +264,7 @@ export function Play({
         }
       })();
     },
-    [step, stepIndex, isFinal, mission, speak, onDone, help, proofFrames, finishRecording],
+    [step, stepIndex, isFinal, mission, speak, onDone, help, proofFrames, finishRecording, replay, speakBackOn],
   );
 
   const liveChecker = useFrameChecker({
@@ -350,6 +370,17 @@ export function Play({
             Try again
           </button>
         </div>
+      )}
+
+      {phase === "speakback" && step && (
+        <SpeakBack
+          key={step.id}
+          step={step}
+          language={mission.language as Language}
+          level={(mission.level as Level) ?? "A1"}
+          speaker={speaker?.name ?? ""}
+          onDone={(r) => speakBackDone.current?.(r)}
+        />
       )}
 
       {phase === "success" && (

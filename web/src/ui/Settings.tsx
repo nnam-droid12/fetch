@@ -44,6 +44,13 @@ export function Settings({ onBack }: { onBack: () => void }) {
 
       <section className="setting-row">
         <label>
+          <input type="checkbox" checked={settings.speakBack !== false} onChange={(e) => updateSettings({ speakBack: e.target.checked })} />
+          Speaking practice: after some steps, say what you did (your voice is turned into text on this device where Chrome supports it)
+        </label>
+      </section>
+
+      <section className="setting-row">
+        <label>
           <input type="checkbox" checked={!!settings.seated} onChange={(e) => updateSettings({ seated: e.target.checked })} />
           Seated mode: every step within arm&apos;s reach, no standing up (for wheelchair users, older learners or a small space)
         </label>

@@ -15,6 +15,8 @@ export interface Settings {
   voiceRate: number;
   /** Keep proof frames on the scorecard (they never leave the device either way). */
   proofFrames: boolean;
+  /** Ask "what did you do?" after some steps (speaking practice). On unless turned off. */
+  speakBack?: boolean;
   /** Seated mode: missions only use things within arm's reach and seated gestures. */
   seated?: boolean;
   /** Record the next mission (camera video + model decisions) as a Replay-mode session. */

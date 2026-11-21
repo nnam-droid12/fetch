@@ -68,6 +68,8 @@ test("a player creates a mission from their room and completes it", async ({ pag
 
   await page.route("https://identitytoolkit.googleapis.com/**", (r) => r.abort());
   await page.addInitScript(() => localStorage.setItem("fetch.progress.v1", JSON.stringify({ settings: { onboarded: true, language: "es", level: "A1", voiceRate: 1, proofFrames: true }, vocab: {}, playDays: [], history: [] })));
+  // Speaking practice ("Say what you did") is tested in speak-back.spec.ts; skip it here.
+  await page.addLocatorHandler(page.getByRole("dialog", { name: "Say what you did" }), (d) => d.getByRole("button", { name: "Skip" }).click());
   await page.goto("/");
   await page.getByRole("button", { name: "Create a mission" }).click();
   await page.waitForFunction(() => (document.querySelector(".snap video") as HTMLVideoElement | null)?.videoWidth);

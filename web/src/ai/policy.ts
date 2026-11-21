@@ -13,6 +13,7 @@ export type Stage =
   | "tie_break" // one cloud confirmation of the final step
   | "feedback" // a short "not yet" nudge in the target language
   | "speak_check" // co-op: did the player say the right thing?
+  | "speak_back" // solo: the player says what they just did; judge meaning, suggest a natural version
   | "mission_write"; // write a mission (cloud template online; on-device offline)
 
 export type DeviceModel = "available" | "downloadable" | "downloading" | "unavailable" | "no-api";
@@ -58,6 +59,7 @@ export function decide(stage: Stage, s: Situation, override?: string): Decision 
       return { mode: "skip", reason: "no on-device model: show the model's short note instead of spending a cloud call" };
 
     case "speak_check":
+    case "speak_back":
       if (deviceReady(s)) return { mode: InferenceMode.PREFER_ON_DEVICE, reason: "text-only check on the device" };
       if (cloudReady(s)) return { mode: InferenceMode.ONLY_IN_CLOUD, reason: "no on-device model: cloud" };
       return { mode: "skip", reason: "no model available: decide on the word match alone" };

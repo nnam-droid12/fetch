@@ -26,6 +26,8 @@ test("a player completes the demo mission", async ({ page }) => {
   });
 
   await page.route("https://identitytoolkit.googleapis.com/**", (r) => r.abort());
+  // Speaking practice ("Say what you did") is tested in speak-back.spec.ts; skip it here.
+  await page.addLocatorHandler(page.getByRole("dialog", { name: "Say what you did" }), (d) => d.getByRole("button", { name: "Skip" }).click());
   await page.goto("/");
   // First run: onboarding (what Fetch is → language + placement → privacy).
   await page.getByRole("button", { name: "Let's set you up" }).click();
