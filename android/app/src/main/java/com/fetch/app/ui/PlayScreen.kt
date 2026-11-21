@@ -61,6 +61,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import com.fetch.app.Config
 import com.fetch.app.ai.ASK
+import com.fetch.app.ai.Coach
 import com.fetch.app.ai.SpeakBackJudge
 import com.fetch.app.ai.SpeakBackVerdict
 import com.fetch.app.ai.asksAfter
@@ -105,6 +106,8 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
     var points by remember { mutableIntStateOf(0) }
     val started = remember { System.currentTimeMillis() }
     var speakBackDone by remember { mutableStateOf<CompletableDeferred<Boolean>?>(null) }
+    var hint by remember { mutableStateOf<Pair<Int, String>?>(null) }
+    var lastCoach by remember { mutableLongStateOf(0L) }
     val step = mission.steps.getOrNull(stepIndex)
     val ladder = Ladder(Config.long("help_slow_ms"), Config.long("help_transcript_ms"), Config.long("help_translation_ms"))
     val rung = if (phase == Phase.ACTING) rungAt(now - actingSince, ladder) else 0
@@ -152,6 +155,15 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
             plays = 1
             stepIndex++
         }
+    }
+
+    // On-device coach: when the camera says "not yet", Gemini Nano writes a short target-language hint.
+    val problem = cs.lastCheck?.takeIf { phase == Phase.ACTING && !it.done && it.problem.isNotBlank() }?.problem
+    LaunchedEffect(problem, stepIndex) {
+        val s = step ?: return@LaunchedEffect
+        if (problem == null || System.currentTimeMillis() - lastCoach < 8000) return@LaunchedEffect
+        lastCoach = System.currentTimeMillis()
+        Coach.hint(router, s.line, problem, cs.lastCheck?.seen.orEmpty(), mission.language, mission.level)?.let { hint = stepIndex to it }
     }
 
     // Help-ladder clock and rung 1 (slow line).
@@ -264,6 +276,9 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
             }
             cs.lastCheck?.takeIf { phase == Phase.ACTING && !it.done && it.problem.isNotBlank() }?.let {
                 Text("Not yet — ${it.problem}", color = Palette.Amber, fontSize = 13.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
+            }
+            hint?.takeIf { it.first == stepIndex && phase == Phase.ACTING }?.let {
+                Text("ON-DEVICE COACH · ${it.second}", color = Palette.Mint, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.align(Alignment.CenterHorizontally))
             }
             if (cs.deviceDistrusted) Text("On-device AI gave unusable answers — checking in the cloud instead.", color = Palette.Amber, fontSize = 12.sp)
             if (cs.paused != null && phase == Phase.ACTING) {
