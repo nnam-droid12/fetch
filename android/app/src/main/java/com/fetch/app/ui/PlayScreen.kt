@@ -55,7 +55,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import com.fetch.app.Config
+import com.fetch.app.ai.ASK
+import com.fetch.app.ai.SpeakBackJudge
+import com.fetch.app.ai.SpeakBackVerdict
+import com.fetch.app.ai.asksAfter
+import com.fetch.app.coop.Speech
+import kotlinx.coroutines.CompletableDeferred
 import com.fetch.app.ai.RanOn
 import com.fetch.app.ai.Router
 import com.fetch.app.audio.Voice
@@ -71,7 +81,7 @@ import kotlinx.coroutines.launch
 data class WordResult(val lemma: String, val outcome: Outcome, val gloss: String)
 data class MissionResult(val words: List<WordResult>, val points: Int, val maxPoints: Int, val seconds: Int, val proof: List<Bitmap>, val startedAt: Long = 0)
 
-private enum class Phase { CAMERA, SPEAKING, ACTING, SUCCESS, FINALE }
+private enum class Phase { CAMERA, SPEAKING, ACTING, SUCCESS, SPEAKBACK, FINALE }
 
 @Composable
 fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit, onExit: () -> Unit) {
@@ -94,6 +104,7 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
     val proof = remember { mutableListOf<Bitmap>() }
     var points by remember { mutableIntStateOf(0) }
     val started = remember { System.currentTimeMillis() }
+    var speakBackDone by remember { mutableStateOf<CompletableDeferred<Boolean>?>(null) }
     val step = mission.steps.getOrNull(stepIndex)
     val ladder = Ladder(Config.long("help_slow_ms"), Config.long("help_transcript_ms"), Config.long("help_translation_ms"))
     val rung = if (phase == Phase.ACTING) rungAt(now - actingSince, ladder) else 0
@@ -125,6 +136,14 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
         ToneGenerator(AudioManager.STREAM_MUSIC, 80).startTone(ToneGenerator.TONE_PROP_ACK, 250)
         mission.praise.getOrNull(stepIndex % mission.praise.size)?.let { say(it.id, it.line) }
         delay(400)
+        // "Say what you did": every Nth step and the last one (Remote Config speak_back_every).
+        if (asksAfter(stepIndex, mission.steps.size, Config.long("speak_back_every").toInt())) {
+            val done = CompletableDeferred<Boolean>()
+            speakBackDone = done
+            phase = Phase.SPEAKBACK
+            if (done.await()) points += 1
+            speakBackDone = null
+        }
         if (stepIndex == mission.steps.lastIndex) {
             phase = Phase.FINALE
             say(mission.finale.id, mission.finale.line)
@@ -174,6 +193,12 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
                     Text("✓", color = Palette.Ink, fontSize = 64.sp, fontWeight = FontWeight.Bold)
                 }
                 Text(mission.praise.getOrNull(stepIndex % mission.praise.size)?.line ?: "", color = Palette.Paper, fontSize = 36.sp, fontWeight = FontWeight.ExtraBold)
+            }
+        }
+
+        speakBackDone?.let { done ->
+            if (phase == Phase.SPEAKBACK && step != null) {
+                SpeakBackCard(router, mission, step.line, step.line_en, mission.speaker(step.speaker).name, voice) { understood -> done.complete(understood) }
             }
         }
 
@@ -282,3 +307,70 @@ internal fun CameraPreview(onReady: (PreviewView) -> Unit) {
         },
     )
 }
+
+/** "Say what you did": the character asks, the player answers out loud, a text model judges the meaning. */
+@Composable
+private fun SpeakBackCard(router: Router, mission: Mission, line: String, lineEn: String, speaker: String, voice: Voice, onDone: (Boolean) -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var hasMic by remember { mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) }
+    val askMic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { hasMic = it }
+    var stage by remember { mutableStateOf("ask") }
+    var heard by remember { mutableStateOf("") }
+    var verdict by remember { mutableStateOf<SpeakBackVerdict?>(null) }
+    var tries by remember { mutableIntStateOf(0) }
+    val ask = ASK[mission.language] ?: "?"
+    val where = remember { Speech.where(context) }
+    LaunchedEffect(Unit) { voice.play("none", ask, mission.language) }
+
+    fun answer() {
+        scope.launch {
+            stage = "listening"
+            heard = ""
+            val text = Speech.listenOnce(context, router, mission.language) { heard = it }
+            heard = text
+            stage = "judging"
+            verdict = SpeakBackJudge.judge(router, line, lineEn, text, mission.language, mission.level)
+            tries++
+            stage = "verdict"
+            verdict?.better?.let { voice.play("none", it, mission.language, 0.9f) }
+        }
+    }
+
+    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.55f)), contentAlignment = Alignment.BottomCenter) {
+        Column(
+            Modifier.fillMaxWidth().safeDrawingPadding().padding(12.dp).clip(RoundedCornerShape(20.dp)).background(Palette.Ink2).border(2.dp, Palette.Amber, RoundedCornerShape(20.dp)).padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text("${speaker.uppercase()} ASKS", color = Palette.Amber, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text(ask, color = Palette.Paper, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
+            Text("Say what you just did, out loud, in the language you're learning.", color = Palette.Muted, fontSize = 14.sp)
+            Text(
+                if (where == Speech.Where.ON_DEVICE) "SPEECH: ON THIS PHONE" else "SPEECH: GEMINI, CLOUD",
+                color = Palette.Ink,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(if (where == Speech.Where.ON_DEVICE) Palette.Mint else Palette.Sky).padding(horizontal = 8.dp, vertical = 3.dp),
+            )
+            when (stage) {
+                "ask" -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (hasMic) Cta("🎤 Answer", ::answer) else Cta("Allow microphone", { askMic.launch(Manifest.permission.RECORD_AUDIO) })
+                    OutlinedButton(onClick = { onDone(false) }, modifier = Modifier.height(52.dp)) { Text("Skip", color = Palette.Amber) }
+                }
+                "listening" -> Text(heard.ifBlank { "Listening…" }, color = Palette.Paper, fontSize = 18.sp)
+                "judging" -> Text("Checking what you said…", color = Palette.Paper, fontSize = 18.sp)
+                "verdict" -> verdict?.let { v ->
+                    Text("“${heard.ifBlank { "…" }}”", color = Palette.Paper, fontSize = 18.sp)
+                    Text(if (v.understood) "✓ That's what you did!" else if (heard.isBlank()) "I didn't hear anything." else "Not quite what you did.", color = if (v.understood) Palette.Mint else Palette.Amber, fontWeight = FontWeight.Bold)
+                    v.better?.let { Text("Say it like this: $it", color = Palette.Paper) }
+                    v.tip?.let { Text(it, color = Palette.Muted, fontSize = 13.sp) }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (!v.understood && tries < 2) OutlinedButton(onClick = ::answer, modifier = Modifier.height(52.dp)) { Text("Try again", color = Palette.Amber) }
+                        Cta("Continue", { onDone(v.understood) })
+                    }
+                }
+            }
+        }
+    }
+}
+

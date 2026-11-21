@@ -149,11 +149,10 @@ private fun HandlerView(r: Room, mission: Mission, router: Router) {
         when {
             r.phase == "said" -> Text("✓ Said! Now your partner has to do it.", color = Palette.Mint, fontWeight = FontWeight.Bold)
             !hasMic -> Cta("Allow microphone", { askMic.launch(Manifest.permission.RECORD_AUDIO) })
-            !Speech.available(context) -> Cta("I said it out loud", { scope.launch { runCatching { Rooms.markSaid(r.code, "(no speech recognition: self-reported)") } } })
-            else -> Cta(if (listening) "Listening…" else "🎙 Say it to your partner", {
+            else -> Cta(if (listening) (if (Speech.where(context) == Speech.Where.ON_DEVICE) "Listening…" else "Recording…") else "🎙 Say it to your partner", {
                 scope.launch {
                     listening = true; partial = ""
-                    val heard = Speech.listenOnce(context, r.language) { partial = it }
+                    val heard = Speech.listenOnce(context, router, r.language) { partial = it }
                     listening = false
                     if (heard.isBlank()) return@launch
                     val (v, log) = SpeakCheck.check(router, step.line, heard)

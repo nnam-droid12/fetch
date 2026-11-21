@@ -44,6 +44,9 @@ val STAGE_LABEL = mapOf(
     "tie_break" to "Double-checks",
     "speak_check" to "Speaking checks",
     "debrief" to "Coach's debrief",
+    "speak_back" to "Saying what you did",
+    "transcribe" to "Your voice, transcribed by Gemini",
+    "name_object" to "Naming objects",
 )
 
 private val CAMERA = setOf("frame_check", "tie_break", "name_object")
