@@ -61,6 +61,10 @@ Also in the app:
   more natural sentence back. Speaking, not just listening.
 - **Point and learn.** Hold up any everyday object; hear its name in Spanish, French or German, then do a
   one-line command with it, verified by the camera.
+- **Hands-free play.** Your hands are busy holding the keys, so say "again", "slower", "words", "English" or
+  "skip" (or *"otra vez"*, *"más despacio"*…) instead of tapping. Heard only by the on-device speech recognizer.
+- **Accessibility settings:** captions from the start with no points penalty (for hard-of-hearing learners),
+  larger text, high contrast, less motion.
 - **Seated mode** keeps every step within arm's reach (wheelchair users, older learners, small rooms), and the
   **First Visit** story practises a newcomer's first appointment at a doctor's practice.
 - **What left your device:** every scorecard ends with a receipt of each AI call, where it ran and why, and what
@@ -199,6 +203,7 @@ on the device and through Gemini, point and learn, the benchmark, and two-player
 | Hybrid policy (identical decisions) | ✓ | ✓ |
 | Private camera mode, receipt, debrief, point and learn | ✓ | ✓ |
 | Say what you did, on-device hints | ✓ | ✓ |
+| Hands-free voice commands, captions from the start | ✓ | ✓ (text size and contrast follow the phone) |
 | Speed lab, benchmark | ✓ | — |
 | Create a mission from your room | ✓ | — (play web-created missions on web) |
 | Co-op Relay (web ↔ Android) | ✓ | ✓ |
