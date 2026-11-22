@@ -19,6 +19,13 @@ export interface Settings {
   speakBack?: boolean;
   /** Private camera mode: camera frames are only ever checked on this device (never in the cloud). */
   privateCamera?: boolean;
+  /** Hands-free play: spoken commands (again, slower, words, English, skip), recognised on the device only. */
+  handsFree?: boolean;
+  /** Accessibility: text size, high contrast, captions from the start (no penalty), less motion. */
+  textSize?: "normal" | "large" | "xlarge";
+  highContrast?: boolean;
+  captionsAlways?: boolean;
+  reduceMotion?: boolean;
   /** Seated mode: missions only use things within arm's reach and seated gestures. */
   seated?: boolean;
   /** Record the next mission (camera video + model decisions) as a Replay-mode session. */

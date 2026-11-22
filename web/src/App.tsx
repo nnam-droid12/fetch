@@ -38,6 +38,15 @@ export function App() {
   const progress = useProgress();
   const [replaySource, setReplaySource] = useState<ReplaySource>();
 
+  // Accessibility settings apply to the whole page (styles.css reads these attributes).
+  const { textSize, highContrast, reduceMotion } = progress.settings;
+  useEffect(() => {
+    const el = document.documentElement;
+    el.dataset.text = textSize ?? "normal";
+    el.dataset.contrast = highContrast ? "high" : "normal";
+    el.dataset.motion = reduceMotion ? "reduce" : "normal";
+  }, [textSize, highContrast, reduceMotion]);
+
   useEffect(() => {
     const onHash = () => setRoute(location.hash);
     window.addEventListener("hashchange", onHash);

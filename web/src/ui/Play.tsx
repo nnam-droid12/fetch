@@ -14,6 +14,9 @@ import { coach } from "../ai/coach";
 import { asksAfter } from "../ai/speakBack";
 import { canHear } from "../coop/speech";
 import { SpeakBack, type SpeakBackResult } from "./SpeakBack";
+import { useVoiceCommands } from "../game/useVoiceCommands";
+import { COMMAND_HINT, type VoiceCommand } from "../game/voiceCommands";
+import { installOnDeviceSpeech } from "../coop/speech";
 import { tokens, type Language, type Level } from "../mission/level";
 import type { ReplayBundle, ReplayEvent } from "../replay/replay";
 import themes from "../../../shared/themes.json";
@@ -91,7 +94,7 @@ export function Play({
   const chunks = useRef<Blob[]>([]);
   const recordStart = useRef(0);
   const recorded = useRef<ReplayEvent[]>([]);
-  const { voiceRate, proofFrames, speakBack: speakBackSetting } = getProgress().settings;
+  const { voiceRate, proofFrames, speakBack: speakBackSetting, handsFree, captionsAlways } = getProgress().settings;
   const speakBackOn = speakBackSetting !== false;
 
   const step = mission.steps[stepIndex];
@@ -342,6 +345,31 @@ export function Play({
   const canSkip = phase === "acting" && rung >= 1 && (step?.objects.length ?? 0) > 0 && !replay;
   const canTranslate = phase === "acting" && !help.translation && rung >= 3;
 
+  // Hands-free: the same actions as the buttons, by voice, only when the button would be available.
+  const [heardCommand, setHeardCommand] = useState<string>();
+  const onVoice = (c: VoiceCommand) => {
+    if (!step) return;
+    const say = (m: string) => setHeardCommand(m);
+    if (c === "again") {
+      say("Heard: again");
+      void replayLine();
+    } else if (c === "slower") {
+      say("Heard: slower");
+      setHelp((h) => ({ ...h, slowPlayed: true }));
+      void speak(`${step.id}-simple`, step.line_simple, Math.min(voiceRate, 0.9));
+    } else if (c === "words") {
+      if (canShowWords || captionsAlways) setHelp((h) => ({ ...h, transcript: true }));
+      say(canShowWords || captionsAlways ? "Heard: words" : "Words unlock after three listens");
+    } else if (c === "english") {
+      if (canTranslate) setHelp((h) => ({ ...h, transcript: true, translation: true }));
+      say(canTranslate ? "Heard: English" : "English unlocks a little later");
+    } else if (c === "skip") {
+      if (canSkip) onPass("", true);
+      say(canSkip ? "Heard: skip" : "Skip unlocks after a few seconds");
+    }
+  };
+  const handsFreeState = useVoiceCommands({ enabled: !!handsFree && !replay, active: phase === "acting", lang: mission.language, onCommand: onVoice });
+
   return (
     <main className={`play phase-${phase}`}>
       <video ref={videoRef} className={`feed ${checker.inFlight ? "checking" : ""}`} playsInline muted />
@@ -409,9 +437,9 @@ export function Play({
                 <span key={i} style={{ transform: `scaleY(${0.15 + level * (0.6 + 0.4 * Math.sin(i * 1.7 + level * 9))})` }} />
               ))}
             </div>
-            {help.transcript && <p className="transcript">“{step.line}”</p>}
+            {(help.transcript || captionsAlways) && <p className="transcript">“{step.line}”</p>}
             {help.translation && <p className="translation">{step.line_en}</p>}
-            {!help.transcript && (
+            {!help.transcript && !captionsAlways && (
               <p className="hint">
                 {help.slowPlayed ? "That was the slow version. Listen again with ↻." : "Listening game — no subtitles yet."}
               </p>
@@ -444,6 +472,18 @@ export function Play({
 
       <footer className="play-status" aria-live="polite">
         {status && <span className="status-text">{status}</span>}
+        {handsFreeState === "listening" && phase === "acting" && (
+          <span className="handsfree" title="Recognised on this device; your voice isn't sent anywhere">
+            🎙 Hands-free · {COMMAND_HINT}
+          </span>
+        )}
+        {handsFreeState === "needs-pack" && (
+          <button className="link" onClick={() => void installOnDeviceSpeech(mission.language)}>
+            Hands-free needs Chrome&apos;s on-device speech pack — download it
+          </button>
+        )}
+        {handsFreeState === "unavailable" && <span className="nudge">Hands-free needs on-device speech recognition, which this browser doesn&apos;t have.</span>}
+        {heardCommand && phase === "acting" && <span className="status-text">{heardCommand}</span>}
         {checker.lastLog && replay && (
           <span className="badge replay" title="Recorded decision, played back — not a live check">
             REPLAY · recorded {ranOn === InferenceSource.ON_DEVICE ? "on-device" : "in cloud"} · {checker.lastLog.latencyMs} ms

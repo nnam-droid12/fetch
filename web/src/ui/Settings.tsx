@@ -42,6 +42,44 @@ export function Settings({ onBack }: { onBack: () => void }) {
         </label>
       </section>
 
+      <h2 className="settings-group">Accessibility</h2>
+      <section className="setting-row">
+        <label>
+          <input type="checkbox" checked={!!settings.handsFree} onChange={(e) => updateSettings({ handsFree: e.target.checked })} />
+          Hands-free play: say &quot;again&quot;, &quot;slower&quot;, &quot;words&quot;, &quot;English&quot; or &quot;skip&quot; instead of tapping, while your hands are
+          busy (recognised on this device only; needs Chrome&apos;s on-device speech)
+        </label>
+      </section>
+      <section className="setting-row">
+        <label>
+          <input type="checkbox" checked={!!settings.captionsAlways} onChange={(e) => updateSettings({ captionsAlways: e.target.checked })} />
+          Captions from the start, with no points penalty (for hard-of-hearing learners)
+        </label>
+      </section>
+      <section className="setting-row">
+        <label>
+          Text size{" "}
+          <select value={settings.textSize ?? "normal"} onChange={(e) => updateSettings({ textSize: e.target.value as "normal" | "large" | "xlarge" })}>
+            <option value="normal">Normal</option>
+            <option value="large">Large</option>
+            <option value="xlarge">Extra large</option>
+          </select>
+        </label>
+      </section>
+      <section className="setting-row">
+        <label>
+          <input type="checkbox" checked={!!settings.highContrast} onChange={(e) => updateSettings({ highContrast: e.target.checked })} />
+          High contrast
+        </label>
+      </section>
+      <section className="setting-row">
+        <label>
+          <input type="checkbox" checked={!!settings.reduceMotion} onChange={(e) => updateSettings({ reduceMotion: e.target.checked })} />
+          Less motion (also follows your system setting)
+        </label>
+      </section>
+
+      <h2 className="settings-group">Privacy and play</h2>
       <section className="setting-row">
         <label>
           <input type="checkbox" checked={!!settings.privateCamera} onChange={(e) => updateSettings({ privateCamera: e.target.checked })} />

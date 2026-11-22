@@ -375,3 +375,13 @@ button.link { background: none; border: 0; color: var(--amber); text-decoration:
 .speed-results { line-height: 1.6; padding-left: 18px; }
 .speed-results .small { display: block; color: var(--muted); word-break: break-all; }
 .how-speed { color: var(--amber); font-size: 0.82rem; margin: 6px 0; }
+.handsfree { font-size: 0.8rem; color: var(--mint); background: color-mix(in srgb, var(--mint) 14%, transparent); padding: 4px 10px; border-radius: 99px; }
+
+/* Accessibility settings (Settings → Accessibility) */
+html[data-text="large"] #root { zoom: 1.15; }
+html[data-text="xlarge"] #root { zoom: 1.3; }
+html[data-contrast="high"] { --muted: #e9e6ff; --ink-2: #000; --ink-3: #2a2a2a; --paper: #ffffff; --amber: #ffd27a; }
+html[data-contrast="high"] body { background: #000; }
+html[data-contrast="high"] button, html[data-contrast="high"] .speaker-card, html[data-contrast="high"] .create-card { outline: 2px solid #fff; outline-offset: -2px; }
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after { animation: none !important; transition: none !important; }
+.settings-group { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); margin: 22px 0 6px; }

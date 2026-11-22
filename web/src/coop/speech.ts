@@ -223,3 +223,52 @@ export function recordAndTranscribe(lang: string): Listening {
 export function hear(lang: string, where: SpeechWhere | undefined, onPartial?: (text: string) => void): Listening {
   return where === "on-device" ? listen(lang, onPartial, undefined, { local: true }) : recordAndTranscribe(lang);
 }
+
+/**
+ * Hands-free commands: a continuous listener that ONLY runs on the device (processLocally). It hands each
+ * finished phrase to `onPhrase` and keeps listening until stopped. Returns undefined when this browser
+ * can't recognise speech on the device, so voice commands never stream audio to any server.
+ */
+export async function onDeviceCommandListener(lang: string, onPhrase: (text: string) => void): Promise<(() => void) | undefined> {
+  const Ctor = ctor();
+  if (!Ctor || (await speechWhere(lang)) !== "on-device") return undefined;
+  let stopped = false;
+  let rec: Recognition | undefined;
+  const begin = () => {
+    rec = new Ctor();
+    rec.lang = BCP47[lang] ?? lang;
+    rec.processLocally = true;
+    rec.continuous = true;
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.onresult = (e) => {
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const r = e.results[i];
+        if (r?.isFinal) onPhrase(r[0].transcript);
+      }
+    };
+    rec.onerror = (e) => {
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") stopped = true;
+    };
+    rec.onend = () => {
+      if (!stopped) {
+        try {
+          begin();
+        } catch {
+          stopped = true;
+        }
+      }
+    };
+    rec.start();
+  };
+  begin();
+  uses.push({ at: Date.now(), local: true });
+  return () => {
+    stopped = true;
+    try {
+      rec?.stop();
+    } catch {
+      /* already stopped */
+    }
+  };
+}
