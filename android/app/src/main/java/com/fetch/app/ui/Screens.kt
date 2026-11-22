@@ -44,6 +44,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.fetch.app.Config
 import com.fetch.app.ai.CallLog
 import com.fetch.app.ai.Debrief
+import com.fetch.app.ai.Live
 import com.fetch.app.ai.DebriefWord
 import com.fetch.app.ai.DebriefWriter
 import com.fetch.app.ai.Pricing
@@ -148,6 +149,8 @@ fun HomeScreen(
             }
             Switch(checked = privateCamera, onCheckedChange = onPrivateCamera)
         }
+        AccessibilitySwitch("Hands-free play", "Say \"again\", \"slower\", \"words\", \"English\" or \"skip\" while your hands are busy. Uses the phone's on-device speech recognizer only.", Live.handsFree) { Live.handsFree = it }
+        AccessibilitySwitch("Captions from the start", "Show each line as it's spoken, with no points penalty (for hard-of-hearing learners). Text size and contrast follow your phone's settings.", Live.captionsAlways) { Live.captionsAlways = it }
         Text(
             "On supported phones the camera is checked by Gemini Nano on your device; frames don't leave it. Otherwise single frames go to Gemini in the cloud, and the badge says CLOUD.",
             color = Palette.Muted,
@@ -225,6 +228,22 @@ private fun WordGroup(title: String, words: List<WordResult>, color: Color) {
         unique.forEach {
             Text(it.lemma, color = color, fontWeight = FontWeight.SemiBold, modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(Palette.Ink3).padding(horizontal = 12.dp, vertical = 6.dp))
         }
+    }
+}
+
+@Composable
+private fun AccessibilitySwitch(title: String, body: String, initial: Boolean, onChange: (Boolean) -> Unit) {
+    var on by remember { mutableStateOf(initial) }
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Palette.Ink2).padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, color = Palette.Paper, fontWeight = FontWeight.Bold)
+            Text(body, color = Palette.Muted, fontSize = 13.sp)
+        }
+        Switch(checked = on, onCheckedChange = { on = it; onChange(it) })
     }
 }
 

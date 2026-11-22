@@ -37,6 +37,18 @@ object Live {
             prefs()?.edit()?.putBoolean("privateCamera", v)?.apply()
         }
 
+    /** Accessibility: spoken commands during play (on-device recognizer only) and captions from the start. */
+    var handsFree: Boolean
+        get() = prefs()?.getBoolean("handsFree", false) ?: false
+        set(v) {
+            prefs()?.edit()?.putBoolean("handsFree", v)?.apply()
+        }
+    var captionsAlways: Boolean
+        get() = prefs()?.getBoolean("captionsAlways", false) ?: false
+        set(v) {
+            prefs()?.edit()?.putBoolean("captionsAlways", v)?.apply()
+        }
+
     fun online(): Boolean {
         val cm = app?.getSystemService(ConnectivityManager::class.java) ?: return true
         val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return false

@@ -124,4 +124,46 @@ object Speech {
             )
             cont.invokeOnCancellation { rec.destroy() }
         }
+
+    /**
+     * Hands-free commands: keeps the phone's ON-DEVICE recognizer listening (restarting after each phrase)
+     * and hands each phrase to [onPhrase]. Returns null when there is no on-device recognizer, so voice
+     * commands never send audio anywhere. Call from the main thread; call the returned function to stop.
+     */
+    fun commandLoop(context: Context, language: String, onPhrase: (String) -> Unit): (() -> Unit)? {
+        if (where(context) != Where.ON_DEVICE || Build.VERSION.SDK_INT < 31) return null
+        var stopped = false
+        var rec: SpeechRecognizer? = null
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, BCP47[language] ?: language)
+            putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+        }
+        fun begin() {
+            if (stopped) return
+            rec?.destroy()
+            rec = SpeechRecognizer.createOnDeviceSpeechRecognizer(context).also { r ->
+                r.setRecognitionListener(object : RecognitionListener {
+                    override fun onResults(results: Bundle?) {
+                        results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.let(onPhrase)
+                        begin()
+                    }
+                    override fun onError(error: Int) = begin()
+                    override fun onPartialResults(partialResults: Bundle?) = Unit
+                    override fun onReadyForSpeech(params: Bundle?) = Unit
+                    override fun onBeginningOfSpeech() = Unit
+                    override fun onRmsChanged(rmsdB: Float) = Unit
+                    override fun onBufferReceived(buffer: ByteArray?) = Unit
+                    override fun onEndOfSpeech() = Unit
+                    override fun onEvent(eventType: Int, params: Bundle?) = Unit
+                })
+                r.startListening(intent)
+            }
+        }
+        begin()
+        return {
+            stopped = true
+            rec?.destroy()
+        }
+    }
 }

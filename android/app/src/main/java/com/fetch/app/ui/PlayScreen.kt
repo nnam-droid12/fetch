@@ -62,6 +62,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import com.fetch.app.Config
 import com.fetch.app.ai.ASK
 import com.fetch.app.ai.Coach
+import com.fetch.app.ai.Live
+import com.fetch.app.game.COMMAND_HINT
+import com.fetch.app.game.VoiceCommand
+import com.fetch.app.game.parseVoiceCommand
 import com.fetch.app.ai.SpeakBackJudge
 import com.fetch.app.ai.SpeakBackVerdict
 import com.fetch.app.ai.asksAfter
@@ -107,6 +111,10 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
     val started = remember { System.currentTimeMillis() }
     var speakBackDone by remember { mutableStateOf<CompletableDeferred<Boolean>?>(null) }
     var hint by remember { mutableStateOf<Pair<Int, String>?>(null) }
+    val captionsAlways = remember { Live.captionsAlways }
+    val handsFree = remember { Live.handsFree }
+    var heardCommand by remember { mutableStateOf<String?>(null) }
+    var listeningHandsFree by remember { mutableStateOf(false) }
     var lastCoach by remember { mutableLongStateOf(0L) }
     val step = mission.steps.getOrNull(stepIndex)
     val ladder = Ladder(Config.long("help_slow_ms"), Config.long("help_transcript_ms"), Config.long("help_translation_ms"))
@@ -164,6 +172,28 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
         if (problem == null || System.currentTimeMillis() - lastCoach < 8000) return@LaunchedEffect
         lastCoach = System.currentTimeMillis()
         Coach.hint(router, s.line, problem, cs.lastCheck?.seen.orEmpty(), mission.language, mission.level)?.let { hint = stepIndex to it }
+    }
+
+    // Hands-free: spoken commands do what the buttons do, only when the button would be offered.
+    // On-device recognizer only; paused whenever a character is talking.
+    DisposableEffect(handsFree, phase == Phase.ACTING, stepIndex) {
+        val st = step
+        val stop = if (handsFree && phase == Phase.ACTING && st != null) {
+            Speech.commandLoop(context, mission.language) { phrase ->
+                when (parseVoiceCommand(phrase)) {
+                    VoiceCommand.AGAIN -> { heardCommand = "Heard: again"; scope.launch { plays++; say(st.id, st.line) } }
+                    VoiceCommand.SLOWER -> { heardCommand = "Heard: slower"; slowPlayed = true; scope.launch { say("${st.id}-simple", st.line_simple, 0.9f) } }
+                    VoiceCommand.WORDS -> if (plays >= 3 || rung >= 2 || captionsAlways) { transcript = true; heardCommand = "Heard: words" } else heardCommand = "Words unlock after three listens"
+                    VoiceCommand.ENGLISH -> if (rung >= 3) { transcript = true; translation = true; heardCommand = "Heard: English" } else heardCommand = "English unlocks a little later"
+                    VoiceCommand.SKIP -> if (rung >= 1 && st.objects.isNotEmpty()) { checker.confirmManually(); heardCommand = "Heard: skip" } else heardCommand = "Skip unlocks after a few seconds"
+                    null -> Unit
+                }
+            }
+        } else {
+            null
+        }
+        listeningHandsFree = stop != null
+        onDispose { stop?.invoke() }
     }
 
     // Help-ladder clock and rung 1 (slow line).
@@ -228,7 +258,7 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
                         Text("${sp.name} · ${sp.role}", color = Palette.Paper, fontWeight = FontWeight.Bold)
                         Wave(talking)
                         when {
-                            transcript -> Text("“${step.line}”", color = Palette.Paper, fontStyle = FontStyle.Italic)
+                            transcript || captionsAlways -> Text("“${step.line}”", color = Palette.Paper, fontStyle = FontStyle.Italic)
                             slowPlayed -> Text("That was the slow version. Listen again with ↻.", color = Palette.Muted, fontSize = 13.sp)
                             else -> Text("Listening game — no subtitles yet.", color = Palette.Muted, fontSize = 13.sp)
                         }
@@ -277,6 +307,15 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
             cs.lastCheck?.takeIf { phase == Phase.ACTING && !it.done && it.problem.isNotBlank() }?.let {
                 Text("Not yet — ${it.problem}", color = Palette.Amber, fontSize = 13.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
             }
+            if (handsFree && phase == Phase.ACTING) {
+                Text(
+                    if (listeningHandsFree) "🎙 Hands-free · $COMMAND_HINT" else "Hands-free needs an on-device speech recognizer (Android 12+), which this phone doesn't have.",
+                    color = if (listeningHandsFree) Palette.Mint else Palette.Amber,
+                    fontSize = 12.sp,
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                )
+            }
+            heardCommand?.takeIf { phase == Phase.ACTING }?.let { Text(it, color = Palette.Paper, fontSize = 12.sp, modifier = Modifier.align(Alignment.CenterHorizontally)) }
             hint?.takeIf { it.first == stepIndex && phase == Phase.ACTING }?.let {
                 Text("ON-DEVICE COACH · ${it.second}", color = Palette.Mint, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.align(Alignment.CenterHorizontally))
             }
