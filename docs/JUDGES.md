@@ -8,8 +8,9 @@ Open **https://fetch-hybrid-2026.web.app** in Chrome on a laptop or phone.
 
 1. First run: pick a language, tick the sentences you understand, read the camera note (you can choose **private
    camera mode** here: frames never leave the device).
-2. **Play the demo mission** (Spanish, about 3 minutes). It uses a cup, a book, a table, keys and a shoe; if you
-   don't have one, wait a few seconds and tap **I don't have this — skip**.
+2. **Start German A1 practice** (about 3 minutes; no German needed). It uses a few coins, a pen, a book, a cup and keys
+   on a table; if you don't have one, wait a few seconds and tap **I don't have this — skip**. The Spanish demo
+   mission is just below it.
 3. **Point and learn**: hold up any everyday object, hear its name, then do the command it gives you.
 4. Or **Create a mission**: take 1–5 photos of your room and Fetch writes and voices a mission around your objects
    (tick **Seated** to keep every step within arm's reach).

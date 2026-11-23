@@ -7,6 +7,26 @@ people who have moved to a new country, are about to, or are preparing for a lan
 For them, "listening" isn't a quiz. It's a pharmacist, a landlord, a colleague, or a bus driver saying something once, at normal speed,
 and expecting them to act on it.
 
+### A sharp case: language exams that decide a visa
+
+For some learners the listening skill has a deadline and a certificate attached:
+
+- **Germany, family reunion.** Spouses joining a partner in Germany generally need a German A1 certificate from a
+  standardised exam: the Goethe-Institut's or telc's *Start Deutsch 1*, or ÖSD's A1 (German embassy information sheets,
+  e.g. [Hong Kong](https://hongkong.diplo.de/blob/2002414/619dfa857f03d1206a43266cdda78f76/family-reunion-german-knowledge-data.pdf),
+  [Nairobi](https://nairobi.diplo.de/resource/blob/2458014/cf4a98a2bd9c64f422b9573004bfafcb/info-knowledge-of-german-data.pdf)).
+  The Goethe-Institut lists listening (*Hören*) as one of the exam's four parts
+  ([Goethe-Zertifikat A1: Start Deutsch 1](https://www.goethe.de/ins/us/en/spr/prf/gzsd1.cfm)). Embassies list exemptions,
+  so learners should check their own case.
+- **Canada, French points.** For Express Entry, Canada recognises TEF Canada and TCF Canada for French, and the result
+  must include listening comprehension (*compréhension de l'oral*)
+  ([IRCC: language test results](https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-requirements/language-testing.html)).
+
+Fetch's **Exam Ready: German A1** mission practises that skill the Fetch way: short, clearly spoken everyday
+instructions on A1 topics (numbers, objects at home, the body) that you show you understood by doing them. It is
+practice for the listening skill, not an exam simulator: it doesn't copy any exam's format or materials, and we make no
+claim that it raises exam scores.
+
 ## The gap
 
 Most self-study tools check listening with a written answer: pick the right option, tap the words in order, type what you heard.

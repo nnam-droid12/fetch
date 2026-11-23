@@ -8,8 +8,8 @@
 
 | Time | Narration | On screen |
 |---|---|---|
-| 0:00–0:08 | "When you move to a new country, you have to understand people from day one. Language apps test listening with multiple choice. Real life doesn't give you options." | A four-option quiz fades into a real room. |
-| 0:08–0:18 | "Fetch: a character speaks, you do what they said, and your camera proves you understood." | Lola: *"Muestra tu mano a la cámara."* (subtitle) → hand up → ✓ *¡Perfecto!* |
+| 0:00–0:08 | "To join your partner in Germany, you may need to pass a German A1 exam, and part of it is listening. Language apps test listening with multiple choice. Real life doesn't give you options." | A four-option quiz fades into a real table with coins, a pen, a cup. |
+| 0:08–0:18 | "Fetch: a character speaks, you do what they said, and your camera proves you understood." | Frau Weber: *"Leg drei Münzen auf den Tisch."* (subtitle: "Put three coins on the table.") → three coins down → ✓ *Sehr gut!* |
 | 0:18–0:30 | "Firebase AI Logic makes it hybrid. The cloud writes and voices each mission once. Gemini Nano on your device watches the camera and coaches you. Fetch picks the engine for every feature." | How Fetch works → "Every AI feature and where it runs" (all four inference modes) → ON-DEVICE coach hint. |
 | 0:30–0:55 | "Snap your room. Gemini lists your objects, writes a story around them, voices the cast, and code checks every line for safety and level." | Web: photos → objects (untick one) → theme + Seated mode → "Writing… checks passed… voices saved for offline". |
 | 0:55–1:20 | "*Pon las llaves dentro del zapato.*" Keys go into a shoe. "Two of three checks must agree; one lucky frame can't pass you." | Live step, vote dots fill, ✓; badge visible. |
@@ -21,7 +21,7 @@
 | 2:45–2:50 | "Fetch. Learn a language by doing. Try it at fetch-hybrid-2026.web.app." | End card: URL, Apache-2.0, "Built with Firebase AI Logic". |
 
 ## Shots to record (checklist)
-- [ ] 0:08 hand-up step (web, laptop), badge visible.
+- [ ] 0:08 the three-coins step of Exam Ready: German A1 (web, laptop), badge visible.
 - [ ] How Fetch works panel: the feature table and live policy.
 - [ ] An ON-DEVICE coach hint ("ON-DEVICE COACH …") during a step.
 - [ ] Create a mission from a real room, with Seated mode ticked.

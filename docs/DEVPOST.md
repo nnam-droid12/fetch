@@ -1,11 +1,12 @@
 # Fetch — Devpost text
 
 ## Tagline
-Learn a language by doing what the voices tell you.
+Understand what you hear by doing it: listening practice for language exams and real life.
 
 ## Inspiration
 When you move to a new country you have to understand people from day one: at the doctor's, at the shop, at
-work. Most language apps check listening with written options; you can pass by guessing or reading, and real
+work. For some people the deadline comes earlier: Germany's family-reunion visa generally asks for a German A1
+certificate, and its exam includes listening. Most language apps check listening with written options; you can pass by guessing or reading, and real
 life never gives you options. Teachers have long used Total Physical Response for this — say a command, the
 learner does it — but it needs a teacher to give the commands and check the actions. We wanted a phone or laptop
 to do both, without streaming anyone's home to a server.
@@ -15,6 +16,8 @@ A character speaks to you in Spanish, French or German. You do what they said wi
 the keys in the shoe, lift the cup. Your camera, checked by an AI model on your own device when it can be,
 confirms you understood, and the story moves on.
 
+- **Exam Ready: German A1:** seven short, clearly spoken everyday instructions on A1 topics (numbers, objects at home,
+  the body), voiced by a teacher and a study partner. Practice for the listening skill, not an exam simulator.
 - **Missions from your own room:** take a few photos; Gemini lists the safe, everyday objects; you untick
   anything you don't want used; Gemini writes a short story at your level and voices it with two characters.
   Stories include **First Visit**, a newcomer's first appointment at a doctor's practice. **Seated mode** keeps

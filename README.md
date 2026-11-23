@@ -1,8 +1,9 @@
 # Fetch
 
-**Learn a language by doing what the voices tell you.** A character speaks to you in the language you're
-learning. You do what they said, with real things in your room. The camera, checked by an AI model on your own
-device, confirms you understood.
+**Understand what you hear by doing it.** Listening practice for language exams and real life: a character gives
+you a short instruction in German, French or Spanish, you do it with things on your table, and the camera, checked by
+an AI model on your own device when it can be, confirms you understood. Built for the listening part of exams like
+the German A1 certificate that Germany's family-reunion visa asks for.
 
 Built for #BuildHybridAI 2026 with Firebase AI Logic hybrid inference, on **web (Chrome)** and **Android**.
 
@@ -11,8 +12,9 @@ Built for #BuildHybridAI 2026 with Firebase AI Logic hybrid inference, on **web 
 ## Try it in 2 minutes
 
 - **Web:** https://fetch-hybrid-2026.web.app — open in Chrome, answer three onboarding screens, tap
-  **Play the demo mission** (Spanish, about 3 minutes; have a cup, a book, a table, keys and a shoe nearby — or
-  skip a step you have no object for). Then try **Point and learn**: hold up anything and hear its name.
+  **Start German A1 practice** (about 3 minutes; have a few coins, a pen, a book, a cup and keys on a table — or
+  skip a step you have no object for). No German needed: you can show the words or the English when stuck.
+  There's also a Spanish demo, and **Point and learn**: hold up anything and hear its name.
 - **Android:** download the APK from [Releases](https://github.com/nnam-droid12/fetch/releases), open it, allow
   "Install unknown apps", then the camera. Android 8.0+.
 - **No login.** Anonymous sign-in; App Check runs in the background.
@@ -40,8 +42,13 @@ acting on language helps memory (a meta-analysis of 145 behavioural studies foun
 [Roberts et al. 2022](https://uwaterloo.ca/memory-attention-cognition-lab/sites/default/files/uploads/files/enact22.pdf)).
 But TPR needs a teacher to give the commands and check the actions. Fetch does both.
 
-**Who it's for:** adult beginners to lower-intermediate learners (A1–B1), especially people who have moved to
-a new country or are preparing for a language certificate. Sources and caveats: [docs/PROBLEM.md](docs/PROBLEM.md).
+**Who it's for:** adult beginners to lower-intermediate learners (A1–B1), especially people preparing for a
+language exam with a listening part. Two examples from official sources: Germany's family-reunion visa generally needs
+a German A1 certificate whose exam includes listening ([German embassy information](https://hongkong.diplo.de/blob/2002414/619dfa857f03d1206a43266cdda78f76/family-reunion-german-knowledge-data.pdf),
+[Goethe-Institut](https://www.goethe.de/ins/us/en/spr/prf/gzsd1.cfm)), and Canada's French tests for Express Entry
+must include listening comprehension ([IRCC](https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-requirements/language-testing.html)).
+Fetch's **Exam Ready: German A1** mission practises that skill; it isn't an exam simulator and makes no claim about
+exam scores. Sources and caveats: [docs/PROBLEM.md](docs/PROBLEM.md).
 
 ## How it works
 
