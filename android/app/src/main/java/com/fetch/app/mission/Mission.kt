@@ -60,12 +60,23 @@ data class FallbackDraft(val title: String, val steps: List<Step>, val praise: L
 @Serializable
 data class Theme(val id: String, val title: String, val cast: List<CastMember>)
 
+/** "Mission complete" in the mission's language (the scorecard heading). Mirrors web missionDone. */
+fun missionDone(language: String) = when (language) {
+    "fr" -> "Mission accomplie."
+    "de" -> "Mission erfüllt."
+    else -> "Misión cumplida."
+}
+
 object Missions {
     fun parse(text: String): Mission = json.decodeFromString(Mission.serializer(), text)
 
     private fun asset(context: Context, path: String) = context.assets.open(path).bufferedReader().use { it.readText() }
 
     fun demo(context: Context): Mission = parse(asset(context, "missions/demo-heist-es.json"))
+
+    /** Exam Ready: German A1 — listening practice for the A1 exam (shared/missions/visa-a1-de.json). */
+    fun exam(context: Context): Mission = parse(asset(context, "missions/visa-a1-de.json"))
+    const val EXAM_ID = "visa-a1-de"
 
     /** The safe gesture missions (shared/missions/fallback-gestures.json), voiced by the Heist cast. */
     fun fallbacks(context: Context): List<Mission> = fallbacks(asset(context, "missions/fallback-gestures.json"), asset(context, "themes.json"))

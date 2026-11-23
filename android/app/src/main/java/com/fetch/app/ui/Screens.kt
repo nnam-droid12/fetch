@@ -55,6 +55,7 @@ import com.fetch.app.ai.STAGE_LABEL
 import com.fetch.app.ai.buildReceipt
 import com.fetch.app.game.Outcome
 import com.fetch.app.mission.Mission
+import com.fetch.app.mission.Missions
 
 @Composable
 fun Cta(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
@@ -86,9 +87,9 @@ fun HomeScreen(
         Text("Fetch", color = Palette.Paper, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
         Text(
             buildAnnotatedString {
-                append("Learn a language by ")
+                append("Understand what you hear by ")
                 withStyle(SpanStyle(background = Palette.Amber, color = Palette.AmberInk)) { append("doing") }
-                append(" what the voices tell you.")
+                append(" it.")
             },
             color = Palette.Paper,
             fontSize = 36.sp,
@@ -96,7 +97,7 @@ fun HomeScreen(
             fontWeight = FontWeight.ExtraBold,
         )
         Text(
-            "A character speaks Spanish. You do what they said. Your camera, watched by an AI model on your own device, confirms you understood.",
+            "A character gives you a short instruction in German, French or Spanish. You do it with things on your table. Your camera, checked by AI (on your phone when it can be), proves you understood. Built for the listening part of exams like the A1 German certificate for Germany's family-reunion visa.",
             color = Palette.Muted,
             fontSize = 16.sp,
         )
@@ -108,16 +109,25 @@ fun HomeScreen(
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Row { m.cast.forEach { Portrait(it.id, 48.dp) } }
                     Column {
-                        Text("MISSION · ${langName(m.language).uppercase()} · ${m.level}", color = Palette.Amber, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        Text(
+                            (if (m.id == Missions.EXAM_ID) "EXAM READY" else if (i == 1) "DEMO" else "WARM-UP") + " · ${langName(m.language).uppercase()} · ${m.level}",
+                            color = if (m.id == Missions.EXAM_ID) Palette.Mint else Palette.Amber,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
                         Text(m.title, color = Palette.Paper, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                     }
                 }
                 Text(
-                    if (i == 0) "${m.steps.size} steps · about 3 minutes · a cup, a book, a table, keys and a shoe" else "${m.steps.size} gestures · no objects needed · device voice",
+                    when {
+                        m.id == Missions.EXAM_ID -> "${m.steps.size} spoken instructions · about 3 minutes · numbers, objects and the body, like the A1 listening test · a few coins, a pen, a book, a cup and keys on a table"
+                        i == 1 -> "${m.steps.size} steps · about 3 minutes · a cup, a book, a table, keys and a shoe"
+                        else -> "${m.steps.size} gestures · no objects needed · device voice"
+                    },
                     color = Palette.Muted,
                     fontSize = 14.sp,
                 )
-                if (hasCamera) Cta(if (i == 0) "Play the demo mission" else "Play", { onPlay(m) }) else Cta("Allow camera", onAskCamera)
+                if (hasCamera) Cta(if (m.id == Missions.EXAM_ID) "Start German A1 practice" else if (i == 1) "Play the demo mission" else "Play", { onPlay(m) }) else Cta("Allow camera", onAskCamera)
             }
         }
         Column(
@@ -182,7 +192,7 @@ fun CompleteScreen(mission: Mission, result: MissionResult, router: Router, onAg
     ) {
         Text("MISSION COMPLETE", color = Palette.Amber, fontSize = 12.sp, fontWeight = FontWeight.Bold)
         Text(
-            buildAnnotatedString { withStyle(SpanStyle(background = Palette.Amber, color = Palette.AmberInk)) { append("Misión cumplida.") } },
+            buildAnnotatedString { withStyle(SpanStyle(background = Palette.Amber, color = Palette.AmberInk)) { append(com.fetch.app.mission.missionDone(mission.language)) } },
             fontSize = 40.sp,
             fontWeight = FontWeight.ExtraBold,
         )

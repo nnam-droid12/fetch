@@ -97,7 +97,7 @@ fun CoopScreen(missions: List<Mission>, onDevice: Boolean, router: Router, onExi
             r.status == "lobby" -> Lobby(r, me) { scope.launch { runCatching { Rooms.start(r.code, r.missionId, r.language) } } }
             r.status == "done" -> Column(Modifier.fillMaxSize().safeDrawingPadding().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text("MISSION COMPLETE — TOGETHER", color = Palette.Amber, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                Text("Misión cumplida.", color = Palette.AmberInk, fontSize = 38.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.background(Palette.Amber))
+                Text(com.fetch.app.mission.missionDone(r.language), color = Palette.AmberInk, fontSize = 38.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.background(Palette.Amber))
                 Cta("Home", onExit)
             }
             else -> {

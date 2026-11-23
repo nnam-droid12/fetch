@@ -62,7 +62,7 @@ private sealed interface Screen {
 @Composable
 private fun FetchRoot() {
     val context = LocalContext.current
-    val missions = remember { listOf(Missions.demo(context)) + Missions.fallbacks(context) }
+    val missions = remember { listOf(Missions.exam(context), Missions.demo(context)) + Missions.fallbacks(context) }
     val progress = remember { ProgressStore(context) }
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
     var deviceText by remember { mutableStateOf("Checking this phone's on-device AI…") }

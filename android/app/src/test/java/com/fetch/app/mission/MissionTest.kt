@@ -24,4 +24,14 @@ class MissionTest {
             assert(m.steps.all { s -> m.cast.any { it.id == s.speaker } })
         }
     }
+
+    @Test fun examMissionParsesAndEveryLineHasARecordedClip() {
+        val m = Missions.parse(java.io.File("../../shared/missions/visa-a1-de.json").readText())
+        org.junit.Assert.assertEquals("de", m.language)
+        org.junit.Assert.assertEquals(Missions.EXAM_ID, m.id)
+        val clips = m.steps.flatMap { listOf(it.id, "${it.id}-simple") } + m.praise.map { it.id } + m.finale.id
+        for (c in clips) org.junit.Assert.assertTrue("missing clip $c", java.io.File("../../web/public/${m.clipAsset(c)}").isFile)
+        org.junit.Assert.assertEquals("Mission erfüllt.", missionDone(m.language))
+    }
 }
+
