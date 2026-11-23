@@ -180,7 +180,7 @@ All numbers come from scripts in [`/eval`](eval); each links to its raw output.
 | Most common rejection | Moving furniture (7), camera question missing its object (3) | same |
 | Per 15-min session, cloud-only design | 600 frames, ~21 MB of camera data off the device, ~$0.126 | [`session-cost.mjs`](eval/session-cost.mjs) → [results](eval/results/session-cost-2026-11-20.json) |
 | Per 15-min session, Fetch on-device | 1 frame (~36 KB), ~$0.005 | same (prices: Gemini API pricing page, 2026-11-20) |
-| Cloud frame-check latency (laptop, Lagos) | median ~10 s (2.1–20 s, n=10) | [`web-latency.mjs`](eval/web-latency.mjs) → [results](eval/results/web-latency-2026-11-19T13-48-21-344Z.json) |
+| Cloud frame-check latency (developer's laptop and home connection) | median ~10 s (2.1–20 s, n=10) | [`web-latency.mjs`](eval/web-latency.mjs) → [results](eval/results/web-latency-2026-11-19T13-48-21-344Z.json) |
 | On-device frame check, CPU-only laptop (Chrome 158, Gemini Nano 4 flag, i7-6500U, 16 GB, no GPU) | **31.6 s** full answer, **22.7 s** short answer, 8.9 s text-only; image size barely matters (n=1 each). In-game checks: 47 s and 65 s. Too slow for live play, hence the speed-aware policy; slow devices now ask for the short answer | [speed lab](web/src/ui/SpeedLab.tsx) → [results](eval/results/speedlab-2026-11-21.json) |
 | On-device vs cloud accuracy on labelled frames | **TBD** (shared runs from the in-app benchmark) | [`#/bench`](web/src/ui/Bench.tsx) → [`bench-report.mjs`](eval/bench-report.mjs) |
 | Small learner trial (n≈5) | **TBD** | [`docs/TRIAL.md`](docs/TRIAL.md), [`trial-analysis.mjs`](eval/trial-analysis.mjs) |
