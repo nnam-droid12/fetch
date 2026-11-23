@@ -44,7 +44,7 @@ test("a player completes the demo mission", async ({ page }) => {
   await page.getByRole("button", { name: "Continue" }).click();
   await expect(page.getByRole("heading", { name: "Your camera stays yours." })).toBeVisible();
   await page.getByRole("button", { name: /let's play/ }).click();
-  await expect(page.getByRole("heading", { name: /Learn a language by/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Understand what you hear by doing it/ })).toBeVisible();
   await page.getByRole("button", { name: "Play the demo mission" }).click();
 
   // Five steps, each needs 2 agreeing checks; cloud cadence is 3 s, voice lines are ~3 s each.

@@ -7,8 +7,16 @@ import { Portrait } from "./Portrait";
 import { deviceLabel, type DeviceStatus } from "./useDevice";
 import { nanoMedianMs } from "../ai/policy";
 import { cfg } from "../config";
+import { VISA_INVENTORY, VISA_MISSION } from "../mission/types";
 
 const PROPS: Record<string, string> = { cup: "a cup", book: "a book", table: "a table", keys: "keys", shoe: "a shoe" };
+
+/** "coins, a pen, a book, a cup and keys" from an inventory (body parts and furniture left out). */
+const ARTICLE: Record<string, string> = { coins: "a few coins", pen: "a pen", book: "a book", cup: "a cup", keys: "keys" };
+function needs(items: { id: string }[]): string {
+  const list = items.map((i) => ARTICLE[i.id]).filter((x): x is string => !!x);
+  return `${list.slice(0, -1).join(", ")} and ${list.at(-1)} on a table`;
+}
 
 export function Home({
   mission,
@@ -59,30 +67,50 @@ export function Home({
       </header>
 
       <section className="hero">
+        <p className="eyebrow">Listening practice for language exams</p>
         <h1>
-          Learn a language by <mark>doing</mark> what the voices tell you.
+          Understand what you hear by <mark>doing</mark> it.
         </h1>
         <p className="lede">
-          A character speaks Spanish. You do what they said. Your camera, watched by an AI model on your own device,
-          confirms you understood.
+          A character gives you a short instruction in German, French or Spanish. You do it with things on your table.
+          Your camera, checked by AI (on your device when it can be), proves you understood. Built for the listening
+          part of exams like the A1 German certificate for Germany&apos;s family-reunion visa.
         </p>
       </section>
 
-      <section className="mission-card" aria-label="Mission">
+      <section className="mission-card exam-card" aria-label="German A1 exam practice">
         <div className="cast">
-          {mission.cast.map((c) => (
+          {VISA_MISSION.cast.map((c) => (
             <Portrait key={c.id} id={c.id} size={64} />
           ))}
         </div>
         <div className="mission-meta">
-          <p className="eyebrow">Mission · Spanish · {mission.level}</p>
-          <h2>{mission.title}</h2>
+          <p className="eyebrow">Exam Ready · German · A1</p>
+          <h2>{VISA_MISSION.title}</h2>
           <p className="need">
-            {mission.steps.length} steps · about 3 minutes · you'll need {props.slice(0, -1).join(", ")} and{" "}
-            {props.at(-1)}
+            {VISA_MISSION.steps.length} spoken instructions · about 3 minutes · numbers, objects and the body, like the A1
+            listening test. You&apos;ll need {needs(VISA_INVENTORY)}.
           </p>
         </div>
-        <button className="cta" onClick={() => onStart(mission)}>
+        <button className="cta" onClick={() => onStart(VISA_MISSION)}>
+          Start German A1 practice
+        </button>
+      </section>
+
+      <section className="mission-card secondary" aria-label="Mission">
+        <div className="cast">
+          {mission.cast.map((c) => (
+            <Portrait key={c.id} id={c.id} size={48} />
+          ))}
+        </div>
+        <div className="mission-meta">
+          <p className="eyebrow">Demo · Spanish · {mission.level}</p>
+          <h2>{mission.title}</h2>
+          <p className="need">
+            {mission.steps.length} steps · you'll need {props.slice(0, -1).join(", ")} and {props.at(-1)}
+          </p>
+        </div>
+        <button className="cta alt" onClick={() => onStart(mission)}>
           Play the demo mission
         </button>
       </section>
@@ -111,25 +139,28 @@ export function Home({
         </section>
       )}
 
-      <section className="create-card coop-entry" aria-label="Point and learn">
-        <div>
-          <p className="eyebrow">Any object · one minute</p>
-          <h2>Point and learn: hold it up, hear its name, then use it</h2>
-        </div>
-        <button className="cta alt" onClick={onLearn}>
-          Point and learn
-        </button>
-      </section>
-
-      <section className="create-card coop-entry" aria-label="Play together">
-        <div>
-          <p className="eyebrow">Two players · two devices</p>
-          <h2>Relay: one says it, the other does it</h2>
-          <p className="need">Take turns giving orders out loud and acting them out. Works across phones and laptops.</p>
-        </div>
-        <button className="cta alt" onClick={onCoop}>
-          Play together
-        </button>
+      <section className="more-ways" aria-label="More ways to practise">
+        <h2 className="section-title">More ways to practise</h2>
+        <ul>
+          <li>
+            <div>
+              <b>Point and learn</b>
+              <span>Hold up any object, hear its name, then use it.</span>
+            </div>
+            <button className="ghost" onClick={onLearn}>
+              Point and learn
+            </button>
+          </li>
+          <li>
+            <div>
+              <b>Relay, for two</b>
+              <span>One of you says the instruction, the other does it. Phones and laptops.</span>
+            </div>
+            <button className="ghost" onClick={onCoop}>
+              Play together
+            </button>
+          </li>
+        </ul>
       </section>
 
       {packs.length > 0 && (

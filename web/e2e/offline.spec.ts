@@ -21,7 +21,7 @@ test("the app and the demo mission's voices load offline after one visit", async
 
   await context.setOffline(true);
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /Learn a language by/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Understand what you hear by doing it/ })).toBeVisible();
   await page.getByRole("button", { name: "Play the demo mission" }).click();
   await expect(page.getByText("Lola")).toBeVisible();
   await page.waitForTimeout(3000);
