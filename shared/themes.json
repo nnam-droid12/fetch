@@ -106,5 +106,32 @@
         "tts_tag": "[cheerfully]"
       }
     ]
+  },
+  {
+    "id": "exam",
+    "title": "Exam Ready",
+    "tagline": "Practise the listening part of a language exam by doing what you hear.",
+    "color": "#9be37a",
+    "scene": "Practice for the listening part of an A1 language exam (for example the certificate needed for a family-reunion visa): a patient teacher and a study partner give short, clear everyday instructions about numbers, objects at home, prices, times and the body, the way exam recordings do. Calm, encouraging, practical.",
+    "cast": [
+      {
+        "id": "weber",
+        "name": "Frau Weber",
+        "role": "Your German teacher",
+        "personality": "Patient, clear and encouraging; speaks like an exam recording, slowly and clearly.",
+        "voice": "Erinome",
+        "director_notes": "Clear, calm, exam-recording pace. Warm, never rushed.",
+        "tts_tag": "[calmly]"
+      },
+      {
+        "id": "jonas",
+        "name": "Jonas",
+        "role": "Your study partner",
+        "personality": "Cheerful, a little nervous about his own exam, always encouraging.",
+        "voice": "Iapetus",
+        "director_notes": "Friendly, upbeat, natural speed.",
+        "tts_tag": "[cheerfully]"
+      }
+    ]
   }
 ]

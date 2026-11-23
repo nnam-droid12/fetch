@@ -1,0 +1,120 @@
+{
+  "id": "visa-a1-de",
+  "version": 1,
+  "title": "Exam Ready: German A1",
+  "theme": "exam",
+  "language": "de",
+  "level": "A1",
+  "cast": [
+    {
+      "id": "weber",
+      "name": "Frau Weber",
+      "role": "Your German teacher",
+      "personality": "Patient, clear and encouraging; speaks like an exam recording, slowly and clearly.",
+      "voice": "Erinome",
+      "director_notes": "Clear, calm, exam-recording pace. Warm, never rushed.",
+      "tts_tag": "[calmly]"
+    },
+    {
+      "id": "jonas",
+      "name": "Jonas",
+      "role": "Your study partner",
+      "personality": "Cheerful, a little nervous about his own exam, always encouraging.",
+      "voice": "Iapetus",
+      "director_notes": "Friendly, upbeat, natural speed.",
+      "tts_tag": "[cheerfully]"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "speaker": "weber",
+      "line": "Guten Tag! Zeig mir bitte deine Hand.",
+      "line_simple": "Zeig... deine Hand.",
+      "line_en": "Hello! Please show me your hand.",
+      "visual_check": "Is a person's open hand clearly visible, held up toward the camera?",
+      "objects": ["hand"],
+      "verb": "show",
+      "new_words": ["hand"],
+      "cefr": "A1"
+    },
+    {
+      "id": "s2",
+      "speaker": "jonas",
+      "line": "Leg drei Münzen auf den Tisch.",
+      "line_simple": "Drei... Münzen... auf den Tisch.",
+      "line_en": "Put three coins on the table.",
+      "visual_check": "Are there three coins lying on a table?",
+      "objects": ["coins", "table"],
+      "verb": "place_on",
+      "new_words": ["münzen"],
+      "cefr": "A1"
+    },
+    {
+      "id": "s3",
+      "speaker": "weber",
+      "line": "Nimm den Stift in die Hand.",
+      "line_simple": "Nimm... den Stift.",
+      "line_en": "Take the pen in your hand.",
+      "visual_check": "Is a person holding a pen in their hand?",
+      "objects": ["pen"],
+      "verb": "take",
+      "new_words": ["stift"],
+      "cefr": "A1"
+    },
+    {
+      "id": "s4",
+      "speaker": "jonas",
+      "line": "Leg den Stift neben das Buch.",
+      "line_simple": "Den Stift... neben das Buch.",
+      "line_en": "Put the pen next to the book.",
+      "visual_check": "Is a pen lying next to a book?",
+      "objects": ["pen", "book"],
+      "verb": "place_next_to",
+      "new_words": ["buch"],
+      "cefr": "A1"
+    },
+    {
+      "id": "s5",
+      "speaker": "weber",
+      "line": "Stell die Tasse auf das Buch.",
+      "line_simple": "Die Tasse... auf das Buch.",
+      "line_en": "Put the cup on the book.",
+      "visual_check": "Is a cup standing on top of a book?",
+      "objects": ["cup", "book"],
+      "verb": "place_on",
+      "new_words": ["tasse"],
+      "cefr": "A1"
+    },
+    {
+      "id": "s6",
+      "speaker": "jonas",
+      "line": "Zeig mir zwei Finger.",
+      "line_simple": "Zwei... Finger.",
+      "line_en": "Show me two fingers.",
+      "visual_check": "Is a person holding up exactly two fingers toward the camera?",
+      "objects": [],
+      "verb": "gesture",
+      "new_words": ["finger"],
+      "cefr": "A1"
+    },
+    {
+      "id": "s7",
+      "speaker": "weber",
+      "line": "Und jetzt: Leg die Schlüssel in die Tasse.",
+      "line_simple": "Die Schlüssel... in die Tasse.",
+      "line_en": "And now: put the keys in the cup.",
+      "visual_check": "Are keys inside a cup?",
+      "objects": ["keys", "cup"],
+      "verb": "place_inside",
+      "new_words": ["schlüssel"],
+      "cefr": "A1"
+    }
+  ],
+  "praise": [
+    { "id": "p1", "speaker": "weber", "line": "Sehr gut!" },
+    { "id": "p2", "speaker": "jonas", "line": "Super, genau richtig!" },
+    { "id": "p3", "speaker": "weber", "line": "Richtig. Weiter so!" }
+  ],
+  "finale": { "id": "fin", "speaker": "weber", "line": "Sehr gut gemacht! Du hast alles verstanden." }
+}

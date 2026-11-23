@@ -1,0 +1,167 @@
+{
+  "mission": "visa-a1-de",
+  "clips": {
+    "s1": {
+      "speaker": "weber",
+      "text": "Guten Tag! Zeig mir bitte deine Hand.",
+      "kind": "normal",
+      "voice": "Erinome",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 3.15
+    },
+    "s2": {
+      "speaker": "jonas",
+      "text": "Leg drei Münzen auf den Tisch.",
+      "kind": "normal",
+      "voice": "Iapetus",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 2.58
+    },
+    "s3": {
+      "speaker": "weber",
+      "text": "Nimm den Stift in die Hand.",
+      "kind": "normal",
+      "voice": "Erinome",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 1.66
+    },
+    "s4": {
+      "speaker": "jonas",
+      "text": "Leg den Stift neben das Buch.",
+      "kind": "normal",
+      "voice": "Iapetus",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 2.12
+    },
+    "s5": {
+      "speaker": "weber",
+      "text": "Stell die Tasse auf das Buch.",
+      "kind": "normal",
+      "voice": "Erinome",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 1.76
+    },
+    "s6": {
+      "speaker": "jonas",
+      "text": "Zeig mir zwei Finger.",
+      "kind": "normal",
+      "voice": "Iapetus",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 1.66
+    },
+    "s7": {
+      "speaker": "weber",
+      "text": "Und jetzt: Leg die Schlüssel in die Tasse.",
+      "kind": "normal",
+      "voice": "Erinome",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 3.08
+    },
+    "p1": {
+      "speaker": "weber",
+      "text": "Sehr gut!",
+      "kind": "normal",
+      "voice": "Erinome",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 0.94
+    },
+    "p2": {
+      "speaker": "jonas",
+      "text": "Super, genau richtig!",
+      "kind": "normal",
+      "voice": "Iapetus",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 1.86
+    },
+    "p3": {
+      "speaker": "weber",
+      "text": "Richtig. Weiter so!",
+      "kind": "normal",
+      "voice": "Erinome",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 1.98
+    },
+    "fin": {
+      "speaker": "weber",
+      "text": "Sehr gut gemacht! Du hast alles verstanden.",
+      "kind": "normal",
+      "voice": "Erinome",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 2.88
+    },
+    "s1-simple": {
+      "speaker": "weber",
+      "text": "Zeig... deine Hand.",
+      "kind": "simple",
+      "voice": "Erinome",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 2.78
+    },
+    "s2-simple": {
+      "speaker": "jonas",
+      "text": "Drei... Münzen... auf den Tisch.",
+      "kind": "simple",
+      "voice": "Iapetus",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 4.12
+    },
+    "s3-simple": {
+      "speaker": "weber",
+      "text": "Nimm... den Stift.",
+      "kind": "simple",
+      "voice": "Erinome",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 2.4
+    },
+    "s4-simple": {
+      "speaker": "jonas",
+      "text": "Den Stift... neben das Buch.",
+      "kind": "simple",
+      "voice": "Iapetus",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 3.2
+    },
+    "s5-simple": {
+      "speaker": "weber",
+      "text": "Die Tasse... auf das Buch.",
+      "kind": "simple",
+      "voice": "Erinome",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 2.66
+    },
+    "s6-simple": {
+      "speaker": "jonas",
+      "text": "Zwei... Finger.",
+      "kind": "simple",
+      "voice": "Iapetus",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 2.02
+    },
+    "s7-simple": {
+      "speaker": "weber",
+      "text": "Die Schlüssel... in die Tasse.",
+      "kind": "simple",
+      "voice": "Erinome",
+      "model": "gemini-3.8-flash-tts",
+      "verified_score": 1.0,
+      "duration_s": 3.19
+    }
+  }
+}

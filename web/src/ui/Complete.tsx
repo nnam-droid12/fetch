@@ -6,7 +6,7 @@ import { speechUsesSince } from "../coop/speech";
 import { writeDebrief, type Debrief } from "../ai/debrief";
 import { InferenceSource } from "firebase/ai";
 import type { Language, Level } from "../mission/level";
-import type { Mission } from "../mission/types";
+import { missionDone, type Mission } from "../mission/types";
 import type { MissionResult } from "./Play";
 import { useProgress } from "../progress/store";
 import { localDay, streak } from "../progress/srs";
@@ -51,7 +51,7 @@ export function Complete({
     <main className="complete">
       <p className="eyebrow">Mission complete</p>
       <h1>
-        <mark>Misión cumplida.</mark>
+        <mark lang={mission.language}>{missionDone(mission.language)}</mark>
       </h1>
       <p className="lede">
         {mission.title} · {m > 0 ? `${m} min ` : ""}

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { InferenceSource } from "firebase/ai";
 import { auth } from "../firebase";
-import { DEMO_MISSION, clipUrl, type Mission } from "../mission/types";
+import { DEMO_MISSION, VISA_MISSION, clipUrl, missionDone, type Mission } from "../mission/types";
 import { fallbackMission, THEMES, type Theme } from "../gen/mission";
 import type { Language } from "../mission/level";
 import { chime, playLine } from "../audio/voice";
@@ -20,6 +20,7 @@ const HEIST = THEMES.find((t) => t.id === "heist") as Theme;
 
 export function coopMission(missionId: string, language: string): Mission {
   if (missionId === DEMO_MISSION.id) return DEMO_MISSION;
+  if (missionId === VISA_MISSION.id) return VISA_MISSION;
   return { ...fallbackMission(HEIST, language as Language, "A1", `fallback-gestures-${language}`), title: "Warm-up drill" };
 }
 
@@ -164,6 +165,7 @@ function Lobby({ room, me, onExit }: { room: Room; me?: string; onExit: () => vo
                 <select value={missionId} onChange={(e) => setMissionId(e.target.value)}>
                   <option value={`fallback-gestures-${room.language}`}>Warm-up drill (gestures, no objects)</option>
                   {room.language === "es" && <option value={DEMO_MISSION.id}>The Breakfast Heist (both need a cup, book, keys, shoe)</option>}
+                  {room.language === "de" && <option value={VISA_MISSION.id}>Exam Ready: German A1 (both need coins, a pen, a book, a cup, keys)</option>}
                 </select>
               </label>
             </div>
@@ -380,7 +382,7 @@ function CoopDone({ room, onExit }: { room: Room; onExit: () => void }) {
     <main className="complete">
       <p className="eyebrow">Mission complete — together</p>
       <h1>
-        <mark>Misión cumplida.</mark>
+        <mark lang={room.language}>{missionDone(room.language)}</mark>
       </h1>
       <p className="lede">
         {mission.title}: {mission.steps.length} rounds, each one said by one of you and done by the other.
