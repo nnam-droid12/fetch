@@ -18,6 +18,10 @@ confirms you understood, and the story moves on.
 
 - **Exam Ready: German A1:** seven short, clearly spoken everyday instructions on A1 topics (numbers, objects at home,
   the body), voiced by a teacher and a study partner. Practice for the listening skill, not an exam simulator.
+- **Speaking practice with Frau Weber:** the A1 speaking test opens with introducing yourself, so she asks the
+  seven usual questions. On Android it's a live voice conversation on the Gemini Live API; she reports each answer
+  to the app through a tool call and code checks it before ticking the topic. On the web the same interview runs one
+  question at a time, each answer judged by Gemini Nano on the device when it's ready.
 - **Missions from your own room:** take a few photos; Gemini lists the safe, everyday objects; you untick
   anything you don't want used; Gemini writes a short story at your level and voices it with two characters.
   Stories include **First Visit**, a newcomer's first appointment at a doctor's practice. **Seated mode** keeps
@@ -42,12 +46,13 @@ All four modes are used:
 |---|---|
 | Watching you act (a frame and a yes/no question, every ~1.5 s) | `PREFER_ON_DEVICE` |
 | Private camera mode, hints | `ONLY_ON_DEVICE` |
-| Coach's debrief | `PREFER_IN_CLOUD` (Gemini Nano offline) |
-| Room photos, final-step double-check, voice transcription when there's no on-device recognizer | `ONLY_IN_CLOUD` |
+| Coach's debrief, reading your room photos | `PREFER_IN_CLOUD` (Gemini Nano offline; photos one at a time) |
+| Live speaking practice (Android) | `ONLY_IN_CLOUD`, Gemini Live API with tool calls |
 | Mission writing | Server prompt template (Gemini Nano offline, same prompt) |
+| Final-step double-check, voice transcription when there's no on-device recognizer | Server prompt templates (cloud only) |
 | Voices | Gemini TTS, one multi-speaker take per mission, cut and verified in code |
 
-**A hybrid policy decides per call**, on web and Android alike (tested to agree in all 1,440 situations): is
+**A hybrid policy decides per call**, on web and Android alike (tested to agree in all 1,760 situations): is
 Gemini Nano ready, trusted, and fast enough here; are we online; is the cloud quota used up; did the player choose
 private mode? The app shows each decision and its reason. When we first ran Gemini Nano 4 in Chrome on our
 CPU-only laptop, a frame check took 47–65 seconds, too slow to watch someone act. So Fetch now measures Nano's
@@ -61,10 +66,13 @@ falls back to a safe mission. A step only passes when 2 of the last 3 checks agr
 counts as "done". Hints, debriefs and suggested sentences are checked for language and level; point and learn
 refuses anything on the deny list.
 
+Every call goes through one router per platform that also writes a **Performance Monitoring** trace: where it
+ran, whether the SDK fell back, the result, and Gemini Nano's status on that device (numbers only).
+
 Also: App Check (reCAPTCHA Enterprise on web, reCAPTCHA on Android so sideloaded APKs work, limited-use tokens),
 anonymous Auth, Firestore (progress sync, co-op rooms, a daily generation cap and anonymous benchmark results,
 all enforced by security rules), Remote Config (models, timings, thresholds, per-stage policy overrides, the
-on-device speed limit, a kill switch), and Hosting.
+on-device speed limit, template IDs, each character's voice, the live model, kill switches), and Hosting.
 
 ## Results so far
 - 27 real missions across 3 rooms, 3 stories and 3 languages: 70% passed every check on the first try, 100%
@@ -79,6 +87,8 @@ on-device speed limit, a kill switch), and Hosting.
 ## Challenges
 - Gemini Nano was unavailable on our phone and on Firebase Test Lab's phones, and very slow on our laptop. Instead
   of hiding that, Fetch measures it and adapts, and every fallback is visible.
+- The Live API needs the App Check token as an HTTP header, which a browser can't put on a WebSocket, so with App
+  Check enforced the live conversation runs in the Android app and the web app runs the interview turn by turn.
 - Free-tier TTS allows about 10 requests per model per day, so a whole mission is voiced in one call and split in code.
 - Validating a model's mission turned out to matter: our own hand-written demo failed the validator (a word that
   is vulgar in much of Latin America), and our property-based tests caught English slipping into Spanish lines.
@@ -88,6 +98,6 @@ On-device accuracy across more hardware (the benchmark page lets anyone contribu
 review of French and German; an honest small learner trial (protocol in `docs/TRIAL.md`).
 
 ## Built with
-Firebase AI Logic (hybrid inference, server prompt templates, Gemini TTS), Gemini Nano, Gemini 3.5 Flash-Lite,
-App Check, Firebase Auth, Cloud Firestore, Remote Config, Firebase Hosting, React, TypeScript, Vite, Kotlin,
+Firebase AI Logic (hybrid inference, server prompt templates, Gemini TTS, Gemini Live API), Gemini Nano, Gemini 3.5 Flash-Lite,
+App Check, Firebase Auth, Cloud Firestore, Remote Config, Performance Monitoring, Firebase Hosting, React, TypeScript, Vite, Kotlin,
 Jetpack Compose, CameraX, Playwright, fast-check, GitHub Actions.

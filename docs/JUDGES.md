@@ -11,8 +11,12 @@ Open **https://fetch-hybrid-2026.web.app** in Chrome on a laptop or phone.
 2. **Start German A1 practice** (about 3 minutes; no German needed). It uses a few coins, a pen, a book, a cup and keys
    on a table; if you don't have one, wait a few seconds and tap **I don't have this — skip**. The Spanish demo
    mission is just below it.
-3. **Point and learn**: hold up any everyday object, hear its name, then do the command it gives you.
-4. Or **Create a mission**: take 1–5 photos of your room and Fetch writes and voices a mission around your objects
+3. **Start speaking practice** (just under the German card): Frau Weber asks the seven questions that open the A1
+   speaking test (name, age, country…); answer out loud in German (you can invent the answers). On the web she asks
+   one question at a time and each answer is judged on the device when Gemini Nano is ready. In the Android app
+   it's a live conversation on the Gemini Live API.
+4. **Point and learn**: hold up any everyday object, hear its name, then do the command it gives you.
+5. Or **Create a mission**: take 1–5 photos of your room and Fetch writes and voices a mission around your objects
    (tick **Seated** to keep every step within arm's reach).
 
 Open **How it works** (top right while playing) to see every AI feature with its inference mode, the live hybrid
@@ -37,10 +41,11 @@ share the numbers anonymously — never images).
 
 1. Download `fetch-<version>.apk` from the repository's **Releases** page on your Android phone.
 2. Open it and allow "Install unknown apps" for your browser when asked.
-3. Open Fetch, allow the camera, and play. Try **Point and learn** and the **Private camera mode** switch on Home.
+3. Open Fetch, allow the camera, and play. Try **Start speaking practice** (a live voice conversation with Frau
+   Weber; allow the microphone, headphones help), **Point and learn** and the **Private camera mode** switch on Home.
 
 On phones with Gemini Nano (e.g. recent Pixel and Galaxy models) checks run on the device; the app starts the model
 download at launch and shows its progress. Other phones use the cloud. Android uses the same hybrid policy as the
-web app (tested to make the same decision in all 1,440 situations).
+web app (tested to make the same decision in all 1,760 situations).
 
 The APK is signed by us and uses App Check with reCAPTCHA, so no setup or debug token is needed.
