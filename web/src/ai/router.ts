@@ -37,6 +37,7 @@ type Listener = (logs: readonly CallLog[]) => void;
 export class Router {
   private logs: CallLog[] = [];
   private listeners = new Set<Listener>();
+  private callListeners = new Set<(log: CallLog) => void>();
   private nextId = 1;
 
   constructor(private readonly clock: () => number = () => performance.now()) {}
@@ -77,7 +78,22 @@ export class Router {
     if (log.ok && log.ranOn === InferenceSource.ON_DEVICE) noteOnDeviceLatency(log.latencyMs);
     this.logs = [log, ...this.logs].slice(0, 200);
     this.listeners.forEach((l) => l(this.logs));
+    this.callListeners.forEach((l) => {
+      try {
+        l(log);
+      } catch {
+        /* a sink (e.g. performance traces) must never break a model call */
+      }
+    });
     return { result, log };
+  }
+
+  /** One callback per finished call (performance traces). */
+  onCall(listener: (log: CallLog) => void): () => void {
+    this.callListeners.add(listener);
+    return () => {
+      this.callListeners.delete(listener);
+    };
   }
 
   logsSnapshot(): readonly CallLog[] {

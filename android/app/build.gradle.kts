@@ -80,6 +80,7 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
     implementation("com.google.firebase:firebase-config")
     implementation("com.google.firebase:firebase-firestore")
+    implementation("com.google.firebase:firebase-perf")
 
     // Compose
     implementation(platform("androidx.compose:compose-bom:2026.09.00"))

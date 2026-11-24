@@ -33,8 +33,17 @@ data class Summary(
     val imageBytesToCloud: Long,
 )
 
+/** A timer for one call (Firebase Performance Monitoring in the app; nothing in unit tests). */
+fun interface TraceSink {
+    /** Called as the call starts; the returned function is called with the finished log. */
+    fun begin(stage: String): (CallLog) -> Unit
+}
+
 /** The single wrapper every model call goes through. */
-class Router(private val clock: () -> Long = { System.nanoTime() / 1_000_000 }) {
+class Router(
+    private val clock: () -> Long = { System.nanoTime() / 1_000_000 },
+    private val traces: TraceSink? = null,
+) {
     private val _logs = MutableStateFlow<List<CallLog>>(emptyList())
     val logs: StateFlow<List<CallLog>> = _logs.asStateFlow()
     private var nextId = 1
@@ -48,6 +57,8 @@ class Router(private val clock: () -> Long = { System.nanoTime() / 1_000_000 }) 
         block: suspend () -> Pair<T, RanOn?>,
     ): Pair<T?, CallLog> {
         val start = clock()
+        // A sink must never break a model call.
+        val endTrace = runCatching { traces?.begin(stage) }.getOrNull()
         var result: T? = null
         var ranOn: RanOn? = null
         var error: String? = null
@@ -73,6 +84,7 @@ class Router(private val clock: () -> Long = { System.nanoTime() / 1_000_000 }) 
             reason = reason,
         )
         if (log.ok && log.ranOn == RanOn.ON_DEVICE) Policy.noteOnDeviceLatency(log.latencyMs)
+        runCatching { endTrace?.invoke(log) }
         _logs.update { (listOf(log) + it).take(200) }
         return result to log
     }

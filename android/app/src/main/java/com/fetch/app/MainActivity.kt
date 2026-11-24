@@ -21,6 +21,7 @@ import androidx.core.content.ContextCompat
 import com.fetch.app.ai.DeviceModel
 import com.fetch.app.ai.Live
 import com.fetch.app.ai.OnDevice
+import com.fetch.app.ai.PerfTraces
 import com.fetch.app.ai.Router
 import com.fetch.app.mission.Mission
 import com.fetch.app.mission.Missions
@@ -36,7 +37,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import kotlinx.coroutines.tasks.await
 
-private val router = Router()
+private val router = Router(traces = PerfTraces.sink)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
