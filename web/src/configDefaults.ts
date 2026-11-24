@@ -22,4 +22,5 @@ export const DEFAULTS = {
   policy_overrides: "{}",
   speak_back_every: 3,
   device_slow_ms: 8000,
+  voice_direction: "{}",
 } as const;

@@ -26,11 +26,35 @@ export function takesFor(m: Mission): Take[] {
   ];
 }
 
+/**
+ * Remote Config `voice_direction`: per-character voice and delivery tag, e.g. {"chef": {"voice": "Puck",
+ * "tag": "[excitedly]"}}, so a character can be recast or redirected without an app release.
+ */
+export function voiceDirection(raw = cfg("voice_direction")): Record<string, { voice?: string; tag?: string }> {
+  try {
+    const o = JSON.parse(raw) as unknown;
+    if (!o || typeof o !== "object" || Array.isArray(o)) return {};
+    const out: Record<string, { voice?: string; tag?: string }> = {};
+    for (const [id, v] of Object.entries(o as Record<string, unknown>)) {
+      if (!v || typeof v !== "object") continue;
+      const { voice, tag } = v as { voice?: unknown; tag?: unknown };
+      out[id] = {
+        ...(typeof voice === "string" && /^[A-Za-z]{2,20}$/.test(voice) ? { voice } : {}),
+        // Only a bracketed tag: free prose would be read aloud.
+        ...(typeof tag === "string" && /^\[[a-z ,-]{2,40}\]$/i.test(tag) ? { tag } : {}),
+      };
+    }
+    return out;
+  } catch {
+    return {};
+  }
+}
+
 /** Multi-speaker TTS parts: one per line, tagged with its speaker; style only as inline tags. */
-export function ttsParts(m: Mission, take: Take): TextPart[] {
+export function ttsParts(m: Mission, take: Take, direction = voiceDirection()): TextPart[] {
   return take.lines.map((l) => {
     const c = castById(m, l.speaker);
-    const tag = take.kind === "simple" ? "[slowly]" : c.tts_tag;
+    const tag = take.kind === "simple" ? "[slowly]" : (direction[c.id]?.tag ?? c.tts_tag);
     return { type: "text", text: `${tag} ${l.text} [pause]`, speechMetadata: { speaker: c.name } };
   });
 }
@@ -57,7 +81,8 @@ export interface VoiceReport {
 export async function voiceMission(m: Mission, onTake?: (kind: string) => void): Promise<VoiceReport> {
   const report: VoiceReport = { normal: false, simple: false, notes: [] };
   const cache = await caches.open(PACK_CACHE);
-  const speakerVoiceConfigs = m.cast.map((c) => ({ speaker: c.name, voiceConfig: { prebuiltVoiceConfig: { voiceName: c.voice } } }));
+  const direction = voiceDirection();
+  const speakerVoiceConfigs = m.cast.map((c) => ({ speaker: c.name, voiceConfig: { prebuiltVoiceConfig: { voiceName: direction[c.id]?.voice ?? c.voice } } }));
 
   for (const take of takesFor(m)) {
     onTake?.(take.kind);

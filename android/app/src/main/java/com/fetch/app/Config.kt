@@ -28,6 +28,7 @@ object Config {
         "policy_overrides" to "{}",
         "speak_back_every" to 3L,
         "device_slow_ms" to 8000L,
+        "voice_direction" to "{}",
     )
 
     private val rc by lazy {

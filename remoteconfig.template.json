@@ -125,6 +125,13 @@
       },
       "description": "If Gemini Nano's measured median latency on a device is above this, interactive stages use the cloud",
       "valueType": "NUMBER"
+    },
+    "voice_direction": {
+      "defaultValue": {
+        "value": "{}"
+      },
+      "description": "Per-character voice and delivery for generated missions, e.g. {\"chef\": {\"voice\": \"Puck\", \"tag\": \"[excitedly]\"}} (overrides themes.json without a release)",
+      "valueType": "JSON"
     }
   }
 }
