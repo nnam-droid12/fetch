@@ -7,7 +7,7 @@ import { decide, type DeviceModel, type Situation, type Stage } from "./policy";
  * (android/.../ai/Policy.kt) is tested against the same file, so both platforms decide identically.
  * After an intended policy change: UPDATE_POLICY_CASES=1 npm test -w web -- policyCases
  */
-const STAGES: Stage[] = ["frame_check", "tie_break", "name_object", "feedback", "speak_check", "speak_back", "transcribe", "debrief", "mission_write", "room_inventory"];
+const STAGES: Stage[] = ["frame_check", "tie_break", "name_object", "feedback", "speak_check", "speak_back", "transcribe", "debrief", "mission_write", "room_inventory", "live_talk"];
 const DEVICES: DeviceModel[] = ["available", "downloadable", "downloading", "unavailable", "no-api"];
 const file = new URL("../../../shared/policy-cases.json", import.meta.url);
 

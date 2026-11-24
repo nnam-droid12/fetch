@@ -17,6 +17,7 @@ import { initConfig } from "./config";
 import { recordMission, updateSettings, useProgress } from "./progress/store";
 import { startSync } from "./progress/sync";
 import { router, Router } from "./ai/router";
+import { Interview } from "./ui/Interview";
 import { PointLearn } from "./ui/PointLearn";
 import { Bench } from "./ui/Bench";
 import { SpeedLab } from "./ui/SpeedLab";
@@ -29,7 +30,8 @@ type Screen =
   | { name: "progress" }
   | { name: "settings" }
   | { name: "coop" }
-  | { name: "learn" };
+  | { name: "learn" }
+  | { name: "talk" };
 
 export function App() {
   const [route, setRoute] = useState(location.hash);
@@ -123,6 +125,10 @@ export function App() {
             void device.prepare();
             setScreen({ name: "learn" });
           }}
+          onTalk={() => {
+            unlockAudio();
+            setScreen({ name: "talk" });
+          }}
           onCoop={() => {
             unlockAudio();
             void device.prepare();
@@ -171,5 +177,7 @@ export function App() {
       return <Coop device={device} onExit={home} />;
     case "learn":
       return <PointLearn onExit={home} />;
+    case "talk":
+      return <Interview onExit={home} />;
   }
 }

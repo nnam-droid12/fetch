@@ -27,6 +27,7 @@ export function Home({
   onSettings,
   onCoop,
   onLearn,
+  onTalk,
   onReplay,
 }: {
   mission: Mission;
@@ -37,6 +38,7 @@ export function Home({
   onSettings: () => void;
   onCoop: () => void;
   onLearn: () => void;
+  onTalk: () => void;
   onReplay?: () => void;
 }) {
   const progress = useProgress();
@@ -94,6 +96,17 @@ export function Home({
         </div>
         <button className="cta" onClick={() => onStart(VISA_MISSION)}>
           Start German A1 practice
+        </button>
+      </section>
+
+      <section className="talk-card" aria-label="German A1 speaking practice">
+        <Portrait id="weber" size={48} />
+        <div>
+          <b>Then talk to Frau Weber</b>
+          <span>The A1 speaking test starts with introducing yourself. Practise it out loud with her.</span>
+        </div>
+        <button className="ghost" onClick={onTalk}>
+          Start speaking practice
         </button>
       </section>
 

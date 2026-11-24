@@ -1,0 +1,172 @@
+{
+ "at": "2026-11-24T12:05:38.946Z",
+ "model": "gemini-3.1-flash-live-preview",
+ "voice": "Erinome",
+ "events": [
+  {
+   "t": "1.0s",
+   "kind": "setupComplete"
+  },
+  {
+   "t": "9.3s",
+   "kind": "said",
+   "text": "Hallo! Ich bin Frau Weber. Wir üben heute. Sie können auch etwas erfinden. Wie heißen Sie?"
+  },
+  {
+   "t": "13.9s",
+   "kind": "said",
+   "text": "Guten Tag! Und wie heißen Sie?"
+  },
+  {
+   "t": "16.8s",
+   "kind": "tool",
+   "name": "note_answer",
+   "args": {
+    "topic": "name",
+    "words": [
+     "Ich",
+     "heiße",
+     "Anna."
+    ],
+    "full_sentence": true
+   }
+  },
+  {
+   "t": "18.0s",
+   "kind": "said",
+   "text": "Sehr gut, Anna."
+  },
+  {
+   "t": "21.4s",
+   "kind": "tool",
+   "name": "note_answer",
+   "args": {
+    "words": [
+     "Ich",
+     "bin",
+     "dreißig",
+     "Jahre",
+     "alt."
+    ],
+    "full_sentence": true,
+    "topic": "age"
+   }
+  },
+  {
+   "t": "22.5s",
+   "kind": "said",
+   "text": "Prima. Woher"
+  },
+  {
+   "t": "25.4s",
+   "kind": "tool",
+   "name": "note_answer",
+   "args": {
+    "full_sentence": true,
+    "words": [
+     "Ich",
+     "komme",
+     "aus",
+     "Kanada."
+    ],
+    "topic": "country"
+   }
+  },
+  {
+   "t": "26.7s",
+   "kind": "said",
+   "text": ""
+  },
+  {
+   "t": "29.5s",
+   "kind": "tool",
+   "name": "note_answer",
+   "args": {
+    "words": [
+     "Ich",
+     "wohne",
+     "in",
+     "Berlin."
+    ],
+    "full_sentence": true,
+    "topic": "home"
+   }
+  },
+  {
+   "t": "30.5s",
+   "kind": "said",
+   "text": "Das ist"
+  },
+  {
+   "t": "34.8s",
+   "kind": "tool",
+   "name": "note_answer",
+   "args": {
+    "words": [
+     "Ich",
+     "spreche",
+     "Englisch",
+     "und",
+     "ein",
+     "bisschen",
+     "Deutsch."
+    ],
+    "full_sentence": true,
+    "topic": "languages"
+   }
+  },
+  {
+   "t": "35.8s",
+   "kind": "said",
+   "text": "Wunderbar. Was"
+  },
+  {
+   "t": "41.8s",
+   "kind": "tool",
+   "name": "note_answer",
+   "args": {
+    "words": [
+     "Ich",
+     "bin",
+     "Lehrerin."
+    ],
+    "full_sentence": true,
+    "topic": "job"
+   }
+  },
+  {
+   "t": "41.8s",
+   "kind": "tool",
+   "name": "note_answer",
+   "args": {
+    "words": [
+     "Mein",
+     "Hobby",
+     "ist",
+     "Musik."
+    ],
+    "full_sentence": true,
+    "topic": "hobby"
+   }
+  },
+  {
+   "t": "43.5s",
+   "kind": "tool",
+   "name": "finish_rehearsal",
+   "args": {
+    "tip_en": "You did great! Try to listen carefully to each question so you don't answer ahead of the teacher."
+   }
+  },
+  {
+   "t": "46.9s",
+   "kind": "said",
+   "text": "Sehr gut gemacht, Anna! Sie haben alles richtig gesagt.\n\nAuf Wiedersehen!"
+  }
+ ],
+ "summary": {
+  "topicsNoted": 7,
+  "ofTopics": 7,
+  "finished": true,
+  "audioOutBase64Bytes": 1141188
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "interview-a1-de",
+ "clips": {
+  "intro": {
+   "verified_score": 1.0,
+   "heard": "Guten Tag. Ich bin Frau Weber. Wir üben den ersten Teil der Prüfung. Sie stellen sich vor. Sie können auch etwas erfinden."
+  },
+  "name": {
+   "verified_score": 1.0,
+   "heard": "Wie heißen Sie?"
+  },
+  "age": {
+   "verified_score": 1.0,
+   "heard": "Wie alt sind Sie?"
+  },
+  "country": {
+   "verified_score": 1.0,
+   "heard": "Woher kommen Sie?"
+  },
+  "home": {
+   "verified_score": 1.0,
+   "heard": "Wo wohnen Sie?"
+  },
+  "languages": {
+   "verified_score": 1.0,
+   "heard": "Welche Sprachen sprechen Sie?"
+  },
+  "job": {
+   "verified_score": 1.0,
+   "heard": "Was sind Sie von Beruf?"
+  },
+  "hobby": {
+   "verified_score": 1.0,
+   "heard": "Was ist Ihr Hobby?"
+  },
+  "outro": {
+   "verified_score": 1.0,
+   "heard": "Sehr gut. Vielen Dank. Auf Wiedersehen."
+  }
+ }
+}

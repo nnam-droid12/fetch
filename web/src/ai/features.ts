@@ -8,7 +8,7 @@ import type { Stage } from "./policy";
  */
 export interface Feature {
   name: string;
-  stage: Stage | "room_inventory" | "voice";
+  stage: Stage | "voice";
   mode: InferenceMode | "server template" | "cloud TTS";
   why: string;
 }
@@ -19,6 +19,8 @@ export const FEATURES: Feature[] = [
   { name: "Point and learn: naming what you hold up", stage: "name_object", mode: InferenceMode.PREFER_ON_DEVICE, why: "a camera frame: on the device when it can be; private mode keeps it there" },
   { name: "Hints when you're stuck", stage: "feedback", mode: InferenceMode.ONLY_ON_DEVICE, why: "frequent and optional: never worth a cloud call" },
   { name: "Speaking checks", stage: "speak_back", mode: InferenceMode.PREFER_ON_DEVICE, why: "short text, so even text-only on-device models can judge it" },
+  { name: "Speaking practice: judging your interview answers", stage: "speak_back", mode: InferenceMode.PREFER_ON_DEVICE, why: "short text: Gemini Nano on the device when ready, the cloud otherwise" },
+  { name: "Speaking practice, live (Android app)", stage: "live_talk", mode: InferenceMode.ONLY_IN_CLOUD, why: "a live voice conversation on the Gemini Live API; live models don't run on devices" },
   { name: "Turning your voice into text", stage: "transcribe", mode: InferenceMode.ONLY_IN_CLOUD, why: "only when Chrome has no on-device speech pack: on-device models don't take audio yet" },
   { name: "Co-op: did your partner say it?", stage: "speak_check", mode: InferenceMode.PREFER_ON_DEVICE, why: "text only, works offline" },
   { name: "Final-step double-check", stage: "tie_break", mode: InferenceMode.ONLY_IN_CLOUD, why: "one frame, a second opinion from a bigger model" },

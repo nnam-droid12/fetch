@@ -19198,5 +19198,1925 @@
    "deviceSlow": false
   },
   "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "available",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloadable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "downloading",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "unavailable",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": true,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "only_in_cloud"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": true,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": true,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": true,
+   "deviceSlow": false
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": true
+  },
+  "mode": "skip"
+ },
+ {
+  "stage": "live_talk",
+  "situation": {
+   "online": false,
+   "device": "no-api",
+   "deviceDistrusted": false,
+   "cloudQuotaExhausted": false,
+   "privateCamera": false,
+   "deviceSlow": false
+  },
+  "mode": "skip"
  }
 ]

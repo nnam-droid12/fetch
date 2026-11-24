@@ -32,6 +32,7 @@ import com.fetch.app.ui.HomeScreen
 import com.fetch.app.ui.MissionResult
 import com.fetch.app.ui.Palette
 import com.fetch.app.ui.PlayScreen
+import com.fetch.app.ui.LiveTalkScreen
 import com.fetch.app.ui.PointLearnScreen
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
@@ -58,6 +59,7 @@ private sealed interface Screen {
     data class Complete(val mission: Mission, val result: MissionResult) : Screen
     data object Coop : Screen
     data object Learn : Screen
+    data object Talk : Screen
 }
 
 @Composable
@@ -105,9 +107,11 @@ private fun FetchRoot() {
             privateCamera = privateCamera,
             onPrivateCamera = { privateCamera = it; Live.privateCamera = it },
             onLearn = { screen = Screen.Learn },
+            onTalk = { screen = Screen.Talk },
         ) { screen = Screen.Coop }
         Screen.Coop -> CoopScreen(missions, onDeviceReady, router) { screen = Screen.Home }
         Screen.Learn -> PointLearnScreen(router) { screen = Screen.Home }
+        Screen.Talk -> LiveTalkScreen(router) { screen = Screen.Home }
         is Screen.Play -> PlayScreen(
             mission = s.mission,
             router = router,

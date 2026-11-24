@@ -17,6 +17,7 @@ enum class Stage(val id: String) {
     DEBRIEF("debrief"),
     MISSION_WRITE("mission_write"),
     ROOM_INVENTORY("room_inventory"),
+    LIVE_TALK("live_talk"),
 }
 
 /** Firebase AI Logic inference modes, plus "template" (server prompt template) and "skip" (no model call). */
@@ -112,6 +113,9 @@ object Policy {
                 deviceReady(s) -> Decision(Mode.ONLY_ON_DEVICE, "${lostCloud(s)}: Gemini Nano reads your photos on this device, one at a time")
                 else -> Decision(Mode.SKIP, "${lostCloud(s)} and no on-device model: use your last room, or try again online")
             }
+            Stage.LIVE_TALK ->
+                if (cloudReady(s)) Decision(Mode.ONLY_IN_CLOUD, "a live conversation runs on the Gemini Live API in the cloud; your voice streams only while you talk and isn't stored")
+                else Decision(Mode.SKIP, "${lostCloud(s)}: the live conversation needs the cloud. The listening missions still work")
         }
     }
 

@@ -132,6 +132,34 @@
       },
       "description": "Per-character voice and delivery for generated missions, e.g. {\"chef\": {\"voice\": \"Puck\", \"tag\": \"[excitedly]\"}} (overrides themes.json without a release)",
       "valueType": "JSON"
+    },
+    "model_live": {
+      "defaultValue": {
+        "value": "gemini-3.1-flash-live-preview"
+      },
+      "description": "Gemini Live API model for the speaking rehearsal",
+      "valueType": "STRING"
+    },
+    "live_voice": {
+      "defaultValue": {
+        "value": "Erinome"
+      },
+      "description": "Frau Weber's voice in the speaking rehearsal",
+      "valueType": "STRING"
+    },
+    "live_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Kill switch for the live speaking rehearsal",
+      "valueType": "BOOLEAN"
+    },
+    "live_max_seconds": {
+      "defaultValue": {
+        "value": "240"
+      },
+      "description": "Longest speaking rehearsal before it ends itself (quota and session limit)",
+      "valueType": "NUMBER"
     }
   }
 }

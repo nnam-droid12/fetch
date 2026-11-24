@@ -34,6 +34,7 @@ export const STAGE_LABEL: Record<string, string> = {
   feedback: "Hints",
   speak_check: "Speaking checks",
   speak_back: "Saying what you did",
+  interview: "Speaking practice answers",
   name_object: "Naming objects",
   mission_write: "Writing the mission",
   room_inventory: "Reading your room photos",

@@ -1,0 +1,170 @@
+{
+ "at": "2026-11-24T12:17:27.686Z",
+ "model": "gemini-3.1-flash-live-preview",
+ "voice": "Erinome",
+ "events": [
+  {
+   "t": "1.2s",
+   "kind": "setupComplete"
+  },
+  {
+   "t": "9.7s",
+   "kind": "said",
+   "text": "Hallo! Ich bin Frau Weber. Wir üben heute die Anmeldung. Keine Sorge, Sie können auch etwas erfinden.\n\nWie heißen Sie?"
+  },
+  {
+   "t": "14.2s",
+   "kind": "said",
+   "text": "Wie heißen Sie?"
+  },
+  {
+   "t": "17.4s",
+   "kind": "tool",
+   "name": "note_answer",
+   "args": {
+    "full_sentence": true,
+    "words": [
+     "Ich",
+     "heiße",
+     "Anna."
+    ],
+    "topic": "name"
+   }
+  },
+  {
+   "t": "18.7s",
+   "kind": "said",
+   "text": "Und wie alt sind Sie?"
+  },
+  {
+   "t": "22.6s",
+   "kind": "tool",
+   "name": "note_answer",
+   "args": {
+    "words": [
+     "Ich",
+     "bin",
+     "dreißig",
+     "Jahre",
+     "alt."
+    ],
+    "topic": "age",
+    "full_sentence": true
+   }
+  },
+  {
+   "t": "23.7s",
+   "kind": "said",
+   "text": "Woher kommen"
+  },
+  {
+   "t": "26.8s",
+   "kind": "tool",
+   "name": "note_answer",
+   "args": {
+    "full_sentence": true,
+    "words": [
+     "Ich",
+     "komme",
+     "aus",
+     "Kanada."
+    ],
+    "topic": "country"
+   }
+  },
+  {
+   "t": "27.7s",
+   "kind": "said",
+   "text": "Wo wohnen"
+  },
+  {
+   "t": "30.8s",
+   "kind": "tool",
+   "name": "note_answer",
+   "args": {
+    "topic": "home",
+    "full_sentence": true,
+    "words": [
+     "Ich",
+     "wohne",
+     "in",
+     "Berlin."
+    ]
+   }
+  },
+  {
+   "t": "31.9s",
+   "kind": "said",
+   "text": "Welche Sprachen"
+  },
+  {
+   "t": "36.5s",
+   "kind": "tool",
+   "name": "note_answer",
+   "args": {
+    "words": [
+     "Ich",
+     "spreche",
+     "Englisch",
+     "und",
+     "ein",
+     "bisschen",
+     "Deutsch."
+    ],
+    "full_sentence": true,
+    "topic": "languages"
+   }
+  },
+  {
+   "t": "37.6s",
+   "kind": "said",
+   "text": "Was sind Sie von"
+  },
+  {
+   "t": "44.4s",
+   "kind": "tool",
+   "name": "note_answer",
+   "args": {
+    "full_sentence": true,
+    "words": [
+     "Ich",
+     "bin",
+     "Lehrerin."
+    ],
+    "topic": "job"
+   }
+  },
+  {
+   "t": "44.4s",
+   "kind": "tool",
+   "name": "note_answer",
+   "args": {
+    "words": [
+     "Mein",
+     "Hobby ist Musik."
+    ],
+    "full_sentence": true,
+    "topic": "hobby"
+   }
+  },
+  {
+   "t": "46.1s",
+   "kind": "tool",
+   "name": "finish_rehearsal",
+   "args": {
+    "tip_en": "You did great! Just remember to keep your answers concise to avoid extra follow-up questions."
+   }
+  },
+  {
+   "t": "49.0s",
+   "kind": "said",
+   "text": "Sehr gut, Anna! Das war prima. Auf Wiedersehen!"
+  }
+ ],
+ "summary": {
+  "topicsNoted": 7,
+  "ofTopics": 7,
+  "finished": true,
+  "audioOutBase64Bytes": 1267912
+ }
+}

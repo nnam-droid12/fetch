@@ -18,7 +18,8 @@ export type Stage =
   | "transcribe" // voice → text when there's no on-device recognizer (audio isn't supported on-device)
   | "debrief" // scorecard: a short personal debrief after the mission (quality first: cloud, Nano offline)
   | "mission_write" // write a mission (cloud template online; on-device offline)
-  | "room_inventory"; // room photos -> object list (cloud for quality online; Gemini Nano offline)
+  | "room_inventory" // room photos -> object list (cloud for quality online; Gemini Nano offline)
+  | "live_talk"; // speaking rehearsal: a live voice conversation (Gemini Live API, cloud only)
 
 export type DeviceModel = "available" | "downloadable" | "downloading" | "unavailable" | "no-api";
 
@@ -119,6 +120,11 @@ export function decide(stage: Stage, s: Situation, override?: string): Decision 
       if (deviceReady(s))
         return { mode: InferenceMode.ONLY_ON_DEVICE, reason: `${s.online ? "cloud quota used up" : "offline"}: Gemini Nano reads your photos on this device, one at a time` };
       return { mode: "skip", reason: `${s.online ? "cloud quota used up" : "offline"} and no on-device model: use your last room, or try again online` };
+
+    case "live_talk":
+      // Live voice models only run in the cloud. Voice streams only while the learner talks; nothing is stored.
+      if (cloudReady(s)) return { mode: InferenceMode.ONLY_IN_CLOUD, reason: "a live conversation runs on the Gemini Live API in the cloud; your voice streams only while you talk and isn't stored" };
+      return { mode: "skip", reason: `${s.online ? "cloud quota used up" : "offline"}: the live conversation needs the cloud. The listening missions still work` };
   }
 }
 

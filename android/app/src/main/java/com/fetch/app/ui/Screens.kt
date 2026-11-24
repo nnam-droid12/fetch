@@ -78,6 +78,7 @@ fun HomeScreen(
     privateCamera: Boolean,
     onPrivateCamera: (Boolean) -> Unit,
     onLearn: () -> Unit,
+    onTalk: () -> Unit,
     onCoop: () -> Unit,
 ) {
     Column(
@@ -128,6 +129,20 @@ fun HomeScreen(
                     fontSize = 14.sp,
                 )
                 if (hasCamera) Cta(if (m.id == Missions.EXAM_ID) "Start German A1 practice" else if (i == 1) "Play the demo mission" else "Play", { onPlay(m) }) else Cta("Allow camera", onAskCamera)
+            }
+            if (m.id == Missions.EXAM_ID && Config.bool("live_enabled")) {
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Palette.Ink2).padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Portrait("weber", 44.dp)
+                    Column(Modifier.weight(1f)) {
+                        Text("Then talk to Frau Weber, live", color = Palette.Paper, fontWeight = FontWeight.Bold)
+                        Text("The A1 speaking test starts with introducing yourself. Practise it out loud with her.", color = Palette.Muted, fontSize = 13.sp)
+                    }
+                }
+                Cta("Start speaking practice", onTalk)
             }
         }
         Column(

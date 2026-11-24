@@ -15,7 +15,7 @@ class PolicyTest {
     /** Same decisions as the web policy, for every stage × situation (shared/policy-cases.json). */
     @Test fun matchesTheWebPolicyCaseForCase() {
         val cases = Json.parseToJsonElement(File("../../shared/policy-cases.json").readText()).jsonArray
-        assertEquals(1600, cases.size)
+        assertEquals(1760, cases.size)
         for (c in cases) {
             val o = c.jsonObject
             val s = o["situation"]!!.jsonObject

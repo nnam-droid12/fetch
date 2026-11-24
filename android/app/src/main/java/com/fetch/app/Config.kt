@@ -29,6 +29,10 @@ object Config {
         "speak_back_every" to 3L,
         "device_slow_ms" to 8000L,
         "voice_direction" to "{}",
+        "model_live" to "gemini-3.1-flash-live-preview",
+        "live_voice" to "Erinome",
+        "live_enabled" to true,
+        "live_max_seconds" to 240L,
     )
 
     private val rc by lazy {

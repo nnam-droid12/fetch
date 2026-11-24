@@ -44,6 +44,28 @@ fun Portrait(id: String, size: Dp = 64.dp, talking: Boolean = false) {
                 drawCircle(Color(0xFF141126), 1.8f, Offset(41.5f, 48.5f))
                 drawCircle(Color(0xFF141126), 1.8f, Offset(59.5f, 48.5f))
                 path("M74 34c3 4 4 7 1 9s-6-2-1-9z", Color(0xFF7AD3FF))
+            } else if (id == "weber" || id == "jonas") {
+                // The exam cast, same looks as web/src/ui/Portrait.tsx.
+                val weber = id == "weber"
+                drawCircle(Color(if (weber) 0xFF9BE37A else 0xFFFFD166), 50f, Offset(50f, 50f))
+                path("M16 100c3-22 17-30 34-30s31 8 34 30z", Color(if (weber) 0xFF1E3A5F else 0xFFC2410C))
+                drawOval(Color(if (weber) 0xFFE8B48F else 0xFF7A4A2E), Offset(31f, 29f), Size(38f, 42f))
+                if (weber) {
+                    drawCircle(Color(0xFF8A8F99), 9f, Offset(50f, 20f))
+                    path("M29 46c0-16 9-24 21-24s21 8 21 24c-6-8-14-11-21-11s-15 3-21 11z", Color(0xFF8A8F99))
+                } else {
+                    path("M29 42c1-13 10-19 21-19s20 6 21 19c-6-5-14-7-21-7s-15 2-21 7z", Color(0xFF141126))
+                }
+                drawOval(Color.White, Offset(37.8f, 44.2f), Size(6.4f, 7.6f))
+                drawOval(Color.White, Offset(55.8f, 44.2f), Size(6.4f, 7.6f))
+                drawCircle(Color(0xFF141126), 1.8f, Offset(41.5f, 48.5f))
+                drawCircle(Color(0xFF141126), 1.8f, Offset(59.5f, 48.5f))
+                if (weber) {
+                    val glass = androidx.compose.ui.graphics.drawscope.Stroke(width = 2f)
+                    drawCircle(Color(0xFF141126), 6f, Offset(41f, 48f), style = glass)
+                    drawCircle(Color(0xFF141126), 6f, Offset(59f, 48f), style = glass)
+                    drawLine(Color(0xFF141126), Offset(47f, 48f), Offset(53f, 48f), strokeWidth = 2f)
+                }
             } else {
                 drawCircle(Color(0xFF2FB3A0), 50f, Offset(50f, 50f))
                 path("M16 100c3-22 17-30 34-30s31 8 34 30z", Color(0xFF1D1A2F))

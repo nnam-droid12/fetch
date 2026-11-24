@@ -23,4 +23,8 @@ export const DEFAULTS = {
   speak_back_every: 3,
   device_slow_ms: 8000,
   voice_direction: "{}",
+  model_live: "gemini-3.1-flash-live-preview",
+  live_voice: "Erinome",
+  live_enabled: true,
+  live_max_seconds: 240,
 } as const;

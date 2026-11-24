@@ -397,3 +397,33 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
 .more-ways li span { color: var(--muted); font-size: 0.88rem; }
 .more-ways li .ghost { white-space: nowrap; }
 .exam-card + .mission-card { margin-top: 14px; }
+
+/* Speaking practice (Gemini Live API) */
+.talk-card { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 12px 14px; border-radius: 16px; background: var(--ink-2); border: 1px dashed #9be37a; }
+.talk-card div { display: grid; gap: 2px; flex: 1; }
+.talk-card span { color: var(--muted); font-size: 0.88rem; }
+.talk-card .ghost { white-space: nowrap; }
+.exam-card + .talk-card + .mission-card { margin-top: 14px; }
+@media (max-width: 520px) { .talk-card { flex-wrap: wrap; } .talk-card .ghost { width: 100%; } }
+.live-talk { max-width: 720px; margin: 0 auto; padding: 18px 16px 40px; }
+.live-hero { display: flex; gap: 18px; align-items: center; margin: 8px 0 18px; }
+.live-hero h1 { margin: 0 0 6px; font-family: var(--display); font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.05; }
+.live-portrait { border-radius: 50%; padding: 4px; flex: none; }
+.live-portrait.on { box-shadow: 0 0 0 4px #9be37a; animation: livepulse 1.6s ease-in-out infinite; }
+@keyframes livepulse { 50% { box-shadow: 0 0 0 10px rgba(155, 227, 122, 0.25); } }
+.live-panel { background: var(--ink-2); border-radius: 18px; padding: 8px 14px; }
+.live-topics { list-style: none; margin: 0; padding: 0; }
+.live-topics li { display: grid; grid-template-columns: 28px 1fr; gap: 2px 8px; padding: 10px 0; border-bottom: 1px solid var(--ink-3); }
+.live-topics li:last-child { border-bottom: 0; }
+.live-topics .tick { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--muted); display: grid; place-items: center; font-size: 0.8rem; color: var(--ink); }
+.live-topics li.done .tick { background: #9be37a; border-color: #9be37a; animation: pop 0.25s ease-out; }
+.live-topics .topic span { color: var(--muted); font-size: 0.9rem; }
+.live-topics .words { grid-column: 2; color: #9be37a; font-size: 0.9rem; }
+.live-actions { display: grid; gap: 12px; justify-items: center; text-align: center; margin-top: 20px; }
+.live-status { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.live-status .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); animation: livepulse 1.2s infinite; }
+.small.error { color: var(--coral); }
+@media (prefers-reduced-motion: reduce) { .live-portrait.on, .live-status .dot { animation: none; } }
+.live-topics li.now .tick { border-color: var(--amber); }
+.live-actions .question { font-family: var(--display); font-size: clamp(1.4rem, 5vw, 2rem); margin: 0; }
+.live-actions .heard { font-size: 1.1rem; }

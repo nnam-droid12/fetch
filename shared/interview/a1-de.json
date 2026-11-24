@@ -1,0 +1,17 @@
+{
+  "id": "interview-a1-de",
+  "language": "de",
+  "level": "A1",
+  "speaker": { "id": "weber", "name": "Frau Weber", "voice": "Erinome", "tts_tag": "[calmly]" },
+  "lines": [
+    { "id": "intro", "text": "Guten Tag! Ich bin Frau Weber. Wir üben den ersten Teil der Prüfung: Sie stellen sich vor. Sie können auch etwas erfinden.", "en": "Hello! I'm Frau Weber. We're practising the first part of the exam: you introduce yourself. You can also make things up." },
+    { "id": "name", "text": "Wie heißen Sie?", "en": "What's your name?" },
+    { "id": "age", "text": "Wie alt sind Sie?", "en": "How old are you?" },
+    { "id": "country", "text": "Woher kommen Sie?", "en": "Where are you from?" },
+    { "id": "home", "text": "Wo wohnen Sie?", "en": "Where do you live?" },
+    { "id": "languages", "text": "Welche Sprachen sprechen Sie?", "en": "Which languages do you speak?" },
+    { "id": "job", "text": "Was sind Sie von Beruf?", "en": "What do you do for a living?" },
+    { "id": "hobby", "text": "Was ist Ihr Hobby?", "en": "What's your hobby?" },
+    { "id": "outro", "text": "Sehr gut! Vielen Dank. Auf Wiedersehen!", "en": "Very good! Thank you very much. Goodbye!" }
+  ]
+}
