@@ -84,7 +84,8 @@ export class CapReachedError extends Error {
  */
 export async function reserveGeneration(cap: number): Promise<void> {
   const uid = auth.currentUser?.uid;
-  if (!uid) return;
+  // The cap protects cloud quota; offline, missions are written on the device and cost nothing.
+  if (!uid || (typeof navigator !== "undefined" && navigator.onLine === false)) return;
   const ref = doc(firestore(), "users", uid);
   const { language, level } = getProgress().settings;
   try {

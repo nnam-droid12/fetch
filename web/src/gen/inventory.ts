@@ -1,6 +1,7 @@
 import { getGenerativeModel, InferenceMode } from "firebase/ai";
 import { ai } from "../ai/models";
 import { router } from "../ai/router";
+import { choose } from "../ai/situation";
 import { isDeniedObject, type InventoryItem } from "../mission/validate";
 import type { Language } from "../mission/level";
 import inventoryPrompt from "../../../prompts/inventory-v1.md?raw";
@@ -32,17 +33,31 @@ const SCHEMA = {
 };
 
 /**
- * Room inventory: needs multi-image understanding and runs once, so ONLY_IN_CLOUD (hybrid SDK).
- * Code then filters what the model proposed: unsafe objects, low confidence and duplicates are dropped.
+ * Room inventory (stage "room_inventory"). The hybrid policy picks the mode: online it's PREFER_IN_CLOUD
+ * (several photos at once read by the bigger model, with Gemini Nano as the SDK's fallback if the network
+ * drops); offline, or in private camera mode, it's ONLY_ON_DEVICE: Gemini Nano reads the photos one at a
+ * time (it takes a single image) and code merges the lists. Code then filters what any model proposed:
+ * unsafe objects, low confidence and duplicates are dropped.
  */
-const inventoryModel = () =>
+const inventoryModel = (mode: InferenceMode) =>
   getGenerativeModel(ai, {
-    mode: InferenceMode.ONLY_IN_CLOUD,
+    mode,
     inCloudParams: {
       model: cfg("model_inventory"),
       generationConfig: { responseMimeType: "application/json", responseJsonSchema: SCHEMA, temperature: 0.2 },
     },
+    onDeviceParams: {
+      createOptions: { expectedInputs: [{ type: "image" }] },
+      promptOptions: { responseConstraint: SCHEMA },
+    },
   });
+
+/** On the device: one photo per call, at most this many photos, and a shorter list per photo. */
+export const DEVICE_MAX_PHOTOS = 3;
+const DEVICE_NOTE = "\nThis is one photo. List at most 8 objects.";
+
+/** Why a room couldn't be read; Create shows the message and offers the last room. */
+export class ScanUnavailableError extends Error {}
 
 export interface Photo {
   base64: string;
@@ -67,17 +82,43 @@ export function cleanInventory(raw: unknown, max = 20): InventoryItem[] {
   return out;
 }
 
-export async function scanRoom(photos: Photo[], language: Language): Promise<InventoryItem[]> {
+const image = (p: Photo) => ({ type: "inlineData" as const, inlineData: { data: p.base64, mimeType: "image/jpeg" } });
+
+/** Merge per-photo lists (the device reads one photo per call) into one, keeping the first of each id. */
+export function mergeLists(lists: unknown[]): { objects: unknown[] } {
+  return { objects: lists.flatMap((l) => ((l as { objects?: unknown[] })?.objects ?? [])) };
+}
+
+export async function scanRoom(photos: Photo[], language: Language): Promise<{ items: InventoryItem[]; where: "cloud" | "device" }> {
   const prompt = inventoryPrompt.replaceAll("{{LANGUAGE}}", LANGUAGE_NAME[language]);
-  const bytes = photos.reduce((s, p) => s + p.bytes, 0);
-  const model = inventoryModel();
-  const { result, log } = await router.call("room_inventory", InferenceMode.ONLY_IN_CLOUD, bytes, () =>
-    model.generateContent([
-      prompt,
-      ...photos.map((p) => ({ type: "inlineData" as const, inlineData: { data: p.base64, mimeType: "image/jpeg" } })),
-    ]),
-    "your room photos, once, to list objects (you choose which to keep)",
-  );
-  if (!result) throw new Error(log.error ?? "Inventory call failed");
-  return cleanInventory(JSON.parse(result.response.text()));
+  const decision = choose("room_inventory");
+  if (decision.mode === "skip" || decision.mode === "template") throw new ScanUnavailableError(decision.reason);
+
+  if (decision.mode !== InferenceMode.ONLY_ON_DEVICE) {
+    const bytes = photos.reduce((s, p) => s + p.bytes, 0);
+    // With one photo the SDK's own fallback can run it on the device; with several, a network failure
+    // falls through to the per-photo device path below.
+    const { result, log } = await router.call("room_inventory", decision.mode, bytes, () => inventoryModel(decision.mode as InferenceMode).generateContent([prompt, ...photos.map(image)]), decision.reason);
+    if (result) return { items: cleanInventory(JSON.parse(result.response.text())), where: result.response.inferenceSource === "on_device" ? "device" : "cloud" };
+    if (choose("room_inventory").mode !== InferenceMode.ONLY_ON_DEVICE) throw new Error(log.error ?? "Inventory call failed");
+  }
+
+  // On the device: Gemini Nano takes one image per prompt, so read each photo and merge in code.
+  const model = inventoryModel(InferenceMode.ONLY_ON_DEVICE);
+  const lists: unknown[] = [];
+  let lastError: string | undefined;
+  for (const p of photos.slice(0, DEVICE_MAX_PHOTOS)) {
+    const { result, log } = await router.call("room_inventory", InferenceMode.ONLY_ON_DEVICE, p.bytes, () => model.generateContent([prompt + DEVICE_NOTE, image(p)]), choose("room_inventory").reason);
+    if (!result) {
+      lastError = log.error;
+      continue;
+    }
+    try {
+      lists.push(JSON.parse(result.response.text()));
+    } catch {
+      lastError = "Gemini Nano's list wasn't valid JSON";
+    }
+  }
+  if (!lists.length) throw new Error(lastError ?? "Gemini Nano couldn't read the photos");
+  return { items: cleanInventory(mergeLists(lists)), where: "device" };
 }

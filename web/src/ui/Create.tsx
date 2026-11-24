@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { captureJpeg, openCamera } from "../camera";
 import { scanRoom, type Photo } from "../gen/inventory";
+import { choose } from "../ai/situation";
 import { generateMission, THEMES, type GenerationReport, type Theme } from "../gen/mission";
 import { voiceMission, type VoiceReport } from "../gen/voice";
 import { savePack } from "../gen/pack";
@@ -70,6 +71,7 @@ export function Create({
   const [gen, setGen] = useState<GenState>({ writing: "", voice: "" });
   const [mission, setMission] = useState<Mission>();
   const [error, setError] = useState<string>();
+  const [scannedOn, setScannedOn] = useState<"cloud" | "device">();
 
   useEffect(() => {
     if (stage !== "photos" || !videoRef.current) return;
@@ -98,10 +100,13 @@ export function Create({
     setPhotos((p) => [...p, ...added].slice(0, MAX_PHOTOS));
   };
 
+  const [scanPlan, setScanPlan] = useState<{ mode: string; reason: string }>({ mode: "", reason: "" });
   const scan = async () => {
+    setScanPlan(choose("room_inventory"));
     setStage("scanning");
     try {
-      const found = await scanRoom(photos, language);
+      const { items: found, where } = await scanRoom(photos, language);
+      setScannedOn(where);
       if (found.length < 3) throw new Error(`I only found ${found.length} usable objects. Try photos with more everyday things in view.`);
       setItems(found);
       setChosen(new Set(found.map((i) => i.id)));
@@ -234,13 +239,18 @@ export function Create({
         <section className="create-body center">
           <div className="spinner" aria-hidden="true" />
           <h2>Looking around your room…</h2>
-          <p className="small">Gemini in the cloud reads the photos once and lists safe, everyday objects.</p>
+          <p className="small">
+            {scanPlan.mode === "only_on_device"
+              ? "Gemini Nano reads your photos on this device, one at a time. It can take a minute."
+              : "Gemini in the cloud reads the photos once and lists safe, everyday objects. If the network drops, Gemini Nano reads them on this device."}
+          </p>
         </section>
       )}
 
       {stage === "inventory" && (
         <section className="create-body">
           <h1>Here's what I found.</h1>
+          {scannedOn && <p className={`badge inline ${scannedOn === "device" ? "device" : "cloud"}`}>{scannedOn === "device" ? "READ ON THIS DEVICE · GEMINI NANO" : "READ IN THE CLOUD · GEMINI"}</p>}
           <p className="lede">Untick anything you don't want in the game. Unsafe things (knives, cables, the stove…) are already left out.</p>
           <ul className="inventory">
             {items.map((i) => (
@@ -350,6 +360,11 @@ export function Create({
             <button className="cta" onClick={() => setStage("photos")}>
               Try other photos
             </button>
+            {lastRoom.length > 0 && (
+              <button className="ghost" onClick={useLastRoom}>
+                Use my last room
+              </button>
+            )}
             <button className="ghost" onClick={onExit}>
               Play the demo mission
             </button>

@@ -16,6 +16,7 @@ enum class Stage(val id: String) {
     TRANSCRIBE("transcribe"),
     DEBRIEF("debrief"),
     MISSION_WRITE("mission_write"),
+    ROOM_INVENTORY("room_inventory"),
 }
 
 /** Firebase AI Logic inference modes, plus "template" (server prompt template) and "skip" (no model call). */
@@ -42,7 +43,7 @@ data class Situation(
 
 data class Decision(val mode: Mode, val reason: String)
 
-private val CAMERA_STAGES = setOf(Stage.FRAME_CHECK, Stage.TIE_BREAK, Stage.NAME_OBJECT)
+private val CAMERA_STAGES = setOf(Stage.FRAME_CHECK, Stage.TIE_BREAK, Stage.NAME_OBJECT, Stage.ROOM_INVENTORY)
 /** Stages where the player waits for the answer; a measured-slow device hands these to the cloud. */
 private val INTERACTIVE = setOf(Stage.FRAME_CHECK, Stage.NAME_OBJECT, Stage.SPEAK_CHECK, Stage.SPEAK_BACK)
 
@@ -54,6 +55,10 @@ object Policy {
     fun decide(stage: Stage, s: Situation, override: String? = null): Decision {
         // The player's privacy choice beats everything, including Remote Config overrides.
         if (s.privateCamera && stage in CAMERA_STAGES) {
+            if (stage == Stage.ROOM_INVENTORY) {
+                return if (deviceReady(s)) Decision(Mode.ONLY_ON_DEVICE, "private camera mode: Gemini Nano reads your room photos on this device; they never leave it")
+                else Decision(Mode.SKIP, "private camera mode: your room photos stay here, and this device has no on-device AI to read them")
+            }
             if ((stage == Stage.FRAME_CHECK || stage == Stage.NAME_OBJECT) && deviceReady(s)) {
                 return Decision(Mode.ONLY_ON_DEVICE, "private camera mode: frames are checked on this device and never leave it")
             }
@@ -101,6 +106,11 @@ object Policy {
                 cloudReady(s) -> Decision(Mode.TEMPLATE, "online: the cloud prompt template writes the best missions")
                 deviceReady(s) -> Decision(Mode.ONLY_ON_DEVICE, "${lostCloud(s)}: Gemini Nano writes a shorter mission, same validator")
                 else -> Decision(Mode.SKIP, "${lostCloud(s)} and no on-device model: safe built-in mission")
+            }
+            Stage.ROOM_INVENTORY -> when {
+                cloudReady(s) -> Decision(Mode.PREFER_IN_CLOUD, "your photos are read once in the cloud for the best list; Gemini Nano reads them here if the network drops")
+                deviceReady(s) -> Decision(Mode.ONLY_ON_DEVICE, "${lostCloud(s)}: Gemini Nano reads your photos on this device, one at a time")
+                else -> Decision(Mode.SKIP, "${lostCloud(s)} and no on-device model: use your last room, or try again online")
             }
         }
     }

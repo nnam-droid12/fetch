@@ -63,6 +63,19 @@ describe("hybrid policy — other stages", () => {
   });
 });
 
+describe("hybrid policy — room photos", () => {
+  it("online: cloud first with Gemini Nano as the fallback; offline: Gemini Nano; neither: skip", () => {
+    expect(decide("room_inventory", s({})).mode).toBe(InferenceMode.PREFER_IN_CLOUD);
+    expect(decide("room_inventory", s({ online: false })).mode).toBe(InferenceMode.ONLY_ON_DEVICE);
+    expect(decide("room_inventory", s({ cloudQuotaExhausted: true })).mode).toBe(InferenceMode.ONLY_ON_DEVICE);
+    expect(decide("room_inventory", s({ online: false, device: "downloadable" })).mode).toBe("skip");
+  });
+  it("private camera mode keeps room photos on the device, even against an override", () => {
+    expect(decide("room_inventory", s({ privateCamera: true }), "only_in_cloud").mode).toBe(InferenceMode.ONLY_ON_DEVICE);
+    expect(decide("room_inventory", s({ privateCamera: true, device: "unavailable" })).mode).toBe("skip");
+  });
+});
+
 describe("hybrid policy — properties over every situation", () => {
   const stages: Stage[] = ["frame_check", "tie_break", "name_object", "feedback", "speak_check", "speak_back", "transcribe", "debrief", "mission_write"];
   const devices: DeviceModel[] = ["available", "downloadable", "downloading", "unavailable", "no-api"];

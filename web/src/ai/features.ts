@@ -23,7 +23,7 @@ export const FEATURES: Feature[] = [
   { name: "Co-op: did your partner say it?", stage: "speak_check", mode: InferenceMode.PREFER_ON_DEVICE, why: "text only, works offline" },
   { name: "Final-step double-check", stage: "tie_break", mode: InferenceMode.ONLY_IN_CLOUD, why: "one frame, a second opinion from a bigger model" },
   { name: "Coach's debrief", stage: "debrief", mode: InferenceMode.PREFER_IN_CLOUD, why: "writing quality first; Gemini Nano writes it offline" },
-  { name: "Reading your room photos", stage: "room_inventory", mode: InferenceMode.ONLY_IN_CLOUD, why: "several photos at once; on-device models take one image" },
+  { name: "Reading your room photos", stage: "room_inventory", mode: InferenceMode.PREFER_IN_CLOUD, why: "several photos at once read best in the cloud; offline, Gemini Nano reads them one at a time" },
   { name: "Writing your mission", stage: "mission_write", mode: "server template", why: "creative and long; the prompt lives on the server. Offline: Gemini Nano, same prompt" },
   { name: "Character voices", stage: "voice", mode: "cloud TTS", why: "no on-device text-to-speech; made once, then kept for offline play" },
 ];

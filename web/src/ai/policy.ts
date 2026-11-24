@@ -17,7 +17,8 @@ export type Stage =
   | "speak_back" // solo: the player says what they just did; judge meaning, suggest a natural version
   | "transcribe" // voice → text when there's no on-device recognizer (audio isn't supported on-device)
   | "debrief" // scorecard: a short personal debrief after the mission (quality first: cloud, Nano offline)
-  | "mission_write"; // write a mission (cloud template online; on-device offline)
+  | "mission_write" // write a mission (cloud template online; on-device offline)
+  | "room_inventory"; // room photos -> object list (cloud for quality online; Gemini Nano offline)
 
 export type DeviceModel = "available" | "downloadable" | "downloading" | "unavailable" | "no-api";
 
@@ -38,7 +39,7 @@ export interface Situation {
 const INTERACTIVE: readonly Stage[] = ["frame_check", "name_object", "speak_check", "speak_back"];
 
 /** Stages that send a camera frame. */
-export const CAMERA_STAGES: readonly Stage[] = ["frame_check", "tie_break", "name_object"];
+export const CAMERA_STAGES: readonly Stage[] = ["frame_check", "tie_break", "name_object", "room_inventory"];
 
 /** "template" = the cloud server prompt template; "skip" = don't call any model, use the code path. */
 export type Decision = { mode: InferenceMode | "template" | "skip"; reason: string };
@@ -49,6 +50,10 @@ const cloudReady = (s: Situation) => s.online && !s.cloudQuotaExhausted;
 export function decide(stage: Stage, s: Situation, override?: string): Decision {
   // The player's privacy choice beats everything, including Remote Config overrides.
   if (s.privateCamera && CAMERA_STAGES.includes(stage)) {
+    if (stage === "room_inventory")
+      return deviceReady(s)
+        ? { mode: InferenceMode.ONLY_ON_DEVICE, reason: "private camera mode: Gemini Nano reads your room photos on this device; they never leave it" }
+        : { mode: "skip", reason: "private camera mode: your room photos stay here, and this device has no on-device AI to read them" };
     if ((stage === "frame_check" || stage === "name_object") && deviceReady(s))
       return { mode: InferenceMode.ONLY_ON_DEVICE, reason: "private camera mode: frames are checked on this device and never leave it" };
     return {
@@ -107,6 +112,13 @@ export function decide(stage: Stage, s: Situation, override?: string): Decision 
       if (deviceReady(s))
         return { mode: InferenceMode.ONLY_ON_DEVICE, reason: `${s.online ? "cloud quota used up" : "offline"}: Gemini Nano writes a shorter mission, same validator` };
       return { mode: "skip", reason: `${s.online ? "cloud quota used up" : "offline"} and no on-device model: safe built-in mission` };
+
+    case "room_inventory":
+      // Several photos, once, and the list quality matters: the cloud first, Gemini Nano as the offline net.
+      if (cloudReady(s)) return { mode: InferenceMode.PREFER_IN_CLOUD, reason: "your photos are read once in the cloud for the best list; Gemini Nano reads them here if the network drops" };
+      if (deviceReady(s))
+        return { mode: InferenceMode.ONLY_ON_DEVICE, reason: `${s.online ? "cloud quota used up" : "offline"}: Gemini Nano reads your photos on this device, one at a time` };
+      return { mode: "skip", reason: `${s.online ? "cloud quota used up" : "offline"} and no on-device model: use your last room, or try again online` };
   }
 }
 
