@@ -23,8 +23,10 @@ test("without an on-device recognizer, Gemini transcribes the recording via Fire
   await page.route(/firebaseappcheck\.googleapis\.com/, (r) => r.fulfill(json({ token: "e2e", ttl: "3600s" })));
   await page.route("https://firebasevertexai.googleapis.com/**", (r) => {
     const body = r.request().postData() ?? "";
+    const url = r.request().url();
     let text = JSON.stringify({ done: true, confidence: 0.95, seen: "test frame", problem: "" });
-    if (body.includes("Transcribe exactly")) {
+    // Transcription goes through the server prompt template (inputs carry the WAV and its MIME type).
+    if (url.includes("fetch-transcribe") && url.includes(":templateGenerateContent")) {
       audioMime.push(/"mimeType":"([^"]+)"/.exec(body)?.[1] ?? "");
       text = JSON.stringify({ text: heard[transcriptions++] ?? "" });
     }

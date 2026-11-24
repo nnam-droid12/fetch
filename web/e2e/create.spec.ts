@@ -44,6 +44,10 @@ test("a player creates a mission from their room and completes it", async ({ pag
     const url = route.request().url();
     const body = route.request().postDataJSON() as { contents?: { parts: { text?: string }[] }[] };
     const parts = body.contents?.[0]?.parts ?? [];
+    if (url.includes("fetch-tiebreak") && url.includes(":templateGenerateContent")) {
+      calls.push("tie-break");
+      return reply(route, text(JSON.stringify({ done: true, confidence: 0.95, seen: "test", problem: "" })));
+    }
     if (url.includes(":templateGenerateContent")) {
       calls.push("template");
       return reply(route, text(JSON.stringify({ title: "Kitchen test", steps: demo.steps, praise: demo.praise, finale: demo.finale })));

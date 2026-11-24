@@ -1,0 +1,27 @@
+---
+# Stage transcribe (cloud only): a short spoken answer to text, used only when the device has no
+# on-device speech recognizer (on-device models don't take audio). Code trims and caps the text.
+model: gemini-3.5-flash-lite
+config:
+  temperature: 0
+  maxOutputTokens: 200
+input:
+  schema:
+    type: object
+    properties:
+      language_name: { type: string, description: "Spanish, French or German" }
+      mimeType: { type: string, description: "audio/wav" }
+      audioData: { type: string, description: "16 kHz mono WAV, base64, no data: prefix" }
+    required: [language_name, mimeType, audioData]
+output:
+  format: json
+  schema:
+    type: object
+    properties:
+      text: { type: string }
+    required: [text]
+---
+Transcribe exactly what the speaker says in this {{language_name}} recording. Do not translate or
+correct it. If nothing is said, use "".
+
+{{media type="mimeType" data="audioData"}}

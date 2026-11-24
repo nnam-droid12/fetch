@@ -13,6 +13,8 @@ object Config {
         "model_cloud_check" to "gemini-3.5-flash-lite",
         "model_inventory" to "gemini-3.5-flash-lite",
         "mission_template_id" to "fetch-mission-v1-2-0",
+        "tiebreak_template_id" to "fetch-tiebreak-v1-0-0",
+        "transcribe_template_id" to "fetch-transcribe-v1-0-0",
         "tts_models" to "gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts",
         "check_confidence_threshold" to 0.6,
         "check_interval_ms_device" to 1500L,

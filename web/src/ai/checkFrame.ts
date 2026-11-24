@@ -1,4 +1,5 @@
-import { frameCheckModel } from "./models";
+import { getTemplateGenerativeModel } from "firebase/ai";
+import { ai, frameCheckModel } from "./models";
 import { checkPrompt, checkPromptShort, parseStepCheck, type ParseResult } from "./frameCheck";
 import { nanoMedianMs } from "./policy";
 import { cfg } from "../config";
@@ -26,6 +27,16 @@ export async function checkFrame(
   frame: Frame,
   reason?: string,
 ): Promise<{ log: CallLog; parsed?: ParseResult }> {
+  // The cloud double-check runs through a server prompt template (prompt kept on the server, changeable
+  // without a release); an empty template id in Remote Config falls back to the inline prompt.
+  const templateId = cfg("tiebreak_template_id");
+  if (stage === "tie_break" && mode === "only_in_cloud" && templateId) {
+    const { result, log } = await router.call(stage, "template", frame.bytes, () =>
+      getTemplateGenerativeModel(ai).generateContent({ templateId, templateVariables: { question, mimeType: "image/jpeg", imageData: frame.base64 } }),
+      reason,
+    );
+    return { log, parsed: result ? parseStepCheck(result.response.text()) : undefined };
+  }
   const short = wantShortAnswer(mode);
   const model = frameCheckModel(mode, short);
   const { result, log } = await router.call(stage, mode, frame.bytes, () =>

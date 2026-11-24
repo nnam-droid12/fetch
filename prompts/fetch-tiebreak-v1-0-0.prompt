@@ -1,0 +1,34 @@
+---
+# Stage tie_break (cloud only): one camera frame double-checked on the final step, or when on-device
+# votes flip-flop. Same answer shape as the on-device frame check; code validates it (parseStepCheck).
+# Media: {{media type="..." data="..."}} names input variables holding the MIME type and raw base64.
+model: gemini-3.5-flash-lite
+config:
+  temperature: 0
+  maxOutputTokens: 300
+input:
+  schema:
+    type: object
+    properties:
+      question: { type: string, description: "English yes/no question about the scene" }
+      mimeType: { type: string, description: "image/jpeg" }
+      imageData: { type: string, description: "The camera frame, base64, no data: prefix" }
+    required: [question, mimeType, imageData]
+output:
+  format: json
+  schema:
+    type: object
+    properties:
+      done: { type: boolean }
+      confidence: { type: number }
+      seen: { type: string }
+      problem: { type: string }
+    required: [done, confidence, seen, problem]
+---
+You are checking one camera frame for a language-learning game.
+Question: {{question}}
+Answer "done": true only if the answer is clearly yes in this image.
+Give "confidence" from 0 to 1, "seen": what you see in a few words, and "problem": if not done, what is
+different from the question in a few words, otherwise "".
+
+{{media type="mimeType" data="imageData"}}

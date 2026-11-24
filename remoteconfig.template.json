@@ -21,6 +21,20 @@
       "description": "Server prompt template that writes missions",
       "valueType": "STRING"
     },
+    "tiebreak_template_id": {
+      "defaultValue": {
+        "value": "fetch-tiebreak-v1-0-0"
+      },
+      "description": "Server prompt template for the cloud double-check of the final step (empty = inline prompt)",
+      "valueType": "STRING"
+    },
+    "transcribe_template_id": {
+      "defaultValue": {
+        "value": "fetch-transcribe-v1-0-0"
+      },
+      "description": "Server prompt template that transcribes speech when there's no on-device recognizer (empty = inline prompt)",
+      "valueType": "STRING"
+    },
     "tts_models": {
       "defaultValue": {
         "value": "gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts"

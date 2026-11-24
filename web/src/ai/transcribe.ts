@@ -1,4 +1,4 @@
-import { getGenerativeModel, InferenceMode, type GenerativeModel } from "firebase/ai";
+import { getGenerativeModel, getTemplateGenerativeModel, InferenceMode, type GenerativeModel } from "firebase/ai";
 import { ai } from "./models";
 import { router, type CallLog } from "./router";
 import { choose } from "./situation";
@@ -41,12 +41,22 @@ export function parseTranscript(text: string): string | undefined {
 export async function transcribe(wavBase64: string, bytes: number, lang: string): Promise<{ text: string; log?: CallLog; skipped?: string }> {
   const policy = choose("transcribe");
   if (policy.mode !== InferenceMode.ONLY_IN_CLOUD) return { text: "", skipped: policy.reason };
-  const { result, log } = await router.call(
-    "transcribe",
-    InferenceMode.ONLY_IN_CLOUD,
-    bytes,
-    () => cloudModel().generateContent([transcribePrompt(lang), { type: "inlineData", inlineData: { data: wavBase64, mimeType: "audio/wav" } }]),
-    policy.reason,
-  );
+  // Through the server prompt template when Remote Config names one; the inline prompt otherwise.
+  const templateId = cfg("transcribe_template_id");
+  const { result, log } = templateId
+    ? await router.call(
+        "transcribe",
+        "template",
+        bytes,
+        () => getTemplateGenerativeModel(ai).generateContent({ templateId, templateVariables: { language_name: LANGUAGE_NAME[lang] ?? lang, mimeType: "audio/wav", audioData: wavBase64 } }),
+        policy.reason,
+      )
+    : await router.call(
+        "transcribe",
+        InferenceMode.ONLY_IN_CLOUD,
+        bytes,
+        () => cloudModel().generateContent([transcribePrompt(lang), { type: "inlineData", inlineData: { data: wavBase64, mimeType: "audio/wav" } }]),
+        policy.reason,
+      );
   return { text: (result && parseTranscript(result.response.text())) ?? "", log };
 }

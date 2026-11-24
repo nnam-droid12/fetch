@@ -19,6 +19,14 @@ object Models {
     // Limited-use App Check tokens: generative models enforce replay protection.
     private val ai by lazy { Firebase.ai(backend = GenerativeBackend.googleAI(), useLimitedUseAppCheckTokens = true) }
     private val cache = mutableMapOf<String, GenerativeModel>()
+    /** Server prompt templates (cloud only): the prompt lives on the server and can change without a release. */
+    private val templates by lazy { ai.templateGenerativeModel() }
+
+    /** One server prompt template call through the router (always in the cloud). Never throws. */
+    suspend fun template(router: Router, stage: String, templateId: String, inputs: Map<String, Any>, bytes: Int, reason: String?): Pair<String?, CallLog> =
+        router.call(stage, "template", bytes, reason) {
+            templates.generateContent(templateId, inputs).text to RanOn.IN_CLOUD
+        }
 
     /** Frame-check model per inference mode; cloud model name from Remote Config. */
     fun frameCheck(mode: InferenceMode): GenerativeModel {
@@ -38,6 +46,14 @@ object Models {
 
     /** One frame + one yes/no question through the router. Never throws. */
     suspend fun checkFrame(router: Router, stage: String, mode: InferenceMode, question: String, frame: Bitmap, jpegBytes: Int, reason: String? = null): Pair<ParseResult?, CallLog> {
+        // The cloud double-check goes through a server prompt template (empty id in Remote Config = inline prompt).
+        val templateId = Config.string("tiebreak_template_id")
+        if (stage == "tie_break" && mode == InferenceMode.ONLY_IN_CLOUD && templateId.isNotBlank()) {
+            val jpeg = java.io.ByteArrayOutputStream().also { frame.compress(Bitmap.CompressFormat.JPEG, 80, it) }.toByteArray()
+            val inputs = mapOf("question" to question, "mimeType" to "image/jpeg", "imageData" to android.util.Base64.encodeToString(jpeg, android.util.Base64.NO_WRAP))
+            val (text, log) = template(router, stage, templateId, inputs, jpeg.size, reason)
+            return text?.let(::parseStepCheck) to log
+        }
         val model = frameCheck(mode)
         val short = wantShortAnswer(mode == InferenceMode.ONLY_IN_CLOUD, Policy.nanoMedianMs(), Config.long("device_slow_ms"))
         val (text, log) = router.call(stage, mode.toString(), jpegBytes, reason) {

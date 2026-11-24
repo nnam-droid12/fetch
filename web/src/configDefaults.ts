@@ -7,6 +7,8 @@ export const DEFAULTS = {
   model_cloud_check: "gemini-3.5-flash-lite",
   model_inventory: "gemini-3.5-flash-lite",
   mission_template_id: "fetch-mission-v1-2-0",
+  tiebreak_template_id: "fetch-tiebreak-v1-0-0",
+  transcribe_template_id: "fetch-transcribe-v1-0-0",
   tts_models: "gemini-3.8-flash-tts,gemini-3.8-flash-lite-tts",
   check_confidence_threshold: 0.6,
   check_interval_ms_device: 1500,
