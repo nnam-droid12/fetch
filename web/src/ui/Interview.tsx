@@ -7,6 +7,16 @@ import { Portrait } from "./Portrait";
 type Phase = "start" | "asking" | "turn" | "listening" | "judging" | "verdict" | "done";
 type Results = Partial<Record<Topic, InterviewVerdict & { heard: string }>>;
 
+const DONE_KEY = "fetch.speaking.done.v1";
+/** Whether this learner has finished a speaking practice with at least one answer (shown on Home). */
+export function speakingDone(): boolean {
+  try {
+    return localStorage.getItem(DONE_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
 /** Next topic still to ask after `t` (undefined at the end). */
 export const nextTopic = (t: Topic | undefined): Topic | undefined => (t === undefined ? TOPICS[0] : TOPICS[TOPICS.indexOf(t) + 1]);
 
@@ -85,6 +95,15 @@ export function Interview({ onExit }: { onExit: () => void }) {
     setInstalling(false);
     setWhere(ok ? "on-device" : await speechWhere("de"));
   }
+
+  useEffect(() => {
+    if (phase !== "done" || !TOPICS.some((t) => results[t]?.answered)) return;
+    try {
+      localStorage.setItem(DONE_KEY, "1");
+    } catch {
+      /* private window: Home just won't tick the lesson */
+    }
+  }, [phase, results]);
 
   const current = topic ? results[topic] : undefined;
   const answered = TOPICS.filter((t) => results[t]?.answered);

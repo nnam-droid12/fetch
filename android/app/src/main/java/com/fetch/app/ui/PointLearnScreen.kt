@@ -113,7 +113,7 @@ fun PointLearnScreen(router: Router, onExit: () -> Unit) {
         if (cs.inFlight || phase == LearnPhase.NAMING) Box(Modifier.fillMaxSize().border(4.dp, Palette.Amber.copy(alpha = 0.7f)))
         Row(Modifier.fillMaxWidth().safeDrawingPadding().padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = onExit) { Text("←", color = Palette.Paper) }
-            Text("POINT AND LEARN", color = Palette.Amber, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text("POINT AND LEARN", color = Palette.AmberText, fontSize = 12.sp, fontWeight = FontWeight.Bold)
         }
         Column(
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().safeDrawingPadding().padding(12.dp).clip(RoundedCornerShape(20.dp)).background(Palette.Ink.copy(alpha = 0.92f)).padding(16.dp),
@@ -133,23 +133,23 @@ fun PointLearnScreen(router: Router, onExit: () -> Unit) {
                     Text("${it.command}  (${it.commandEn})", color = Palette.Paper, fontSize = 17.sp)
                     Text("Do it — the camera is checking.", color = Palette.Muted, fontSize = 13.sp)
                     if (cs.paused != null) {
-                        Text("Paused: ${cs.paused}.", color = Palette.Amber, fontSize = 13.sp)
-                        OutlinedButton(onClick = { checker.confirmManually() }) { Text("I did it (not checked)", color = Palette.Amber) }
+                        Text("Paused: ${cs.paused}.", color = Palette.AmberText, fontSize = 13.sp)
+                        OutlinedButton(onClick = { checker.confirmManually() }) { Text("I did it (not checked)", color = Palette.AmberText) }
                     }
                 }
                 LearnPhase.DONE -> {
-                    Text("✓ ${PRAISE[language]}", color = Palette.Mint, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
+                    Text("✓ ${PRAISE[language]}", color = Palette.MintText, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
                     Text("${named?.word} is in your words now, with a review scheduled.", color = Palette.Muted, fontSize = 14.sp)
                     Cta("Another one", { named = null; phase = LearnPhase.LOOK })
                 }
             }
-            message?.let { Text(it, color = Palette.Amber, fontSize = 14.sp) }
+            message?.let { Text(it, color = Palette.AmberText, fontSize = 14.sp) }
             if (learned.isNotEmpty()) Text("Learned here: ${learned.joinToString(" · ")}", color = Palette.Muted, fontSize = 13.sp)
             log?.takeIf { it.ranOn != RanOn.UNKNOWN }?.let {
                 val onDevice = it.ranOn == RanOn.ON_DEVICE
                 Text(
                     "${if (onDevice) "ON-DEVICE" else "CLOUD"} · ${it.latencyMs} ms",
-                    color = Palette.Ink,
+                    color = Palette.OnBright,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(if (onDevice) Palette.Mint else Palette.Sky).padding(horizontal = 8.dp, vertical = 3.dp),

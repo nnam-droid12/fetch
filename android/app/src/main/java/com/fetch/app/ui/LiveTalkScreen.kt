@@ -5,6 +5,8 @@ import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -103,23 +105,28 @@ fun LiveTalkScreen(router: Router, onExit: () -> Unit) {
         Modifier.fillMaxSize().background(Palette.Ink).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Cta("← Back", onExit, Modifier.fillMaxWidth(0.4f))
-        Text("SPEAKING PRACTICE · GERMAN · A1", color = Palette.Mint, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        Text(
+            "←  Home",
+            color = Palette.Paper,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(Palette.Ink2).border(1.dp, Palette.Line, RoundedCornerShape(99.dp)).clickable(onClick = onExit).padding(horizontal = 16.dp, vertical = 10.dp),
+        )
+        Text("SPEAKING PRACTICE · GERMAN · A1", color = Palette.MintText, fontSize = 11.sp, fontWeight = FontWeight.Bold)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Portrait("weber", 88.dp, talking = phase == TalkPhase.LIVE)
             Text("Introduce yourself to Frau Weber.", color = Palette.Paper, fontSize = 26.sp, lineHeight = 28.sp, fontWeight = FontWeight.ExtraBold)
         }
         Text("The A1 speaking test starts like this. She asks one question at a time; you answer out loud in German. You can invent your answers.", color = Palette.Muted, fontSize = 15.sp)
-        Text("LIVE · GEMINI LIVE API · CLOUD", color = Palette.Ink, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(Palette.Sky).padding(horizontal = 10.dp, vertical = 4.dp))
+        Text("LIVE · GEMINI LIVE API · CLOUD", color = Palette.OnBright, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(Palette.Sky).padding(horizontal = 10.dp, vertical = 4.dp))
 
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Palette.Ink2).padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             LiveTalk.TOPICS.forEach { t ->
                 val a = answers[t]
                 Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(if (a != null) "✓" else "", color = Palette.Ink, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.size(22.dp).clip(CircleShape).background(if (a != null) Palette.Mint else Palette.Ink3).padding(start = 6.dp))
+                    Text(if (a != null) "✓" else "", color = Palette.OnBright, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.size(22.dp).clip(CircleShape).background(if (a != null) Palette.Mint else Palette.Ink3).padding(start = 6.dp))
                     Column {
                         Text("${LiveTalk.LABEL_DE[t]}  ·  ${LiveTalk.LABEL_EN[t]}", color = Palette.Paper, fontSize = 15.sp)
-                        if (a != null && a.words.isNotEmpty()) Text(a.words.take(6).joinToString(" · "), color = Palette.Mint, fontSize = 13.sp)
+                        if (a != null && a.words.isNotEmpty()) Text(a.words.take(6).joinToString(" · "), color = Palette.MintText, fontSize = 13.sp)
                     }
                 }
             }
@@ -130,12 +137,12 @@ fun LiveTalkScreen(router: Router, onExit: () -> Unit) {
             plan.mode == Mode.SKIP -> Text(plan.reason, color = Palette.Muted, fontSize = 14.sp)
             !hasMic -> Cta("Allow microphone", { askMic.launch(Manifest.permission.RECORD_AUDIO) })
             phase == TalkPhase.READY || phase == TalkPhase.ERROR -> {
-                if (phase == TalkPhase.ERROR) Text(error, color = Palette.Coral, fontSize = 14.sp)
+                if (phase == TalkPhase.ERROR) Text(error, color = Palette.CoralText, fontSize = 14.sp)
                 Cta(if (phase == TalkPhase.ERROR) "Try again" else "Start talking", { start() })
             }
             phase == TalkPhase.CONNECTING -> Text("Calling Frau Weber…", color = Palette.Paper, fontSize = 16.sp)
             phase == TalkPhase.LIVE -> {
-                Text("● Live · ${seconds / 60}:${"%02d".format(seconds % 60)} / ${maxSeconds / 60}:${"%02d".format(maxSeconds % 60)}", color = Palette.Coral, fontWeight = FontWeight.Bold)
+                Text("● Live · ${seconds / 60}:${"%02d".format(seconds % 60)} / ${maxSeconds / 60}:${"%02d".format(maxSeconds % 60)}", color = Palette.CoralText, fontWeight = FontWeight.Bold)
                 Cta("Finish", { finish() })
             }
             else -> {

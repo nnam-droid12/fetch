@@ -232,7 +232,7 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
         if (phase == Phase.SUCCESS) {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.size(120.dp).clip(CircleShape).background(Palette.Mint), contentAlignment = Alignment.Center) {
-                    Text("✓", color = Palette.Ink, fontSize = 64.sp, fontWeight = FontWeight.Bold)
+                    Text("✓", color = Palette.OnBright, fontSize = 64.sp, fontWeight = FontWeight.Bold)
                 }
                 Text(mission.praise.getOrNull(stepIndex % mission.praise.size)?.line ?: "", color = Palette.Paper, fontSize = 36.sp, fontWeight = FontWeight.ExtraBold)
             }
@@ -265,10 +265,10 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
                         if (translation) Text(step.line_en, color = Palette.Muted, fontSize = 13.sp)
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             if (phase == Phase.ACTING && !transcript && (plays >= 3 || rung >= 2)) {
-                                OutlinedButton(onClick = { transcript = true }) { Text("Show words (−2)", color = Palette.Amber, fontSize = 12.sp) }
+                                OutlinedButton(onClick = { transcript = true }) { Text("Show words (−2)", color = Palette.AmberText, fontSize = 12.sp) }
                             }
                             if (phase == Phase.ACTING && !translation && rung >= 3) {
-                                OutlinedButton(onClick = { transcript = true; translation = true }) { Text("Show English", color = Palette.Amber, fontSize = 12.sp) }
+                                OutlinedButton(onClick = { transcript = true; translation = true }) { Text("Show English", color = Palette.AmberText, fontSize = 12.sp) }
                             }
                         }
                     }
@@ -297,7 +297,7 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
                     }
                     Text(
                         "$label · ${last.latencyMs} ms",
-                        color = Palette.Ink,
+                        color = Palette.OnBright,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(99.dp)).background(color).padding(horizontal = 8.dp, vertical = 3.dp),
@@ -305,7 +305,7 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
                 }
             }
             cs.lastCheck?.takeIf { phase == Phase.ACTING && !it.done && it.problem.isNotBlank() }?.let {
-                Text("Not yet — ${it.problem}", color = Palette.Amber, fontSize = 13.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
+                Text("Not yet — ${it.problem}", color = Palette.AmberText, fontSize = 13.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
             }
             if (handsFree && phase == Phase.ACTING) {
                 Text(
@@ -317,12 +317,12 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
             }
             heardCommand?.takeIf { phase == Phase.ACTING }?.let { Text(it, color = Palette.Paper, fontSize = 12.sp, modifier = Modifier.align(Alignment.CenterHorizontally)) }
             hint?.takeIf { it.first == stepIndex && phase == Phase.ACTING }?.let {
-                Text("ON-DEVICE COACH · ${it.second}", color = Palette.Mint, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.align(Alignment.CenterHorizontally))
+                Text("ON-DEVICE COACH · ${it.second}", color = Palette.MintText, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.align(Alignment.CenterHorizontally))
             }
-            if (cs.deviceDistrusted) Text("On-device AI gave unusable answers — checking in the cloud instead.", color = Palette.Amber, fontSize = 12.sp)
+            if (cs.deviceDistrusted) Text("On-device AI gave unusable answers — checking in the cloud instead.", color = Palette.AmberText, fontSize = 12.sp)
             if (cs.paused != null && phase == Phase.ACTING) {
-                Text("Paused: ${cs.paused}.", color = Palette.Amber, fontSize = 13.sp)
-                OutlinedButton(onClick = { checker.confirmManually() }) { Text("I did it (not checked)", color = Palette.Amber) }
+                Text("Paused: ${cs.paused}.", color = Palette.AmberText, fontSize = 13.sp)
+                OutlinedButton(onClick = { checker.confirmManually() }) { Text("I did it (not checked)", color = Palette.AmberText) }
             }
         }
     }
@@ -396,12 +396,12 @@ private fun SpeakBackCard(router: Router, mission: Mission, line: String, lineEn
             Modifier.fillMaxWidth().safeDrawingPadding().padding(12.dp).clip(RoundedCornerShape(20.dp)).background(Palette.Ink2).border(2.dp, Palette.Amber, RoundedCornerShape(20.dp)).padding(18.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text("${speaker.uppercase()} ASKS", color = Palette.Amber, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+            Text("${speaker.uppercase()} ASKS", color = Palette.AmberText, fontSize = 12.sp, fontWeight = FontWeight.Bold)
             Text(ask, color = Palette.Paper, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
             Text("Say what you just did, out loud, in the language you're learning.", color = Palette.Muted, fontSize = 14.sp)
             Text(
                 if (where == Speech.Where.ON_DEVICE) "SPEECH: ON THIS PHONE" else "SPEECH: GEMINI, CLOUD",
-                color = Palette.Ink,
+                color = Palette.OnBright,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(if (where == Speech.Where.ON_DEVICE) Palette.Mint else Palette.Sky).padding(horizontal = 8.dp, vertical = 3.dp),
@@ -409,7 +409,7 @@ private fun SpeakBackCard(router: Router, mission: Mission, line: String, lineEn
             when (stage) {
                 "ask" -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (hasMic) Cta("🎤 Answer", ::answer) else Cta("Allow microphone", { askMic.launch(Manifest.permission.RECORD_AUDIO) })
-                    OutlinedButton(onClick = { onDone(false) }, modifier = Modifier.height(52.dp)) { Text("Skip", color = Palette.Amber) }
+                    OutlinedButton(onClick = { onDone(false) }, modifier = Modifier.height(52.dp)) { Text("Skip", color = Palette.AmberText) }
                 }
                 "listening" -> Text(heard.ifBlank { "Listening…" }, color = Palette.Paper, fontSize = 18.sp)
                 "judging" -> Text("Checking what you said…", color = Palette.Paper, fontSize = 18.sp)
@@ -419,7 +419,7 @@ private fun SpeakBackCard(router: Router, mission: Mission, line: String, lineEn
                     v.better?.let { Text("Say it like this: $it", color = Palette.Paper) }
                     v.tip?.let { Text(it, color = Palette.Muted, fontSize = 13.sp) }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (!v.understood && tries < 2) OutlinedButton(onClick = ::answer, modifier = Modifier.height(52.dp)) { Text("Try again", color = Palette.Amber) }
+                        if (!v.understood && tries < 2) OutlinedButton(onClick = ::answer, modifier = Modifier.height(52.dp)) { Text("Try again", color = Palette.AmberText) }
                         Cta("Continue", { onDone(v.understood) })
                     }
                 }

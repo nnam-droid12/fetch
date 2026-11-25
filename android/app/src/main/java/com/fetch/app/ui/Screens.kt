@@ -2,6 +2,7 @@ package com.fetch.app.ui
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -81,90 +82,82 @@ fun HomeScreen(
     onTalk: () -> Unit,
     onCoop: () -> Unit,
 ) {
+    val exam = missions.firstOrNull { it.id == Missions.EXAM_ID }
+    val demo = missions.firstOrNull { it.id != Missions.EXAM_ID }
+    val warmups = missions.filter { it !== exam && it !== demo }
+    val hour = remember { java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY) }
+    val greeting = if (hour < 12) "Good morning" else if (hour < 18) "Good afternoon" else "Good evening"
     Column(
-        Modifier.fillMaxSize().background(Palette.Ink).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
+        Modifier.fillMaxSize().background(Palette.Ink).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("Fetch", color = Palette.Paper, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
-        Text(
-            buildAnnotatedString {
-                append("Understand what you hear by ")
-                withStyle(SpanStyle(background = Palette.Amber, color = Palette.AmberInk)) { append("doing") }
-                append(" it.")
-            },
-            color = Palette.Paper,
-            fontSize = 36.sp,
-            lineHeight = 38.sp,
-            fontWeight = FontWeight.ExtraBold,
-        )
-        Text(
-            "A character gives you a short instruction in German, French or Spanish. You do it with things on your table. Your camera, checked by AI (on your phone when it can be), proves you understood. Built for the listening part of exams like the A1 German certificate for Germany's family-reunion visa.",
-            color = Palette.Muted,
-            fontSize = 16.sp,
-        )
-        missions.forEachIndexed { i, m ->
-            Column(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Palette.Ink2).padding(18.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Row { m.cast.forEach { Portrait(it.id, 48.dp) } }
-                    Column {
-                        Text(
-                            (if (m.id == Missions.EXAM_ID) "EXAM READY" else if (i == 1) "DEMO" else "WARM-UP") + " · ${langName(m.language).uppercase()} · ${m.level}",
-                            color = if (m.id == Missions.EXAM_ID) Palette.Mint else Palette.Amber,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Text(m.title, color = Palette.Paper, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                    }
+        // App bar
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text("F", color = Palette.AmberInk, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp, modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(Palette.Amber).padding(horizontal = 12.dp, vertical = 6.dp))
+            Text("Fetch", color = Palette.Paper, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.weight(1f))
+            Text("German · A1", color = Color(0xFF2F7D32), fontWeight = FontWeight.Bold, fontSize = 13.sp, modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(Color(0xFFE3F5D9)).padding(horizontal = 12.dp, vertical = 6.dp))
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text("${greeting.uppercase()} · LISTENING PRACTICE FOR LANGUAGE EXAMS", color = Palette.AmberText, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+            Text(
+                buildAnnotatedString {
+                    append("Understand what you hear by ")
+                    withStyle(SpanStyle(background = Palette.Amber, color = Palette.AmberInk)) { append("doing") }
+                    append(" it.")
+                },
+                color = Palette.Paper,
+                fontSize = 30.sp,
+                lineHeight = 33.sp,
+                fontWeight = FontWeight.ExtraBold,
+            )
+            Text("A character speaks, you do it with things on your table, and your camera proves you understood.", color = Palette.Muted, fontSize = 15.sp)
+        }
+
+        // Course card with its lessons
+        Card {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row { (exam?.cast ?: emptyList()).forEach { Portrait(it.id, 46.dp) } }
+                Column {
+                    Text("YOUR COURSE", color = Color(0xFF2F7D32), fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                    Text("German A1 · exam practice", color = Palette.Paper, fontSize = 19.sp, fontWeight = FontWeight.Bold)
+                    Text("For the A1 certificate, e.g. Germany's family-reunion visa", color = Palette.Muted, fontSize = 12.sp)
                 }
-                Text(
-                    when {
-                        m.id == Missions.EXAM_ID -> "${m.steps.size} spoken instructions · about 3 minutes · numbers, objects and the body, like the A1 listening test · a few coins, a pen, a book, a cup and keys on a table"
-                        i == 1 -> "${m.steps.size} steps · about 3 minutes · a cup, a book, a table, keys and a shoe"
-                        else -> "${m.steps.size} gestures · no objects needed · device voice"
-                    },
-                    color = Palette.Muted,
-                    fontSize = 14.sp,
-                )
-                if (hasCamera) Cta(if (m.id == Missions.EXAM_ID) "Start German A1 practice" else if (i == 1) "Play the demo mission" else "Play", { onPlay(m) }) else Cta("Allow camera", onAskCamera)
             }
-            if (m.id == Missions.EXAM_ID && Config.bool("live_enabled")) {
-                Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Palette.Ink2).padding(14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Portrait("weber", 44.dp)
-                    Column(Modifier.weight(1f)) {
-                        Text("Then talk to Frau Weber, live", color = Palette.Paper, fontWeight = FontWeight.Bold)
-                        Text("The A1 speaking test starts with introducing yourself. Practise it out loud with her.", color = Palette.Muted, fontSize = 13.sp)
-                    }
+            if (exam != null) {
+                Lesson(1, "LISTENING", exam.title, "${exam.steps.size} spoken instructions · about 3 min · a few coins, a pen, a book, a cup and keys", next = true) {
+                    if (hasCamera) Cta("Start German A1 practice", { onPlay(exam) }, Modifier.fillMaxWidth()) else Cta("Allow camera", onAskCamera, Modifier.fillMaxWidth())
                 }
-                Cta("Start speaking practice", onTalk)
+            }
+            if (Config.bool("live_enabled")) {
+                Lesson(2, "SPEAKING", "Talk to Frau Weber, live", "7 questions from the A1 speaking test · a live voice conversation") {
+                    Secondary("Start speaking practice", onTalk)
+                }
             }
         }
-        Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Palette.Ink2).padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text("ANY OBJECT · ONE MINUTE", color = Palette.Amber, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            Text("Point and learn: hold it up, hear its name, then use it", color = Palette.Paper, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            if (hasCamera) Cta("Point and learn", onLearn) else Cta("Allow camera", onAskCamera)
+
+        Text("More practice", color = Palette.Paper, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        if (demo != null) {
+            Tile("▶", Color(0xFFFFD0C2), demo.title, "Spanish demo · ${demo.steps.size} steps · a cup, a book, a table, keys and a shoe") {
+                if (hasCamera) Secondary("Play the demo mission", { onPlay(demo) }) else Secondary("Allow camera", onAskCamera)
+            }
         }
-        Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Palette.Ink2).padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Text("TWO PLAYERS · TWO DEVICES", color = Palette.Amber, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-            Text("Relay: one says it, the other does it", color = Palette.Paper, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            Text("Take turns giving orders out loud and acting them out. Plays with phones and laptops.", color = Palette.Muted, fontSize = 14.sp)
-            if (hasCamera) Cta("Play together", onCoop) else Cta("Allow camera", onAskCamera)
+        Tile("☝", Color(0xFFCFE0FF), "Point and learn", "Hold up any object, hear its name, then use it.") {
+            if (hasCamera) Secondary("Point and learn", onLearn) else Secondary("Allow camera", onAskCamera)
         }
-        Text(deviceText, color = Palette.Paper, fontSize = 14.sp, modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(Palette.Ink2).padding(12.dp))
+        Tile("⇄", Color(0xFFE3D9FF), "Relay, for two", "One says the instruction, the other does it. Phones and laptops.") {
+            if (hasCamera) Secondary("Play together", onCoop) else Secondary("Allow camera", onAskCamera)
+        }
+        warmups.forEach { m ->
+            Tile("✋", Color(0xFFFFE4A8), m.title, "${langName(m.language)} warm-up · ${m.steps.size} gestures · no objects needed") {
+                if (hasCamera) Secondary("Play", { onPlay(m) }) else Secondary("Allow camera", onAskCamera)
+            }
+        }
+
+        Text("On-device AI", color = Palette.Paper, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        Card { Text(deviceText, color = Palette.Paper, fontSize = 14.sp) }
+        Text("Settings", color = Palette.Paper, fontSize = 17.sp, fontWeight = FontWeight.Bold)
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Palette.Ink2).padding(12.dp),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Palette.Ink2).border(1.dp, Palette.Line, RoundedCornerShape(18.dp)).padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -177,11 +170,66 @@ fun HomeScreen(
         AccessibilitySwitch("Hands-free play", "Say \"again\", \"slower\", \"words\", \"English\" or \"skip\" while your hands are busy. Uses the phone's on-device speech recognizer only.", Live.handsFree) { Live.handsFree = it }
         AccessibilitySwitch("Captions from the start", "Show each line as it's spoken, with no points penalty (for hard-of-hearing learners). Text size and contrast follow your phone's settings.", Live.captionsAlways) { Live.captionsAlways = it }
         Text(
-            "On supported phones the camera is checked by Gemini Nano on your device; frames don't leave it. Otherwise single frames go to Gemini in the cloud, and the badge says CLOUD.",
+            "🔒 On supported phones Gemini Nano checks the camera on your device, and frames don't leave it. Otherwise single frames go to Gemini in the cloud, and the badge says CLOUD.",
             color = Palette.Muted,
             fontSize = 13.sp,
         )
     }
+}
+
+/** A white card with a hairline and rounded corners, like the web app's cards. */
+@Composable
+private fun Card(content: @Composable () -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(Palette.Ink2).border(1.dp, Palette.Line, RoundedCornerShape(24.dp)).padding(18.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) { content() }
+}
+
+@Composable
+private fun Lesson(n: Int, skill: String, title: String, meta: String, next: Boolean = false, action: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Spacer(Modifier.fillMaxWidth().height(1.dp).background(Palette.Line))
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(
+                if (skill == "LISTENING") "🎧" else "🎤",
+                fontSize = 20.sp,
+                modifier = Modifier.clip(RoundedCornerShape(14.dp)).background(if (next) Palette.Amber else Palette.Ink3).padding(horizontal = 11.dp, vertical = 8.dp),
+            )
+            Column(Modifier.weight(1f)) {
+                Text("LESSON $n · $skill", color = Palette.Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                Text(title, color = Palette.Paper, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                Text(meta, color = Palette.Muted, fontSize = 13.sp)
+            }
+        }
+        action()
+    }
+}
+
+@Composable
+private fun Tile(glyph: String, tint: Color, title: String, body: String, action: @Composable () -> Unit) {
+    Card {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(glyph, fontSize = 18.sp, color = Palette.OnBright, modifier = Modifier.clip(RoundedCornerShape(12.dp)).background(tint).padding(horizontal = 12.dp, vertical = 7.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, color = Palette.Paper, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(body, color = Palette.Muted, fontSize = 13.sp)
+            }
+        }
+        action()
+    }
+}
+
+/** Secondary button: white with a hairline, dark text (the web app's .btn). */
+@Composable
+fun Secondary(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    OutlinedButton(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth().height(48.dp),
+        shape = RoundedCornerShape(99.dp),
+        border = androidx.compose.foundation.BorderStroke(1.5.dp, Palette.Line),
+        colors = ButtonDefaults.outlinedButtonColors(containerColor = Palette.Ink2, contentColor = Palette.Paper),
+    ) { Text(text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp) }
 }
 
 fun langName(code: String) = when (code) {
@@ -205,7 +253,7 @@ fun CompleteScreen(mission: Mission, result: MissionResult, router: Router, onAg
         Modifier.fillMaxSize().background(Palette.Ink).safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text("MISSION COMPLETE", color = Palette.Amber, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        Text("MISSION COMPLETE", color = Palette.AmberText, fontSize = 12.sp, fontWeight = FontWeight.Bold)
         Text(
             buildAnnotatedString { withStyle(SpanStyle(background = Palette.Amber, color = Palette.AmberInk)) { append(com.fetch.app.mission.missionDone(mission.language)) } },
             fontSize = 40.sp,
@@ -222,7 +270,7 @@ fun CompleteScreen(mission: Mission, result: MissionResult, router: Router, onAg
                 if (d == null) Text("Writing your debrief…", color = Palette.Muted, fontSize = 13.sp)
                 d?.first?.let {
                     Text(it.summary, color = Palette.Paper)
-                    if (it.practice != null) Text("${it.practice} — ${it.practiceEn}", color = Palette.Amber, fontWeight = FontWeight.SemiBold)
+                    if (it.practice != null) Text("${it.practice} — ${it.practiceEn}", color = Palette.AmberText, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -239,7 +287,7 @@ fun CompleteScreen(mission: Mission, result: MissionResult, router: Router, onAg
         Spacer(Modifier.height(4.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Cta("Play again", onAgain)
-            OutlinedButton(onClick = onHome, modifier = Modifier.height(52.dp)) { Text("Home", color = Palette.Amber) }
+            OutlinedButton(onClick = onHome, modifier = Modifier.height(52.dp)) { Text("Home", color = Palette.AmberText) }
         }
     }
 }
@@ -279,7 +327,7 @@ private fun Badge(ranOn: RanOn) {
         RanOn.IN_CLOUD -> "CLOUD" to Palette.Sky
         RanOn.UNKNOWN -> "FAILED" to Palette.Coral
     }
-    Text(label, color = Palette.Ink, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(color).padding(horizontal = 8.dp, vertical = 3.dp))
+    Text(label, color = Palette.OnBright, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clip(RoundedCornerShape(99.dp)).background(color).padding(horizontal = 8.dp, vertical = 3.dp))
 }
 
 /** "What left your device": camera bytes, every stage on-device vs cloud and why, and the cloud-only estimate. */

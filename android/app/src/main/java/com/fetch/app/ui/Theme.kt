@@ -3,6 +3,9 @@ package com.fetch.app.ui
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -13,16 +16,49 @@ import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** Same palette as web/src/styles.css. */
+/** Theme colours, same roles as web/src/styles.css: light pages, dark camera screens. */
+data class FetchColors(
+    val ink: Color, // page
+    val ink2: Color, // card
+    val ink3: Color, // quiet fill
+    val paper: Color, // text
+    val muted: Color,
+    val line: Color,
+    val amberText: Color,
+    val mintText: Color,
+    val coralText: Color,
+)
+
+val LightFetchColors = FetchColors(
+    ink = Color(0xFFF8F6F1), ink2 = Color(0xFFFFFFFF), ink3 = Color(0xFFEFEBE2), paper = Color(0xFF17142B), muted = Color(0xFF5D5970),
+    line = Color(0xFFE4DED1), amberText = Color(0xFFA35C00), mintText = Color(0xFF13804A), coralText = Color(0xFFC2410C),
+)
+val DarkFetchColors = FetchColors(
+    ink = Color(0xFF141126), ink2 = Color(0xFF1F1A3A), ink3 = Color(0xFF2C2552), paper = Color(0xFFFFF6E8), muted = Color(0xFFB3AED0),
+    line = Color(0xFF3A3266), amberText = Color(0xFFFFB547), mintText = Color(0xFF4ADE9A), coralText = Color(0xFFFF7A59),
+)
+val LocalFetchColors = staticCompositionLocalOf { LightFetchColors }
+
+/** Camera screens stay dark: overlays read best on video. */
+@Composable
+fun DarkSurface(content: @Composable () -> Unit) = CompositionLocalProvider(LocalFetchColors provides DarkFetchColors, content = content)
+
 object Palette {
-    val Ink = Color(0xFF141126)
-    val Ink2 = Color(0xFF1F1A3A)
-    val Ink3 = Color(0xFF2C2552)
-    val Paper = Color(0xFFFFF6E8)
-    val Muted = Color(0xFFA7A1C4)
+    val Ink: Color @Composable @ReadOnlyComposable get() = LocalFetchColors.current.ink
+    val Ink2: Color @Composable @ReadOnlyComposable get() = LocalFetchColors.current.ink2
+    val Ink3: Color @Composable @ReadOnlyComposable get() = LocalFetchColors.current.ink3
+    val Paper: Color @Composable @ReadOnlyComposable get() = LocalFetchColors.current.paper
+    val Muted: Color @Composable @ReadOnlyComposable get() = LocalFetchColors.current.muted
+    val Line: Color @Composable @ReadOnlyComposable get() = LocalFetchColors.current.line
+    val AmberText: Color @Composable @ReadOnlyComposable get() = LocalFetchColors.current.amberText
+    val MintText: Color @Composable @ReadOnlyComposable get() = LocalFetchColors.current.mintText
+    val CoralText: Color @Composable @ReadOnlyComposable get() = LocalFetchColors.current.coralText
+    /** Dark text on bright fills (badges, ticks), in both themes. */
+    val OnBright = Color(0xFF17142B)
     val Amber = Color(0xFFFFB547)
     val AmberInk = Color(0xFF2A1A00)
     val Mint = Color(0xFF4ADE9A)
+    val Exam = Color(0xFF9BE37A)
     val Sky = Color(0xFF7AA7FF)
     val Coral = Color(0xFFFF7A59)
 }

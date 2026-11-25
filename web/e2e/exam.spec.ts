@@ -26,11 +26,12 @@ test("a learner practises the German A1 exam mission from the home screen", asyn
   await page.route("https://identitytoolkit.googleapis.com/**", (r) => r.abort());
 
   await page.goto("/");
-  // The exam practice leads the home screen; the extras are still one tap away.
+  // The German A1 course leads the home screen (lesson 1 is next); the extras are still one tap away.
   await expect(page.getByRole("heading", { name: /Understand what you hear by doing it/ })).toBeVisible();
   const card = page.getByRole("region", { name: "German A1 exam practice" });
-  await expect(card.getByText("Exam Ready · German · A1")).toBeVisible();
-  await expect(card.getByText(/a few coins, a pen, a book, a cup and keys on a table/)).toBeVisible();
+  await expect(page.getByRole("region", { name: "Your course" }).getByRole("heading", { name: "German A1 · exam practice" })).toBeVisible();
+  await expect(card.getByText(/Lesson 1 · Listening/i)).toBeVisible();
+  await expect(card.getByText(/a few coins, a pen, a book, a cup and keys/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Point and learn" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Play together" })).toBeVisible();
 

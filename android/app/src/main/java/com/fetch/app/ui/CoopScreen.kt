@@ -92,11 +92,11 @@ fun CoopScreen(missions: List<Mission>, onDevice: Boolean, router: Router, onExi
                     singleLine = true,
                 )
                 Cta("Join", { run { Rooms.join(joinCode, device); code = joinCode } }, enabled = !busy && joinCode.length == 5)
-                error?.let { Text(it, color = Palette.Coral) }
+                error?.let { Text(it, color = Palette.CoralText) }
             }
             r.status == "lobby" -> Lobby(r, me) { scope.launch { runCatching { Rooms.start(r.code, r.missionId, r.language) } } }
             r.status == "done" -> Column(Modifier.fillMaxSize().safeDrawingPadding().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text("MISSION COMPLETE — TOGETHER", color = Palette.Amber, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                Text("MISSION COMPLETE — TOGETHER", color = Palette.AmberText, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                 Text(com.fetch.app.mission.missionDone(r.language), color = Palette.AmberInk, fontSize = 38.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.background(Palette.Amber))
                 Cta("Home", onExit)
             }
@@ -113,7 +113,7 @@ private fun Lobby(r: Room, me: String?, onStart: () -> Unit) {
     val players = listOfNotNull(r.host, r.guest)
     Column(Modifier.fillMaxSize().safeDrawingPadding().padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Text("Share this code with your partner:", color = Palette.Muted)
-        Text(r.code, color = Palette.Amber, fontSize = 52.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 10.sp)
+        Text(r.code, color = Palette.AmberText, fontSize = 52.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 10.sp)
         players.forEachIndexed { i, p ->
             val d = r.devices[p]
             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Palette.Ink2).padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -142,12 +142,12 @@ private fun HandlerView(r: Room, mission: Mission, router: Router) {
     val askMic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { hasMic = it }
 
     Column(Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Text("ROUND ${r.step + 1} OF ${mission.steps.size} · YOUR TURN TO GIVE THE ORDER", color = Palette.Amber, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+        Text("ROUND ${r.step + 1} OF ${mission.steps.size} · YOUR TURN TO GIVE THE ORDER", color = Palette.AmberText, fontWeight = FontWeight.Bold, fontSize = 12.sp)
         Text("“${step.line}”", color = Palette.Paper, fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 36.sp)
         Text(step.line_en, color = Palette.Muted)
-        OutlinedButton(onClick = { scope.launch { voice.play(mission.clipAsset(step.id), step.line, r.language) } }) { Text("▶ Hear it", color = Palette.Amber) }
+        OutlinedButton(onClick = { scope.launch { voice.play(mission.clipAsset(step.id), step.line, r.language) } }) { Text("▶ Hear it", color = Palette.AmberText) }
         when {
-            r.phase == "said" -> Text("✓ Said! Now your partner has to do it.", color = Palette.Mint, fontWeight = FontWeight.Bold)
+            r.phase == "said" -> Text("✓ Said! Now your partner has to do it.", color = Palette.MintText, fontWeight = FontWeight.Bold)
             !hasMic -> Cta("Allow microphone", { askMic.launch(Manifest.permission.RECORD_AUDIO) })
             else -> Cta(if (listening) (if (Speech.where(context) == Speech.Where.ON_DEVICE) "Listening…" else "Recording…") else "🎙 Say it to your partner", {
                 scope.launch {
@@ -190,29 +190,31 @@ private fun AgentView(r: Room, mission: Mission, router: Router) {
         runCatching { Rooms.markDone(r.code, r.step, mission.steps.lastIndex) }
     }
 
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
-        CameraPreview(onReady = { previewView = it })
-        if (success) {
-            Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(Modifier.size(120.dp).clip(CircleShape).background(Palette.Mint), contentAlignment = Alignment.Center) { Text("✓", color = Palette.Ink, fontSize = 64.sp) }
-                Text("¡Perfecto!", color = Palette.Paper, fontSize = 36.sp, fontWeight = FontWeight.ExtraBold)
-            }
-        }
-        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().safeDrawingPadding().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Palette.Ink.copy(alpha = 0.9f)).padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Portrait("bruno", 56.dp)
-                Column {
-                    Text("Round ${r.step + 1} · your turn to act", color = Palette.Paper, fontWeight = FontWeight.Bold)
-                    Text(if (said) "Your partner gave the order. Do it!" else "Listen — your partner is about to tell you what to do.", color = Palette.Muted, fontSize = 13.sp)
+    DarkSurface {
+        Box(Modifier.fillMaxSize().background(Color.Black)) {
+            CameraPreview(onReady = { previewView = it })
+            if (success) {
+                Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(Modifier.size(120.dp).clip(CircleShape).background(Palette.Mint), contentAlignment = Alignment.Center) { Text("✓", color = Palette.OnBright, fontSize = 64.sp) }
+                    Text("¡Perfecto!", color = Palette.Paper, fontSize = 36.sp, fontWeight = FontWeight.ExtraBold)
                 }
             }
-            cs.lastLog?.let {
-                val (label, color) = when (it.ranOn) {
-                    RanOn.ON_DEVICE -> "ON-DEVICE" to Palette.Mint
-                    RanOn.IN_CLOUD -> "CLOUD" to Palette.Sky
-                    RanOn.UNKNOWN -> "CHECK FAILED" to Palette.Coral
+            Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().safeDrawingPadding().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Palette.Ink.copy(alpha = 0.9f)).padding(14.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Portrait("bruno", 56.dp)
+                    Column {
+                        Text("Round ${r.step + 1} · your turn to act", color = Palette.Paper, fontWeight = FontWeight.Bold)
+                        Text(if (said) "Your partner gave the order. Do it!" else "Listen — your partner is about to tell you what to do.", color = Palette.Muted, fontSize = 13.sp)
+                    }
                 }
-                Text("$label · ${it.latencyMs} ms", color = Palette.Ink, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.CenterHorizontally).clip(RoundedCornerShape(99.dp)).background(color).padding(horizontal = 8.dp, vertical = 3.dp))
+                cs.lastLog?.let {
+                    val (label, color) = when (it.ranOn) {
+                        RanOn.ON_DEVICE -> "ON-DEVICE" to Palette.Mint
+                        RanOn.IN_CLOUD -> "CLOUD" to Palette.Sky
+                        RanOn.UNKNOWN -> "CHECK FAILED" to Palette.Coral
+                    }
+                    Text("$label · ${it.latencyMs} ms", color = Palette.OnBright, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.CenterHorizontally).clip(RoundedCornerShape(99.dp)).background(color).padding(horizontal = 8.dp, vertical = 3.dp))
+                }
             }
         }
     }

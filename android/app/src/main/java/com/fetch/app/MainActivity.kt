@@ -6,10 +6,11 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -32,6 +33,8 @@ import com.fetch.app.ui.HomeScreen
 import com.fetch.app.ui.MissionResult
 import com.fetch.app.ui.Palette
 import com.fetch.app.ui.PlayScreen
+import com.fetch.app.ui.DarkSurface
+import com.fetch.app.ui.LightFetchColors
 import com.fetch.app.ui.LiveTalkScreen
 import com.fetch.app.ui.PointLearnScreen
 import com.google.firebase.Firebase
@@ -44,11 +47,15 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Draw edge to edge on every Android version; screens pad themselves for the system bars.
-        enableEdgeToEdge()
+        // Light pages: dark status-bar icons, whatever the phone's own theme.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
+        )
         Config.init()
         Live.init(this)
         setContent {
-            MaterialTheme(colorScheme = darkColorScheme(primary = Palette.Amber, background = Palette.Ink)) { FetchRoot() }
+            MaterialTheme(colorScheme = lightColorScheme(primary = Palette.Amber, background = LightFetchColors.ink, surface = LightFetchColors.ink2)) { FetchRoot() }
         }
     }
 }
@@ -110,17 +117,19 @@ private fun FetchRoot() {
             onTalk = { screen = Screen.Talk },
         ) { screen = Screen.Coop }
         Screen.Coop -> CoopScreen(missions, onDeviceReady, router) { screen = Screen.Home }
-        Screen.Learn -> PointLearnScreen(router) { screen = Screen.Home }
+        Screen.Learn -> DarkSurface { PointLearnScreen(router) { screen = Screen.Home } }
         Screen.Talk -> LiveTalkScreen(router) { screen = Screen.Home }
-        is Screen.Play -> PlayScreen(
-            mission = s.mission,
-            router = router,
-            onDone = { r ->
-                progress.record(s.mission.language, r.words.map { Triple(it.lemma, it.outcome, it.gloss) })
-                screen = Screen.Complete(s.mission, r)
-            },
-            onExit = { screen = Screen.Home },
-        )
+        is Screen.Play -> DarkSurface {
+            PlayScreen(
+                mission = s.mission,
+                router = router,
+                onDone = { r ->
+                    progress.record(s.mission.language, r.words.map { Triple(it.lemma, it.outcome, it.gloss) })
+                    screen = Screen.Complete(s.mission, r)
+                },
+                onExit = { screen = Screen.Home },
+            )
+        }
         is Screen.Complete -> CompleteScreen(s.mission, s.result, router, { screen = Screen.Play(s.mission) }) { screen = Screen.Home }
     }
 }
