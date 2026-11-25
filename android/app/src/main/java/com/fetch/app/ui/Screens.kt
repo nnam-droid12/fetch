@@ -124,7 +124,7 @@ fun HomeScreen(
                 }
             }
             if (exam != null) {
-                Lesson(1, "LISTENING", exam.title, "${exam.steps.size} spoken instructions · about 3 min · a few coins, a pen, a book, a cup and keys", next = true) {
+                Lesson(1, "LISTENING", exam.title, "${exam.steps.size} spoken instructions · about 3 min · a computer mouse, a pen and a notebook", next = true) {
                     if (hasCamera) Cta("Start German A1 practice", { onPlay(exam) }, Modifier.fillMaxWidth()) else Cta("Allow camera", onAskCamera, Modifier.fillMaxWidth())
                 }
             }

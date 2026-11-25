@@ -31,7 +31,7 @@ test("a learner practises the German A1 exam mission from the home screen", asyn
   const card = page.getByRole("region", { name: "German A1 exam practice" });
   await expect(page.getByRole("region", { name: "Your course" }).getByRole("heading", { name: "German A1 · exam practice" })).toBeVisible();
   await expect(card.getByText(/Lesson 1 · Listening/i)).toBeVisible();
-  await expect(card.getByText(/a few coins, a pen, a book, a cup and keys/)).toBeVisible();
+  await expect(card.getByText(/a computer mouse, a pen and a notebook/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Point and learn" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Play together" })).toBeVisible();
 
@@ -45,5 +45,5 @@ test("a learner practises the German A1 exam mission from the home screen", asyn
 
   await page.getByRole("button", { name: "Home" }).click();
   await page.getByRole("button", { name: /day streak/ }).click();
-  await expect(page.locator(".vocab tbody tr").filter({ hasText: "schlüssel" })).toHaveCount(1);
+  await expect(page.locator(".vocab tbody tr").filter({ hasText: "heft" })).toHaveCount(1);
 });

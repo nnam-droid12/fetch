@@ -12,7 +12,7 @@ Built for #BuildHybridAI 2026 with Firebase AI Logic hybrid inference, on **web 
 ## Try it in 2 minutes
 
 - **Web:** https://fetch-hybrid-2026.web.app — open in Chrome, answer three onboarding screens, tap
-  **Start German A1 practice** (about 3 minutes; have a few coins, a pen, a book, a cup and keys on a table — or
+  **Start German A1 practice** (about 3 minutes; have a computer mouse, a pen and a notebook on a table — or
   skip a step you have no object for). No German needed: you can show the words or the English when stuck.
   There's also a Spanish demo, and **Point and learn**: hold up anything and hear its name.
 - **Android:** download the APK from [Releases](https://github.com/nnam-droid12/fetch/releases), open it, allow

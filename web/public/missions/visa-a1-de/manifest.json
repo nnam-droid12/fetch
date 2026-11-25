@@ -8,16 +8,16 @@
       "voice": "Erinome",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 3.15
+      "duration_s": 2.91
     },
     "s2": {
       "speaker": "jonas",
-      "text": "Leg drei Münzen auf den Tisch.",
+      "text": "Zeig mir die Maus.",
       "kind": "normal",
       "voice": "Iapetus",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 2.58
+      "duration_s": 1.73
     },
     "s3": {
       "speaker": "weber",
@@ -26,25 +26,25 @@
       "voice": "Erinome",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 1.66
+      "duration_s": 1.64
     },
     "s4": {
       "speaker": "jonas",
-      "text": "Leg den Stift neben das Buch.",
+      "text": "Mach das Heft auf.",
       "kind": "normal",
       "voice": "Iapetus",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 2.12
+      "duration_s": 1.32
     },
     "s5": {
       "speaker": "weber",
-      "text": "Stell die Tasse auf das Buch.",
+      "text": "Leg den Stift auf das Heft.",
       "kind": "normal",
       "voice": "Erinome",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 1.76
+      "duration_s": 1.74
     },
     "s6": {
       "speaker": "jonas",
@@ -53,16 +53,16 @@
       "voice": "Iapetus",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 1.66
+      "duration_s": 1.53
     },
     "s7": {
       "speaker": "weber",
-      "text": "Und jetzt: Leg die Schlüssel in die Tasse.",
+      "text": "Und jetzt: Mach das Heft zu.",
       "kind": "normal",
       "voice": "Erinome",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 3.08
+      "duration_s": 2.9
     },
     "p1": {
       "speaker": "weber",
@@ -71,7 +71,7 @@
       "voice": "Erinome",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 0.94
+      "duration_s": 1.0
     },
     "p2": {
       "speaker": "jonas",
@@ -80,7 +80,7 @@
       "voice": "Iapetus",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 1.86
+      "duration_s": 2.31
     },
     "p3": {
       "speaker": "weber",
@@ -89,7 +89,7 @@
       "voice": "Erinome",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 1.98
+      "duration_s": 2.06
     },
     "fin": {
       "speaker": "weber",
@@ -98,7 +98,7 @@
       "voice": "Erinome",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 2.88
+      "duration_s": 2.6
     },
     "s1-simple": {
       "speaker": "weber",
@@ -107,16 +107,16 @@
       "voice": "Erinome",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 2.78
+      "duration_s": 3.2
     },
     "s2-simple": {
       "speaker": "jonas",
-      "text": "Drei... Münzen... auf den Tisch.",
+      "text": "Die Maus... zeig mir.",
       "kind": "simple",
       "voice": "Iapetus",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 4.12
+      "duration_s": 3.18
     },
     "s3-simple": {
       "speaker": "weber",
@@ -125,25 +125,25 @@
       "voice": "Erinome",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 2.4
+      "duration_s": 2.7
     },
     "s4-simple": {
       "speaker": "jonas",
-      "text": "Den Stift... neben das Buch.",
+      "text": "Das Heft... auf.",
       "kind": "simple",
       "voice": "Iapetus",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 3.2
+      "duration_s": 2.1
     },
     "s5-simple": {
       "speaker": "weber",
-      "text": "Die Tasse... auf das Buch.",
+      "text": "Den Stift... auf das Heft.",
       "kind": "simple",
       "voice": "Erinome",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 2.66
+      "duration_s": 3.25
     },
     "s6-simple": {
       "speaker": "jonas",
@@ -152,16 +152,16 @@
       "voice": "Iapetus",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 2.02
+      "duration_s": 1.75
     },
     "s7-simple": {
       "speaker": "weber",
-      "text": "Die Schlüssel... in die Tasse.",
+      "text": "Das Heft... zu.",
       "kind": "simple",
       "voice": "Erinome",
       "model": "gemini-3.8-flash-tts",
       "verified_score": 1.0,
-      "duration_s": 3.19
+      "duration_s": 2.03
     }
   }
 }

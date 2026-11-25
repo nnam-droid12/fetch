@@ -14,8 +14,8 @@ import { speakingDone } from "./Interview";
 const PROPS: Record<string, string> = { cup: "a cup", book: "a book", table: "a table", keys: "keys", shoe: "a shoe" };
 const LANGUAGE: Record<string, string> = { es: "Spanish", fr: "French", de: "German" };
 
-/** "coins, a pen, a book, a cup and keys" from an inventory (body parts and furniture left out). */
-const ARTICLE: Record<string, string> = { coins: "a few coins", pen: "a pen", book: "a book", cup: "a cup", keys: "keys" };
+/** "a computer mouse, a pen and a notebook" from an inventory (body parts and furniture left out). */
+const ARTICLE: Record<string, string> = { mouse: "a computer mouse", pen: "a pen", notebook: "a notebook" };
 function needs(items: { id: string }[]): string {
   const list = items.map((i) => ARTICLE[i.id]).filter((x): x is string => !!x);
   return `${list.slice(0, -1).join(", ")} and ${list.at(-1)}`;

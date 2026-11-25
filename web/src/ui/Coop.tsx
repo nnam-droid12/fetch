@@ -165,7 +165,7 @@ function Lobby({ room, me, onExit }: { room: Room; me?: string; onExit: () => vo
                 <select value={missionId} onChange={(e) => setMissionId(e.target.value)}>
                   <option value={`fallback-gestures-${room.language}`}>Warm-up drill (gestures, no objects)</option>
                   {room.language === "es" && <option value={DEMO_MISSION.id}>The Breakfast Heist (both need a cup, book, keys, shoe)</option>}
-                  {room.language === "de" && <option value={VISA_MISSION.id}>Exam Ready: German A1 (both need coins, a pen, a book, a cup, keys)</option>}
+                  {room.language === "de" && <option value={VISA_MISSION.id}>Exam Ready: German A1 (both need a computer mouse, a pen and a notebook)</option>}
                 </select>
               </label>
             </div>

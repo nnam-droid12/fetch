@@ -8,7 +8,7 @@ Open **https://fetch-hybrid-2026.web.app** in Chrome on a laptop or phone.
 
 1. First run: pick a language, tick the sentences you understand, read the camera note (you can choose **private
    camera mode** here: frames never leave the device).
-2. **Start German A1 practice** (about 3 minutes; no German needed). It uses a few coins, a pen, a book, a cup and keys
+2. **Start German A1 practice** (about 3 minutes; no German needed). It uses a computer mouse, a pen and a notebook
    on a table; if you don't have one, wait a few seconds and tap **I don't have this — skip**. The Spanish demo
    mission is just below it.
 3. **Start speaking practice** (just under the German card): Frau Weber asks the seven questions that open the A1

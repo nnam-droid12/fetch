@@ -56,12 +56,10 @@ export const VISA_MISSION: Mission = visaA1De;
 /** What the exam mission needs on the table (shown on its card; also the validator's inventory). */
 export const VISA_INVENTORY = [
   { id: "hand", name_en: "hand", name_target: "Hand" },
-  { id: "coins", name_en: "coins", name_target: "Münzen" },
   { id: "table", name_en: "table", name_target: "Tisch", movable: false },
+  { id: "mouse", name_en: "computer mouse", name_target: "Maus" },
   { id: "pen", name_en: "pen", name_target: "Stift" },
-  { id: "book", name_en: "book", name_target: "Buch" },
-  { id: "cup", name_en: "cup", name_target: "Tasse" },
-  { id: "keys", name_en: "keys", name_target: "Schlüssel" },
+  { id: "notebook", name_en: "notebook", name_target: "Heft" },
 ];
 
 export const clipUrl = (m: Pick<Mission, "id" | "audio">, clipId: string) =>
