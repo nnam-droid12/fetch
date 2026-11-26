@@ -2,7 +2,8 @@
 // - Pages: network first, falling back to the cached app shell (so updates arrive when online).
 // - Built assets, voice clips, fonts, icons: cache first (they're immutable or versioned).
 // - Firebase / AI requests are never cached.
-const VERSION = "fetch-v1";
+// Bump when bundled voice clips change, so old recordings are dropped (keep in sync with src/audio/precache.ts).
+const VERSION = "fetch-v2";
 const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
@@ -19,7 +20,7 @@ self.addEventListener("activate", (e) => {
 });
 
 const cacheable = (url) =>
-  (url.origin === self.location.origin && /^\/(assets|missions|icons|replay)\//.test(url.pathname)) ||
+  (url.origin === self.location.origin && /^\/(assets|missions|interview|icons|replay)\//.test(url.pathname)) ||
   url.hostname === "fonts.googleapis.com" ||
   url.hostname === "fonts.gstatic.com";
 
