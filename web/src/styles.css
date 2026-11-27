@@ -552,3 +552,25 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 @media (prefers-reduced-motion: reduce) { .stop.next .node::after { animation: none; } }
 html[data-motion="reduce"] .stop.next .node::after { animation: none; }
 @media (max-width: 760px) { .rail-stats { display: none; } }
+
+/* Engine bar: where the AI runs, always visible on camera screens */
+.engine-bar { position: absolute; top: 68px; left: 50%; transform: translateX(-50%); width: min(640px, calc(100% - 24px)); z-index: 3; padding: 10px 14px; border-radius: 16px; background: rgba(20, 17, 38, 0.82); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff6e8; font-size: 0.82rem; display: grid; gap: 4px; }
+.engine-lights { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.engine-bar .light { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; font-weight: 800; font-size: 0.74rem; letter-spacing: 0.04em; color: #b3aed0; border: 1.5px solid rgba(255, 255, 255, 0.15); transition: all 0.3s; }
+.engine-bar .light i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); }
+.engine-bar .light.device.on { color: #141126; background: #4ade9a; border-color: #4ade9a; box-shadow: 0 0 16px rgba(74, 222, 154, 0.6); }
+.engine-bar .light.cloud.on { color: #141126; background: #7aa7ff; border-color: #7aa7ff; box-shadow: 0 0 16px rgba(122, 167, 255, 0.6); }
+.engine-bar .light.on i { background: #141126; }
+.engine-bar .light.ran i { animation: ranpulse 1.2s ease-out 1; }
+@keyframes ranpulse { 0% { transform: scale(1.8); } 100% { transform: scale(1); } }
+.engine-bar .via { margin-left: auto; font-weight: 800; font-size: 0.72rem; color: #ffb547; }
+.engine-line { margin: 0; line-height: 1.35; }
+.engine-line b { color: #ffb547; font-weight: 800; letter-spacing: 0.02em; }
+.engine-last { margin: 0; color: #b3aed0; font-variant-numeric: tabular-nums; }
+.handoff { margin: 2px 0 0; padding: 8px 12px; border-radius: 12px; font-weight: 800; color: #141126; animation: handin 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.handoff.to-device { background: #4ade9a; } .handoff.to-cloud { background: #7aa7ff; } .handoff.to-none { background: #ff7a59; }
+@keyframes handin { from { transform: translateY(-8px) scale(0.96); opacity: 0; } }
+@media (max-width: 520px) { .engine-bar { top: 62px; font-size: 0.76rem; padding: 8px 10px; } .engine-bar .via { display: none; } }
+@media (prefers-reduced-motion: reduce) { .handoff, .engine-bar .light.ran i { animation: none; } }
+html[data-motion="reduce"] .handoff, html[data-motion="reduce"] .engine-bar .light.ran i { animation: none; }
+.feed-mode { display: block; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.03em; }

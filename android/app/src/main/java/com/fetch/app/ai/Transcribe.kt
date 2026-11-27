@@ -31,7 +31,7 @@ object Transcribe {
             val inputs = mapOf("language_name" to (LANGUAGE_NAME[language] ?: language), "mimeType" to "audio/wav", "audioData" to android.util.Base64.encodeToString(wav, android.util.Base64.NO_WRAP))
             return Models.template(router, "transcribe", templateId, inputs, wav.size, decision.reason).first?.let(::parseTranscript).orEmpty()
         }
-        val (text, _) = router.call("transcribe", mode.toString(), wav.size, decision.reason) {
+        val (text, _) = router.call("transcribe", mode.id(), wav.size, decision.reason) {
             val r = Models.text(mode, 200).generateContent(
                 content {
                     inlineData(wav, "audio/wav")

@@ -19,7 +19,7 @@ Open **https://fetch-hybrid-2026.web.app** in Chrome on a laptop or phone.
 5. Or **Create a mission**: take 1–5 photos of your room and Fetch writes and voices a mission around your objects
    (tick **Seated** to keep every step within arm's reach).
 
-Open **How it works** (top right while playing) to see every AI feature with its inference mode, the live hybrid
+While you play, the **engine bar** at the top shows where the AI runs right now (ON DEVICE · Gemini Nano or CLOUD · Gemini, via Firebase AI Logic), the inference mode and the reason, the last check as reported by the SDK, and a banner on every handoff. Try turning Wi-Fi off mid-mission to watch it hand over. Open **How it works** (top right while playing) to see every AI feature with its inference mode, the live hybrid
 policy decisions and their reasons, and the counters. Every scorecard ends with **What left your device**.
 
 ### Getting on-device mode (Gemini Nano 4 in Chrome)

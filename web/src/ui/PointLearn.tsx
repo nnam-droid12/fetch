@@ -4,6 +4,8 @@ import { nameObject, type Named } from "../ai/nameObject";
 import type { CallLog } from "../ai/router";
 import { captureJpeg, openCamera } from "../camera";
 import { chime, speakWithDevice } from "../audio/voice";
+import { EngineBar } from "./EngineBar";
+import type { Stage } from "../ai/policy";
 import { useFrameChecker } from "../game/useFrameChecker";
 import { cfg } from "../config";
 import { getProgress, recordWord } from "../progress/store";
@@ -23,6 +25,8 @@ export function lemmaOf(word: string): string {
  * Point and learn: hold up anything everyday, hear its name in the language you're learning, then do a
  * one-line command with it. Naming and checking both run on the device when Gemini Nano is ready.
  */
+const LEARN_STAGES: Stage[] = ["name_object", "frame_check"];
+
 export function PointLearn({ onExit }: { onExit: () => void }) {
   const { language: lang, level } = getProgress().settings;
   const language = lang as Language;
@@ -98,6 +102,7 @@ export function PointLearn({ onExit }: { onExit: () => void }) {
         </button>
         <p className="eyebrow">Point and learn</p>
       </header>
+      {!cameraError && <EngineBar stages={LEARN_STAGES} />}
 
       <div className="play-bottom">
         {cameraError && <p className="nudge">Camera unavailable: {cameraError}</p>}

@@ -45,7 +45,7 @@ object Coach {
         val decision = Live.choose(Stage.FEEDBACK)
         if (decision.mode != Mode.ONLY_ON_DEVICE) return null
         val mode = decision.mode.sdk() ?: return null
-        val (text, _) = router.call("feedback", mode.toString(), 0, decision.reason) {
+        val (text, _) = router.call("feedback", mode.id(), 0, decision.reason) {
             val r = Models.text(mode, 80).generateContent(coachPrompt(line, problem, seen, language, level))
             r.text to r.inferenceSource.toRanOn()
         }

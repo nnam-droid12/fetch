@@ -56,7 +56,7 @@ object Models {
         }
         val model = frameCheck(mode)
         val short = wantShortAnswer(mode == InferenceMode.ONLY_IN_CLOUD, Policy.nanoMedianMs(), Config.long("device_slow_ms"))
-        val (text, log) = router.call(stage, mode.toString(), jpegBytes, reason) {
+        val (text, log) = router.call(stage, mode.id(), jpegBytes, reason) {
             val r = model.generateContent(
                 content {
                     image(frame)

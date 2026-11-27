@@ -156,6 +156,8 @@ device, private mode stays private, and on-device checks ask for a short answer 
 | [`android/.../ai/LiveTalk.kt`](android/app/src/main/java/com/fetch/app/ai/LiveTalk.kt) | Speaking practice, live | Gemini Live API (`liveModel`, `startAudioConversation` with a function-call handler) |
 | [`android/.../ai/Transcribe.kt`](android/app/src/main/java/com/fetch/app/ai/Transcribe.kt), [`Models.kt`](android/app/src/main/java/com/fetch/app/ai/Models.kt) | Voice to text, double-check | Server prompt templates (`templateGenerativeModel`) |
 
+While you play, an **engine bar** shows the policy's current choice and reason, where the last call actually ran (the SDK's `inferenceSource`), the bytes that left the device, and a banner on every device ⇄ cloud handoff ([`EngineBar.tsx`](web/src/ui/EngineBar.tsx), [`EngineBar.kt`](android/app/src/main/java/com/fetch/app/ui/EngineBar.kt)).
+
 Every call goes through one router per platform ([`router.ts`](web/src/ai/router.ts), [`Router.kt`](android/app/src/main/java/com/fetch/app/ai/Router.kt))
 that records the stage, where it actually ran (the SDK's `inferenceSource`), latency and bytes. That feeds the
 in-game **How it works** panel, the evals, and one **Firebase Performance Monitoring** trace per call

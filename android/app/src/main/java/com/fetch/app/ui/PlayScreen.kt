@@ -73,6 +73,7 @@ import com.fetch.app.coop.Speech
 import kotlinx.coroutines.CompletableDeferred
 import com.fetch.app.ai.RanOn
 import com.fetch.app.ai.Router
+import com.fetch.app.ai.Stage
 import com.fetch.app.audio.Voice
 import com.fetch.app.game.FrameChecker
 import com.fetch.app.game.Ladder
@@ -228,6 +229,9 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
                 }
             }
         }
+
+        // Where the AI runs, always visible: plan, last result, and each device ⇄ cloud handoff.
+        EngineBar(router, setOf(Stage.FRAME_CHECK, Stage.TIE_BREAK), Modifier.safeDrawingPadding().padding(start = 12.dp, end = 12.dp, top = 64.dp))
 
         if (phase == Phase.SUCCESS) {
             Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {

@@ -45,6 +45,7 @@ import androidx.core.content.ContextCompat
 import com.fetch.app.ai.CallLog
 import com.fetch.app.ai.RanOn
 import com.fetch.app.ai.Router
+import com.fetch.app.ai.Stage
 import com.fetch.app.audio.Voice
 import com.fetch.app.coop.Device
 import com.fetch.app.coop.Room
@@ -193,6 +194,7 @@ private fun AgentView(r: Room, mission: Mission, router: Router) {
     DarkSurface {
         Box(Modifier.fillMaxSize().background(Color.Black)) {
             CameraPreview(onReady = { previewView = it })
+        EngineBar(router, setOf(Stage.FRAME_CHECK, Stage.TIE_BREAK), Modifier.safeDrawingPadding().padding(start = 12.dp, end = 12.dp, top = 64.dp))
             if (success) {
                 Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.size(120.dp).clip(CircleShape).background(Palette.Mint), contentAlignment = Alignment.Center) { Text("✓", color = Palette.OnBright, fontSize = 64.sp) }

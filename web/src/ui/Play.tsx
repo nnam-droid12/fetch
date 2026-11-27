@@ -6,6 +6,8 @@ import { chime, playLine, preload, type Playing } from "../audio/voice";
 import { useFrameChecker } from "../game/useFrameChecker";
 import { POINTS, rungAt, stepOutcome, type Outcome } from "../game/helpLadder";
 import { Portrait } from "./Portrait";
+import { EngineBar } from "./EngineBar";
+import type { Stage } from "../ai/policy";
 import { HowItWorks } from "./HowItWorks";
 import { cfg } from "../config";
 import { getProgress } from "../progress/store";
@@ -58,6 +60,8 @@ interface Help {
   translation: boolean;
 }
 const NO_HELP: Help = { slowPlayed: false, transcript: false, translation: false };
+
+const CAMERA_CHECKS: Stage[] = ["frame_check", "tie_break"];
 
 export function Play({
   mission,
@@ -392,6 +396,8 @@ export function Play({
           How it works
         </button>
       </header>
+
+      {!replay && !cameraError && <EngineBar stages={CAMERA_CHECKS} />}
 
       {cameraError && (
         <div className="overlay-msg" role="alert">

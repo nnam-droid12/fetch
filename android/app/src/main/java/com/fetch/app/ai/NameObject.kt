@@ -78,7 +78,7 @@ object NameObject {
     suspend fun name(router: Router, frame: Bitmap, jpegBytes: Int, language: String, level: String, rules: SafetyRules): Pair<NameResult, CallLog?> {
         val decision = Live.choose(Stage.NAME_OBJECT)
         val mode = decision.mode.sdk() ?: return NameResult.Unsure("Can't look right now: ${decision.reason}.") to null
-        suspend fun ask(m: InferenceMode, reason: String) = router.call("name_object", m.toString(), jpegBytes, reason) {
+        suspend fun ask(m: InferenceMode, reason: String) = router.call("name_object", m.id(), jpegBytes, reason) {
             val r = Models.text(m, 200).generateContent(
                 content {
                     image(frame)

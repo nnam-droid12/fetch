@@ -61,7 +61,7 @@ object SpeakBackJudge {
         if (heard.isBlank()) return byWords.copy(understood = false)
         val decision = Live.choose(Stage.SPEAK_BACK)
         val mode = decision.mode.sdk() ?: return byWords
-        val (text, _) = router.call("speak_back", mode.toString(), 0, decision.reason) {
+        val (text, _) = router.call("speak_back", mode.id(), 0, decision.reason) {
             val r = Models.text(mode, 160).generateContent(speakBackPrompt(line, lineEn, heard, language, level))
             r.text to r.inferenceSource.toRanOn()
         }

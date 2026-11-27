@@ -39,6 +39,7 @@ import com.fetch.app.ai.NameResult
 import com.fetch.app.ai.Named
 import com.fetch.app.ai.RanOn
 import com.fetch.app.ai.Router
+import com.fetch.app.ai.Stage
 import com.fetch.app.ai.SafetyRules
 import com.fetch.app.audio.Voice
 import com.fetch.app.game.FrameChecker
@@ -110,6 +111,7 @@ fun PointLearnScreen(router: Router, onExit: () -> Unit) {
 
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         CameraPreview(onReady = { previewView = it })
+        EngineBar(router, setOf(Stage.NAME_OBJECT, Stage.FRAME_CHECK), Modifier.safeDrawingPadding().padding(start = 12.dp, end = 12.dp, top = 64.dp))
         if (cs.inFlight || phase == LearnPhase.NAMING) Box(Modifier.fillMaxSize().border(4.dp, Palette.Amber.copy(alpha = 0.7f)))
         Row(Modifier.fillMaxWidth().safeDrawingPadding().padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick = onExit) { Text("←", color = Palette.Paper) }

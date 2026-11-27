@@ -54,7 +54,7 @@ object DebriefWriter {
         if (ws.isEmpty()) return null to null
         val decision = Live.choose(Stage.DEBRIEF)
         val mode = decision.mode.sdk() ?: return null to null
-        val (text, log) = router.call("debrief", mode.toString(), 0, decision.reason) {
+        val (text, log) = router.call("debrief", mode.id(), 0, decision.reason) {
             val r = Models.text(mode, 256).generateContent(debriefPrompt(title, language, level, ws))
             r.text to r.inferenceSource.toRanOn()
         }

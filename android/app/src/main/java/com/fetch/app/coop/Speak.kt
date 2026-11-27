@@ -1,5 +1,7 @@
 package com.fetch.app.coop
 
+import com.fetch.app.ai.id
+
 import com.fetch.app.Config
 import com.fetch.app.ai.CallLog
 import com.fetch.app.ai.Router
@@ -62,7 +64,7 @@ object SpeakCheck {
         // Hybrid policy: on-device if ready, else cloud, else decide on the word match alone.
         val decision = Live.choose(Stage.SPEAK_CHECK)
         val mode = decision.mode.sdk() ?: return verdict(overlap, null, threshold) to null
-        val (text, log) = router.call("speak_check", mode.toString(), 0, decision.reason) {
+        val (text, log) = router.call("speak_check", mode.id(), 0, decision.reason) {
             val r = Models.text(mode, 120).generateContent(speakPrompt(expected, heard))
             r.text to r.inferenceSource.toRanOn()
         }

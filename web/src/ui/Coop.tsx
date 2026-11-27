@@ -12,6 +12,8 @@ import { createRoom, handlerOf, joinRoom, leaveRoom, markDone, markSaid, startGa
 import { canHear, hear, speechWhere, type SpeechWhere } from "../coop/speech";
 import { checkSpoken, type SpeakVerdict } from "../coop/speakCheck";
 import type { CallLog } from "../ai/router";
+import { EngineBar } from "./EngineBar";
+import type { Stage } from "../ai/policy";
 import { Portrait } from "./Portrait";
 import type { DeviceStatus } from "./useDevice";
 import { getProgress } from "../progress/store";
@@ -29,6 +31,8 @@ function deviceLabel(): string {
   const os = /Android/.test(ua) ? "Android" : /iPhone|iPad/.test(ua) ? "iOS" : /Windows/.test(ua) ? "Windows" : /Mac/.test(ua) ? "Mac" : "Linux";
   return `Chrome on ${os}`;
 }
+
+const COOP_CHECKS: Stage[] = ["frame_check", "tie_break"];
 
 export function Coop({ device, onExit }: { device: DeviceStatus; onExit: () => void }) {
   const [code, setCode] = useState<string>();
@@ -349,6 +353,7 @@ function AgentView({ room, mission, onExit }: { room: Room; mission: Mission; on
         </button>
         <RoundProgress room={room} mission={mission} />
       </header>
+      <EngineBar stages={COOP_CHECKS} />
       {success && (
         <div className="success" aria-live="assertive">
           <div className="tick">✓</div>
