@@ -29,7 +29,7 @@ test("private camera mode never sends a frame to the cloud", async ({ page }) =>
   for (let i = 0; i < mission.steps.length; i++) {
     const confirm = page.getByRole("button", { name: "I did it (not checked)" });
     await expect(confirm).toBeVisible({ timeout: 60_000 });
-    await expect(page.getByText(/private camera mode/)).toBeVisible();
+    await expect(page.getByRole("region", { name: "Where the AI runs" }).getByText(/private camera mode/).first()).toBeVisible();
     await confirm.click();
   }
 
