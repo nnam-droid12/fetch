@@ -308,6 +308,10 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
                     )
                 }
             }
+            // A failed check says why (App Check, network, quota…), so a tester can report it.
+            cs.lastLog?.takeIf { !it.ok && phase == Phase.ACTING }?.error?.let {
+                Text("Why it failed: ${it.take(140)}", color = Palette.CoralText, fontSize = 11.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
+            }
             cs.lastCheck?.takeIf { phase == Phase.ACTING && !it.done && it.problem.isNotBlank() }?.let {
                 Text("Not yet — ${it.problem}", color = Palette.AmberText, fontSize = 13.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
             }
