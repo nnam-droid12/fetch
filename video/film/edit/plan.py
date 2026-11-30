@@ -6,7 +6,13 @@ Footage paths are relative to the footage folder; times are in seconds of the so
 
 # Layout "laptop": the browser recording in a framed window. "phone": the phone recording in a phone frame.
 # "card": graphics only. zoom crops the source (x, y, w, h in 1920x1020 source pixels) before scaling.
-LAPTOP_ZOOM_BAR = (300, 100, 1320, 701)  # engine bar + the camera below it, 1.45x
+
+# Relay: the two recordings, and how much later the phone's recording shows the same moment (matched by eye on
+# the game start, the "Said!" handoff and the round change).
+RELAY_LAPTOP, RELAY_PHONE, RELAY_SYNC = "relay-play-togther-on-laptop.mp4", "relap-play-together-android-phone.mp4", 5.0
+RELAY_ZOOM = (200, 90, 1340, 712)  # the game column on the laptop, 1.43x
+# The handoff: engine bar and camera, tighter so the bar reads clearly.
+HANDOFF_ZOOM = (380, 150, 1160, 616)
 
 SEGMENTS = [
     # 1. Cold open: Frau Weber's real voice, the hand, "Sehr gut!" (Android app on the budget phone).
@@ -25,16 +31,16 @@ SEGMENTS = [
     dict(id="s04b", layout="laptop", src="08-point-learn.mp4", cuts=[(32.0, 39.5, 1.0), (45.5, 49.5, 1.0)], app=0.8,
          eyebrow="Point and learn", title="Hold it up. Hear its name. Use it.", duck=True),
     # 5. The hybrid handoff (the organizers' ask): cloud → Wi-Fi off → on-device → back to cloud.
-    dict(id="s05a", layout="laptop", src="09b-handoff.mp4", cuts=[(25.0, 37.5, 1.0)], app=0.0, zoom=LAPTOP_ZOOM_BAR,
+    dict(id="s05a", layout="laptop", src="09b-handoff.mp4", cuts=[(25.0, 37.5, 1.0)], app=0.0, zoom=HANDOFF_ZOOM,
          eyebrow="Hybrid, live · Firebase AI Logic", title="Gemini Nano measured slow here → cloud.",
          pill=("CLOUD · Gemini", "sky"), say=[("V05", 0.3)]),
-    dict(id="s05b", layout="laptop", src="09b-handoff.mp4", cuts=[(40.0, 46.5, 1.0)], app=0.0, zoom=LAPTOP_ZOOM_BAR,
+    dict(id="s05b", layout="laptop", src="09b-handoff.mp4", cuts=[(40.0, 46.5, 1.0)], app=0.0, zoom=HANDOFF_ZOOM,
          eyebrow="Hybrid, live · Firebase AI Logic", title="Wi-Fi off → hand over to the device.",
          pill=("Wi-Fi OFF", "coral"), say=[("V06", 0.2)]),
-    dict(id="s05c", layout="laptop", src="09b-handoff.mp4", cuts=[(46.5, 110.5, 8.0)], app=0.0, zoom=LAPTOP_ZOOM_BAR,
+    dict(id="s05c", layout="laptop", src="09b-handoff.mp4", cuts=[(46.5, 110.5, 8.0)], app=0.0, zoom=HANDOFF_ZOOM,
          eyebrow="Hybrid, live · Firebase AI Logic", title="Gemini Nano checks on the laptop. 0 KB sent.",
          pill=("8× speed", "amber")),
-    dict(id="s05d", layout="laptop", src="09b-handoff.mp4", cuts=[(132.0, 141.5, 1.5)], app=0.7, zoom=LAPTOP_ZOOM_BAR,
+    dict(id="s05d", layout="laptop", src="09b-handoff.mp4", cuts=[(132.0, 141.5, 1.5)], app=0.7, zoom=HANDOFF_ZOOM,
          eyebrow="Hybrid, live · Firebase AI Logic", title="Wi-Fi back → hand back to the cloud.",
          pill=("Wi-Fi ON · 1.5× speed", "mint")),
     # 6. Private camera mode.
@@ -48,14 +54,13 @@ SEGMENTS = [
     dict(id="s08", layout="laptop", src="06-speaking-web.mp4", cuts=[(56.0, 62.0, 1.0), (98.0, 104.0, 1.0)], app=0.45,
          eyebrow="Speaking practice · A1", title="Introduce yourself to Frau Weber.", say=[("V09", 0.3)], duck=True),
     # 9. Relay: laptop + phone.
-    dict(id="s09a", layout="laptop", src="relay-play-togther-on-laptop.mp4", cuts=[(21.0, 26.0, 1.0)], app=0.0,
-         eyebrow="Relay · laptop + phone", title="One room code.", say=[("V10", 0.3)]),
-    dict(id="s09b", layout="phone", src="relap-play-together-android-phone.mp4", cuts=[(36.5, 41.5, 1.0)], app=0.0,
-         eyebrow="Relay · Android app", title="The phone joins.", sub="Two devices, two platforms, one game."),
-    dict(id="s09c", layout="laptop", src="relay-play-togther-on-laptop.mp4", cuts=[(172.0, 179.0, 1.0)], app=0.6,
-         eyebrow="Relay · laptop gives the order", title="„Winke mit der Hand.“", duck=True),
-    dict(id="s09d", layout="phone", src="relap-play-together-android-phone.mp4", cuts=[(186.0, 206.0, 2.0)], app=0.0,
-         eyebrow="Relay · the phone acts", title="Wave → checked → next round.", sub="Cloud check on the phone, then the roles swap.",
+    dict(id="s09a", layout="relay", src=RELAY_LAPTOP, src2=RELAY_PHONE, ph_off=RELAY_SYNC, cuts=[(41.0, 49.5, 1.0)], app=0.0,
+         eyebrow="Relay · laptop + phone, one room code", title="The phone joins. The host starts.", sub="Two devices, two platforms, one game, synced through Firestore.",
+         say=[("V10", 0.3)]),
+    dict(id="s09b", layout="relay", src=RELAY_LAPTOP, src2=RELAY_PHONE, ph_off=RELAY_SYNC, cuts=[(172.0, 179.5, 1.0)], app=0.6, zoom=RELAY_ZOOM,
+         eyebrow="Relay · the laptop player gives the order", title="„Winke mit der Hand.“", sub="Said → the phone's camera starts checking.", duck=True),
+    dict(id="s09c", layout="relay", src=RELAY_LAPTOP, src2=RELAY_PHONE, ph_off=RELAY_SYNC, cuts=[(184.0, 204.0, 2.0)], app=0.0, zoom=RELAY_ZOOM,
+         eyebrow="Relay · the phone player acts", title="Wave → checked → ¡Perfecto! → roles swap.", sub="Cloud check on the phone, then round 2 on both screens.",
          pill=("2× speed", "amber")),
     # 10. Android: same course, same policy.
     dict(id="s10", layout="phone", src="11-android-exam.mp4", cuts=[(55.0, 67.6, 1.0)], app=0.9,

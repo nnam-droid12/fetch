@@ -38,7 +38,7 @@ def voice_len(vid):
 def render_graphics(segs):
     pages = []
     for s in segs:
-        html = graphics.card(s["card"]) if s["layout"] == "card" else graphics.laptop(s) if s["layout"] == "laptop" else graphics.phone(s)
+        html = {"card": lambda: graphics.card(s["card"]), "laptop": lambda: graphics.laptop(s), "relay": lambda: graphics.relay(s)}.get(s["layout"], lambda: graphics.phone(s))()
         path = os.path.join(WORK, f"{s['id']}.html")
         open(path, "w", encoding="utf8").write(html)
         pages.append({"html": path, "png": os.path.join(WORK, f"{s['id']}.png")})
@@ -65,7 +65,37 @@ def atempo(speed):
     return ",".join(parts)
 
 
+def render_relay(seg, i, cut, first, last):
+    """Laptop and phone recordings side by side; the phone source runs ph_off seconds later than the laptop's."""
+    tin, tout, speed = cut
+    dur = (tout - tin) / speed
+    out = os.path.join(WORK, f"{seg['id']}_{i}.mp4")
+    png = os.path.join(WORK, f"{seg['id']}.png")
+    L, P = graphics.RLAP, graphics.RPH
+    pre = ""
+    if seg.get("zoom"):
+        zx, zy, zw, zh = seg["zoom"]
+        pre = f"crop={zw}:{zh}:{zx}:{zy},"
+    fade = (f",fade=t=in:st=0:d=0.25:color={BG}" if first else "") + (f",fade=t=out:st={max(0, dur - 0.25):.3f}:d=0.25:color={BG}" if last else "")
+    app = seg.get("app", 0.0)
+    audio = (f"[0:a]asetpts=PTS-STARTPTS,{atempo(speed)},volume={app},apad,atrim=0:{dur:.3f},aresample=48000[a]"
+             if app > 0 and speed <= 1.6 else f"anullsrc=r=48000:cl=stereo,atrim=0:{dur:.3f}[a]")
+    fc = (f"[0:v]{pre}setpts=(PTS-STARTPTS)/{speed},fps=30,scale={L['w']}:{L['h']}:flags=lanczos:force_original_aspect_ratio=increase,crop={L['w']}:{L['h']},format=yuv420p[l];"
+          f"[1:v]setpts=(PTS-STARTPTS)/{speed},fps=30,scale={P['w']}:{P['h']}:flags=lanczos:force_original_aspect_ratio=increase,crop={P['w']}:{P['h']},format=yuv420p[p];"
+          f"color=c={BG}:s=3840x2160:r=30:d={dur:.3f}[bg];[bg][l]overlay={L['x']}:{L['y']}:shortest=1[b1];[b1][p]overlay={P['x']}:{P['y']}:shortest=1[b];"
+          f"[2:v]format=rgba[gfx];[b][gfx]overlay=0:0:shortest=1,format=yuv420p{fade}[v];{audio}")
+    off = seg["ph_off"]
+    run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y",
+         "-ss", f"{tin}", "-t", f"{tout - tin}", "-i", os.path.join(FOOT, seg["src"]),
+         "-ss", f"{tin + off}", "-t", f"{tout - tin}", "-i", os.path.join(FOOT, seg["src2"]),
+         "-loop", "1", "-t", f"{dur:.3f}", "-i", png, "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", f"{dur:.3f}",
+         "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-r", "30", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", out])
+    return out, dur
+
+
 def render_cut(seg, i, cut, first, last):
+    if seg["layout"] == "relay":
+        return render_relay(seg, i, cut, first, last)
     tin, tout, speed = cut
     dur = (tout - tin) / speed
     out = os.path.join(WORK, f"{seg['id']}_{i}.mp4")
@@ -161,6 +191,7 @@ def main():
                ";[nar][appd][musd]amix=inputs=3:normalize=0[mix]")
     else:
         fc += ";[sc2]anullsink;[nar][appd]amix=inputs=2:normalize=0[mix]"
+    fc = fc.lstrip(";")
     fc += ";[mix]loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[out]"
     final = OUT if not only else os.path.join(WORK, f"preview-{only}.mp4")
     run([FFMPEG, "-hide_banner", "-loglevel", "error", "-y", *ins, "-filter_complex", fc, "-map", "0:v", "-map", "[out]",

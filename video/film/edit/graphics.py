@@ -5,6 +5,9 @@ W, H = 3840, 2160
 # Laptop window (the footage area) and phone screen geometry, shared with render.py.
 LAP = dict(x=360, y=420, w=3120, h=1657)  # 1920x1020 aspect
 PHONE = dict(x=2620, y=250, w=800, h=1791)  # 720x1612 aspect
+# Relay: the laptop (web app) and the phone (Android app) side by side, in sync.
+RLAP = dict(x=200, y=560, w=2400, h=1275)
+RPH = dict(x=2800, y=300, w=760, h=1701)
 
 FONT = '<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />'
 BASE_CSS = """
@@ -73,6 +76,22 @@ def phone(seg):
              f"<p style='font-size:62px;font-weight:700;color:#4a4660;margin-top:44px;line-height:1.3'>{esc(seg.get('sub'))}</p>"
              + (f"<p style='margin-top:60px'><span class='pill {pill[1]}'>{esc(pill[0])}</span></p>" if pill else "")
              + "</div>")
+    return page(body)
+
+
+def relay(seg):
+    lx, ly, lw, lh = RLAP["x"], RLAP["y"], RLAP["w"], RLAP["h"]
+    px, py, pw, ph = RPH["x"], RPH["y"], RPH["w"], RPH["h"]
+    pill = seg.get("pill")
+    body = hole_mask(lx, ly, lw, lh, 30).replace(rrect(lx, ly, lw, lh, 30), rrect(lx, ly, lw, lh, 30) + " " + rrect(px, py, pw, ph, 66))
+    body += f"<div style='position:absolute;left:{lx}px;top:{ly}px;width:{lw}px;height:{lh}px;border-radius:30px;box-shadow:0 0 0 5px #17142b, 0 60px 120px -40px rgba(23,20,43,0.55);'></div>"
+    body += f"<div style='position:absolute;left:{px - 24}px;top:{py - 24}px;width:{pw + 48}px;height:{ph + 48}px;border-radius:90px;box-shadow:inset 0 0 0 24px #17142b, 0 60px 120px -40px rgba(23,20,43,0.55);'></div>"
+    body += f"<div style='position:absolute;left:{lx}px;top:110px;width:{lw}px'><p class='eyebrow'>{esc(seg.get('eyebrow'))}</p><p class='title' style='margin-top:14px'>{esc(seg.get('title'))}</p>"
+    body += f"<p style='font-size:56px;font-weight:700;color:#4a4660;margin-top:22px'>{esc(seg.get('sub'))}</p></div>"
+    body += (f"<div style='position:absolute;left:{lx}px;top:{ly + lh + 44}px;font-size:46px;font-weight:900;letter-spacing:4px;text-transform:uppercase;color:#2556a8'>"
+             "Laptop · web app in Chrome <span style='color:#a35c00;margin-left:40px'>Phone · Android app →</span></div>")
+    if pill:
+        body += f"<div style='position:absolute;right:{W - lx - lw + 40}px;top:{ly + 40}px'><span class='pill {pill[1]}'>{esc(pill[0])}</span></div>"
     return page(body)
 
 
