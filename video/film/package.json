@@ -1,0 +1,22 @@
+{
+  "name": "fetch-demo-video",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Fetch's demo video, made in code with Remotion from recordings of the real app",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "still": "remotion still src/index.ts Demo",
+    "render": "remotion render src/index.ts Demo out/fetch-demo-raw.mp4 --scale=2 --crf=14 --audio-bitrate=320k"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.540",
+    "@remotion/google-fonts": "4.0.540",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.540"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}

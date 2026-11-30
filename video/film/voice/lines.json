@@ -1,0 +1,14 @@
+{
+ "V01": "That's German for: show me your hand. She spoke, he did it, and the camera confirmed he understood. This is Fetch.",
+ "V02": "Language apps test listening with multiple choice. You can guess, or read the answers. Real life never gives you options, and neither does the listening part of the German A1 exam that many people need to join family in Germany.",
+ "V03": "Teachers have a method for this, called Total Physical Response: hear a command, act it out. Fetch gives the command and checks the action, with Firebase AI Logic.",
+ "V04": "Fetch is a full course: listening lessons, speaking practice, and words to review. Hold up anything, and it tells you its name. Then do the command, and it's checked.",
+ "V05": "Watch the engine bar at the top. It shows where the AI is running right now, through Firebase AI Logic. On this laptop Gemini Nano is slow, so the hybrid policy sends live checks to the cloud.",
+ "V06": "Now the Wi-Fi goes off. Fetch notices, hands the camera over to Gemini Nano on the device, and says why. This check ran on the laptop itself, sped up here. Wi-Fi back on, and it hands back to the cloud.",
+ "V07": "Choose private camera mode, and frames never leave the device at all. A cloud-only design would send about six hundred frames of your home in a fifteen-minute session.",
+ "V08": "Every call is logged: the inference mode chosen, where it actually ran, how long it took, and what left your device.",
+ "V09": "The A1 speaking test starts with introducing yourself. Frau Weber asks, you answer out loud, and your answer is judged on the device when Gemini Nano is ready.",
+ "V10": "Relay is for two: a laptop and a phone, one room code. One player says the order in German, the other acts it out, and the phone's camera checks it.",
+ "V11": "The Android app runs the same course and the same hybrid policy, here on a budget phone.",
+ "V12": "Fetch. Understand what you hear, by doing it. Built with Firebase AI Logic, on the web and on Android. Try it free, at the link below."
+}

@@ -1,0 +1,23 @@
+// High-resolution captures of the live site for the Devpost gallery: laptop home and phone speaking practice.
+import { createRequire } from "node:module";
+const { chromium } = createRequire(process.cwd() + "/web/package.json")("@playwright/test");
+const [out, base = "https://fetch-hybrid-2026.web.app"] = process.argv.slice(2);
+const seed = () => localStorage.setItem("fetch.progress.v1", JSON.stringify({ settings: { onboarded: true, language: "de", level: "A1", voiceRate: 1, proofFrames: true }, vocab: {}, playDays: [], history: [] }));
+const b = await chromium.launch({ args: ["--mute-audio", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] });
+let c = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+let p = await c.newPage();
+await p.addInitScript(seed);
+await p.goto(base + "/");
+await p.waitForTimeout(3500);
+await p.screenshot({ path: `${out}/laptop-home.png` });
+await c.close();
+c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true, permissions: ["microphone"] });
+p = await c.newPage();
+await p.addInitScript(seed);
+await p.goto(base + "/");
+await p.waitForTimeout(2500);
+await p.getByRole("button", { name: "Start speaking practice" }).first().click();
+await p.waitForTimeout(2500);
+await p.screenshot({ path: `${out}/phone-talk.png` });
+await b.close();
+console.log("ok");
