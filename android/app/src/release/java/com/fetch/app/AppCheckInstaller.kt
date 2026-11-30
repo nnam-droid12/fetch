@@ -9,7 +9,7 @@ import com.google.firebase.appcheck.recaptcha.RecaptchaAppCheckProviderFactory
  * Releases), where Play Integrity can't vouch for an app that didn't come from Google Play.
  * The site key is public, like the web one.
  */
-private const val RECAPTCHA_ANDROID_SITE_KEY = "6LevkCkuAAAAAOzbs0CGwApeI7KE7QCttJ1Irw8X"
+private const val RECAPTCHA_ANDROID_SITE_KEY = "6Leh3zkuAAAAAPSVWd9f7nCHIQWnnPlNfQleOLNh"
 
 fun installAppCheck() {
     Firebase.appCheck.installAppCheckProviderFactory(RecaptchaAppCheckProviderFactory.getInstance(RECAPTCHA_ANDROID_SITE_KEY))
