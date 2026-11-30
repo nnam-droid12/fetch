@@ -39,7 +39,7 @@ share the numbers anonymously — never images).
 
 ## Android
 
-1. On your Android phone, open https://github.com/nnam-droid12/fetch/releases/latest and download the APK (currently `fetch-0.9.5.apk`).
+1. On your Android phone, open https://github.com/nnam-droid12/fetch/releases/latest and download the APK (currently `fetch-0.9.6.apk`).
 2. Open it and allow "Install unknown apps" for your browser when asked.
 3. Open Fetch, allow the camera, and play. Try **Start speaking practice** (a live voice conversation with Frau
    Weber; allow the microphone, headphones help), **Point and learn** and the **Private camera mode** switch on Home.

@@ -139,6 +139,7 @@ private fun HandlerView(r: Room, mission: Mission, router: Router) {
     var listening by remember { mutableStateOf(false) }
     var partial by remember { mutableStateOf("") }
     var result by remember { mutableStateOf<Triple<String, SpeakVerdict, CallLog?>?>(null) }
+    var misses by remember(r.step) { mutableStateOf(0) }
     var hasMic by remember { mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) }
     val askMic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { hasMic = it }
 
@@ -158,9 +159,15 @@ private fun HandlerView(r: Room, mission: Mission, router: Router) {
                     if (heard.isBlank()) return@launch
                     val (v, log) = SpeakCheck.check(router, step.line, heard)
                     result = Triple(heard, v, log)
-                    if (v.pass) runCatching { Rooms.markSaid(r.code, heard) }
+                    if (v.pass) runCatching { Rooms.markSaid(r.code, heard) } else misses++
                 }
             }, enabled = !listening)
+        }
+        // Accents and phone microphones defeat recognition sometimes: never a dead end.
+        if (r.phase != "said" && !listening && misses >= 2) {
+            OutlinedButton(onClick = { scope.launch { runCatching { Rooms.markSaid(r.code, "(not recognised after two tries: self-reported)") } } }) {
+                Text("I said it — continue (not checked)", color = Palette.AmberText)
+            }
         }
         if (listening && partial.isNotBlank()) Text("“$partial”", color = Palette.Paper)
         result?.let { (heard, v, log) ->
