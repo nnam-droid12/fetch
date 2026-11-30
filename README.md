@@ -15,7 +15,7 @@ Built for #BuildHybridAI 2026 with Firebase AI Logic hybrid inference, on **web 
   **Start German A1 practice** (about 3 minutes; have a computer mouse, a pen and a notebook on a table — or
   skip a step you have no object for). No German needed: you can show the words or the English when stuck.
   There's also a Spanish demo, and **Point and learn**: hold up anything and hear its name.
-- **Android:** download the APK from [Releases](https://github.com/nnam-droid12/fetch/releases), open it, allow
+- **Android:** download the latest APK ([`fetch-0.9.5.apk`](https://github.com/nnam-droid12/fetch/releases/latest)) on your phone, open it, allow
   "Install unknown apps", then the camera. Android 8.0+.
 - **No login.** Anonymous sign-in; App Check runs in the background.
 
