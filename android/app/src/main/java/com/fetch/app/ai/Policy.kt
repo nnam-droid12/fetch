@@ -73,7 +73,7 @@ object Policy {
         }
         return when (stage) {
             Stage.FRAME_CHECK, Stage.NAME_OBJECT -> when {
-                deviceReady(s) -> Decision(Mode.PREFER_ON_DEVICE, "Gemini Nano ready: check on the device, cloud only if it fails")
+                deviceReady(s) -> Decision(Mode.PREFER_ON_DEVICE, if (s.online) "Gemini Nano ready: check on the device, cloud only if it fails" else "offline: Gemini Nano checks on this device, nothing leaves it")
                 cloudReady(s) -> Decision(
                     Mode.ONLY_IN_CLOUD,
                     when {

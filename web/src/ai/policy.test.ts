@@ -134,3 +134,12 @@ describe("quota backoff", () => {
     expect(cloudQuotaExhausted(1000 + 11 * 60_000)).toBe(false);
   });
 });
+
+describe("hybrid policy — cloud unreachable", () => {
+  it("an unreachable cloud counts as offline: Gemini Nano takes the camera checks even on a device measured as slow", async () => {
+    const { decide } = await import("./policy");
+    const s = { online: false, device: "available", deviceDistrusted: false, cloudQuotaExhausted: false, deviceSlow: true } as const;
+    expect(decide("frame_check", s).mode).toBe("prefer_on_device");
+    expect(decide("frame_check", { ...s, online: true }).mode).toBe("only_in_cloud");
+  });
+});

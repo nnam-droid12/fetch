@@ -72,7 +72,11 @@ export function decide(stage: Stage, s: Situation, override?: string): Decision 
   switch (stage) {
     case "frame_check":
     case "name_object":
-      if (deviceReady(s)) return { mode: InferenceMode.PREFER_ON_DEVICE, reason: "Gemini Nano ready: check on the device, cloud only if it fails" };
+      if (deviceReady(s))
+        return {
+          mode: InferenceMode.PREFER_ON_DEVICE,
+          reason: s.online ? "Gemini Nano ready: check on the device, cloud only if it fails" : "offline: Gemini Nano checks on this device, nothing leaves it",
+        };
       if (cloudReady(s)) {
         return {
           mode: InferenceMode.ONLY_IN_CLOUD,
@@ -139,6 +143,22 @@ export const resetQuotaBackoff = () => {
   quotaUntil = 0;
 };
 export const isQuotaError = (error = "") => /\b429\b|RESOURCE_EXHAUSTED|quota/i.test(error);
+
+/**
+ * The cloud can be unreachable while the browser still says it's online (Chrome's navigator.onLine stays true
+ * with Wi-Fi off when a VPN or virtual network adapter exists). A network failure marks the cloud unreachable
+ * until a connectivity probe succeeds (situation.ts), so the policy hands the work to the device.
+ */
+let cloudDown = false;
+export const isNetworkError = (error = "") =>
+  /fetch-error|failed to fetch|networkerror|network error|load failed|fetch failed|err_internet_disconnected|err_name_not_resolved|err_network|err_connection|offline/i.test(error);
+export const noteCloudUnreachable = () => {
+  cloudDown = true;
+};
+export const cloudUnreachable = () => cloudDown;
+export const noteCloudReachable = () => {
+  cloudDown = false;
+};
 
 /**
  * Measured speed of Gemini Nano on this device: the median of the last on-device calls, remembered
