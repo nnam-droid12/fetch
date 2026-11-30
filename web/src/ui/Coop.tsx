@@ -221,6 +221,7 @@ function HandlerView({ room, mission, onExit }: { room: Room; mission: Mission; 
   }, [room.language]);
   const [result, setResult] = useState<{ heard: string; verdict: SpeakVerdict; log?: CallLog }>();
   const [error, setError] = useState<string>();
+  const [misses, setMisses] = useState(0);
   const stopRef = useRef<() => void>(() => {});
   if (!step) return null;
   const said = room.phase === "said";
@@ -239,6 +240,7 @@ function HandlerView({ room, mission, onExit }: { room: Room; mission: Mission; 
       const { verdict, log } = await checkSpoken(step.line, heard, room.language);
       setResult({ heard, verdict, log });
       if (verdict.pass) await markSaid(room.code, heard);
+      else setMisses((m) => m + 1);
     } catch (e) {
       setListening(false);
       setError(e instanceof Error ? e.message : String(e));
@@ -274,6 +276,12 @@ function HandlerView({ room, mission, onExit }: { room: Room; mission: Mission; 
         ) : (
           <button className="cta" onClick={() => void markSaid(room.code, "(no speech recognition: self-reported)")}>
             I said it out loud
+          </button>
+        )}
+        {/* Accents and laptop microphones defeat recognition sometimes: never a dead end. */}
+        {!said && !listening && misses >= 2 && canHear() && (
+          <button className="ghost" onClick={() => void markSaid(room.code, "(not recognised after two tries: self-reported)")}>
+            I said it — continue (not checked)
           </button>
         )}
         {listening && partial && <p className="lede">“{partial}”</p>}
