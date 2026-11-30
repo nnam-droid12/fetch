@@ -30,7 +30,7 @@ export const MODE_NAME: Record<string, string> = {
 export function lastCallLine(log: CallLog | undefined): string | undefined {
   if (!log) return undefined;
   const mode = MODE_NAME[log.mode] ?? String(log.mode).toUpperCase();
-  if (!log.ok) return `${mode} → failed · ${log.latencyMs} ms`;
+  if (!log.ok) return `${mode} → failed · ${log.latencyMs} ms${log.error ? ` · ${log.error.replace(/\s+/g, " ").slice(0, 120)}` : ""}`;
   const where = log.ranOn === "on_device" ? "ran on device" : log.ranOn === "in_cloud" ? "ran in the cloud" : "ran (unknown)";
   const sent = log.ranOn === "in_cloud" ? `${Math.round(log.imageBytes / 1024)} KB sent` : "0 KB sent";
   const fellBack = (log.mode === "prefer_on_device" && log.ranOn === "in_cloud") || (log.mode === "prefer_in_cloud" && log.ranOn === "on_device") ? " (fallback)" : "";

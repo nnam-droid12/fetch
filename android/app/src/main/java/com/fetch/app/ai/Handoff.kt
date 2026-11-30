@@ -29,7 +29,7 @@ object Handoff {
     fun lastCallLine(log: CallLog?): String? {
         if (log == null) return null
         val mode = modeName(log.mode)
-        if (!log.ok) return "$mode → failed · ${log.latencyMs} ms"
+        if (!log.ok) return "$mode → failed · ${log.latencyMs} ms" + (log.error?.let { " · ${it.replace(Regex("\\s+"), " ").take(120)}" } ?: "")
         val where = when (log.ranOn) { RanOn.ON_DEVICE -> "ran on device"; RanOn.IN_CLOUD -> "ran in the cloud"; RanOn.UNKNOWN -> "ran (unknown)" }
         val sent = if (log.ranOn == RanOn.IN_CLOUD) "${log.imageBytes / 1024} KB sent" else "0 KB sent"
         val fellBack = (log.mode.lowercase() == "prefer_on_device" && log.ranOn == RanOn.IN_CLOUD) || (log.mode.lowercase() == "prefer_in_cloud" && log.ranOn == RanOn.ON_DEVICE)

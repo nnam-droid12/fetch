@@ -83,7 +83,7 @@ fun EngineBar(router: Router, stages: Set<Stage>, modifier: Modifier = Modifier)
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
-        Handoff.lastCallLine(last)?.let { Text("Last check: $it", color = Color(0xFFB3AED0), fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        Handoff.lastCallLine(last)?.let { Text("Last check: $it", color = if (last?.ok == false) Color(0xFFFF9A80) else Color(0xFFB3AED0), fontSize = 11.sp, maxLines = 3, overflow = TextOverflow.Ellipsis) }
         AnimatedVisibility(visible = banner != null, enter = slideInVertically() + fadeIn(), exit = fadeOut()) {
             val b = banner
             if (b != null) {
