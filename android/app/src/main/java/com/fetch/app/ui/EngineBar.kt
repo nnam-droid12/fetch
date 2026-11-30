@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.fetch.app.ai.Decision
@@ -79,8 +80,10 @@ fun EngineBar(router: Router, stages: Set<Stage>, modifier: Modifier = Modifier)
             if (plan != null) "${Handoff.modeName(plan.mode.id)} · ${plan.reason}" else "Deciding at the first check…",
             color = Color(0xFFFFF6E8),
             fontSize = 12.sp,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
         )
-        Handoff.lastCallLine(last)?.let { Text("Last check: $it", color = Color(0xFFB3AED0), fontSize = 11.sp) }
+        Handoff.lastCallLine(last)?.let { Text("Last check: $it", color = Color(0xFFB3AED0), fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         AnimatedVisibility(visible = banner != null, enter = slideInVertically() + fadeIn(), exit = fadeOut()) {
             val b = banner
             if (b != null) {
@@ -89,6 +92,8 @@ fun EngineBar(router: Router, stages: Set<Stage>, modifier: Modifier = Modifier)
                     color = Palette.OnBright,
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
                         .background(when (b.second) { Handoff.Engine.DEVICE -> DeviceGreen; Handoff.Engine.CLOUD -> CloudBlue; Handoff.Engine.NONE -> Palette.Coral })
                         .padding(horizontal = 10.dp, vertical = 7.dp),

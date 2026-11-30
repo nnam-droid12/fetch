@@ -51,6 +51,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -267,12 +268,13 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
                             else -> Text("Listening game — no subtitles yet.", color = Palette.Muted, fontSize = 13.sp)
                         }
                         if (translation) Text(step.line_en, color = Palette.Muted, fontSize = 13.sp)
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        // Stacked full width: side by side they squeezed and wrapped letter by letter on small phones.
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             if (phase == Phase.ACTING && !transcript && (plays >= 3 || rung >= 2)) {
-                                OutlinedButton(onClick = { transcript = true }) { Text("Show words (−2)", color = Palette.AmberText, fontSize = 12.sp) }
+                                OutlinedButton(onClick = { transcript = true }, modifier = Modifier.fillMaxWidth()) { Text("Show words (−2)", color = Palette.AmberText, fontSize = 12.sp, maxLines = 1) }
                             }
                             if (phase == Phase.ACTING && !translation && rung >= 3) {
-                                OutlinedButton(onClick = { transcript = true; translation = true }) { Text("Show English", color = Palette.AmberText, fontSize = 12.sp) }
+                                OutlinedButton(onClick = { transcript = true; translation = true }, modifier = Modifier.fillMaxWidth()) { Text("Show English", color = Palette.AmberText, fontSize = 12.sp, maxLines = 1) }
                             }
                         }
                     }
@@ -310,7 +312,7 @@ fun PlayScreen(mission: Mission, router: Router, onDone: (MissionResult) -> Unit
             }
             // A failed check says why (App Check, network, quota…), so a tester can report it.
             cs.lastLog?.takeIf { !it.ok && phase == Phase.ACTING }?.error?.let {
-                Text("Why it failed: ${it.take(140)}", color = Palette.CoralText, fontSize = 11.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
+                Text("Why it failed: ${it.take(140)}", color = Palette.CoralText, fontSize = 11.sp, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.CenterHorizontally))
             }
             cs.lastCheck?.takeIf { phase == Phase.ACTING && !it.done && it.problem.isNotBlank() }?.let {
                 Text("Not yet — ${it.problem}", color = Palette.AmberText, fontSize = 13.sp, modifier = Modifier.align(Alignment.CenterHorizontally))

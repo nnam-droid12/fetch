@@ -39,6 +39,7 @@ import com.fetch.app.ui.LiveTalkScreen
 import com.fetch.app.ui.PointLearnScreen
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
+import com.google.firebase.appcheck.appCheck
 import kotlinx.coroutines.tasks.await
 
 private val router = Router(traces = PerfTraces.sink)
@@ -77,12 +78,18 @@ private fun FetchRoot() {
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
     var deviceText by remember { mutableStateOf("Checking this phone's on-device AI…") }
     var onDeviceReady by remember { mutableStateOf(false) }
+    // App Check status, shown on Home so a tester can report why cloud checks fail.
+    var appCheckText by remember { mutableStateOf("App Check: checking…") }
     var privateCamera by remember { mutableStateOf(Live.privateCamera) }
     var hasCamera by remember {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
     }
     val askCamera = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { hasCamera = it }
 
+    LaunchedEffect(Unit) {
+        appCheckText = runCatching { Firebase.appCheck.getLimitedUseAppCheckToken().await() }
+            .fold({ "App Check: verified ✓ (cloud AI calls are allowed)" }, { "App Check failed: ${(it.message ?: it::class.simpleName ?: "unknown").take(160)}" })
+    }
     LaunchedEffect(Unit) {
         runCatching { Firebase.auth.currentUser ?: Firebase.auth.signInAnonymously().await() }
         // The "Karrot problem": start the on-device model download as early as possible and show it.
@@ -107,7 +114,7 @@ private fun FetchRoot() {
     when (val s = screen) {
         Screen.Home -> HomeScreen(
             missions,
-            deviceText,
+            "$deviceText\n$appCheckText",
             { screen = Screen.Play(it) },
             hasCamera,
             { askCamera.launch(Manifest.permission.CAMERA) },
